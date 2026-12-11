@@ -1,0 +1,108 @@
+@import './fonts.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*,
+*::before,
+*::after {
+  font-family: 'Google Sans', sans-serif;
+}
+
+html,
+body,
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: 'Google Sans', sans-serif;
+  font-optical-sizing: auto;
+  font-variation-settings: "GRAD" 0;
+}
+
+body {
+  background-color: #FCFAF6;
+  color: #292524;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide scrollbar slider for the page across all browsers while keeping content scrollable */
+html,
+body {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Edge */
+  width: 0;
+  height: 0;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Base card wrapper */
+.project-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  position: relative;
+  border-radius: 15px;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Smooth Apple-style popup hover (desktop only; disabled on mobile & tablet) */
+@media (min-width: 1025px) and (hover: hover) {
+  .project-card-link:hover {
+    z-index: 10;
+    transform: scale(1.015);
+  }
+
+  .project-card-link:active {
+    transform: scale(0.99);
+    transition-duration: 0.15s;
+  }
+}
+
+.project-card {
+  background-color: #ffffff;
+  border-radius: 15px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 12px 32px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.28s ease;
+}
+
+.shelf-track {
+  grid-auto-columns: minmax(0, 54%);
+}
+
+@media (min-width: 640px) {
+  .shelf-track {
+    grid-auto-columns: calc(((100% - 2rem) / 3) * 1.2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .shelf-track {
+    grid-auto-columns: calc(((100% - 4rem) / 5) * 1.2);
+  }
+}
