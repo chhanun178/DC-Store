@@ -1,6 +1,6 @@
 # Lambda Plan
 
-- **Team:** Team 1 _(update `<N>` if your team number on the course website differs)_
+- **Team:** Team 11
 - **Project name:** DC Store
 - **Team repository URL:** https://github.com/chhanun178/DC-Store.git
 - **Lab session date:** 2026-12-15
@@ -64,12 +64,12 @@ No AWS console prototype was deployed yet; the function code is prepared in `lam
 
 ## 7. Who did what
 
-| Member | Part of the work |
-| --- | --- |
-| Noy Chhanun | <ul><li>Designed the Vendor UI and built the Vendor Portal (Dashboard, Products/Inventory Catalog with image uploads, Sales, Orders, Analytics, Messages, Payouts, Settings)</li><li>Built the Customer & Vendor Sign-In pages and Nest.js backend foundation for accounts and products</li><li>Designed `team1-check-product-image`, wrote the Python handler, created the event flow diagram, and compiled the Lambda Plan report</li></ul> |
-| Sek Thorn | <ul><li>Implemented frontend & backend security</li><li>Redesigned Sign-In/Register to be unscrollable (customer-only registration, developer-managed vendor accounts, removed Vendor Partner tab and Demo)</li><li>Built the web Messages feature (frontend & backend), updated app entry logic to homepage-first guest browsing, and cleaned static data from Cart</li><li>Reviewed the Lambda event inventory and loop-check security</li></ul> |
-| Et Ancchy | <ul><li>Built the Customer Homepage (frontend & backend)</li><li>Built the Product Details page (frontend & backend)</li><li>Built the Customer Profile page (full-stack, including profile and pet photo uploads)</li><li>Contributed customer photo upload event requirements (`team1-check-avatar`) and test cases</li></ul> |
-| Rin Nairith | <ul><li>Built the Cart & Favorites pages (static UI and full backend)</li><li>Applied smooth reveal animations (`modern-web-guidance`) and Tailwind CSS styling across the application</li><li>Contributed order/sales event ideas (`team1-notify-vendor`, `team1-summarize-daily-sales`) and reviewed the report</li></ul> |
+| Member      | Part of the work                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Noy Chhanun | <ul><li>Designed the Vendor UI and built the Vendor Portal (Dashboard, Products/Inventory Catalog with image uploads, Sales, Orders, Analytics, Messages, Payouts, Settings)</li><li>Built the Customer & Vendor Sign-In pages and Nest.js backend foundation for accounts and products</li><li>Designed `team1-check-product-image`, wrote the Python handler, created the event flow diagram, and compiled the Lambda Plan report</li></ul>      |
+| Sek Thorn   | <ul><li>Implemented frontend & backend security</li><li>Redesigned Sign-In/Register to be unscrollable (customer-only registration, developer-managed vendor accounts, removed Vendor Partner tab and Demo)</li><li>Built the web Messages feature (frontend & backend), updated app entry logic to homepage-first guest browsing, and cleaned static data from Cart</li><li>Reviewed the Lambda event inventory and loop-check security</li></ul> |
+| Et Ancchy   | <ul><li>Built the Customer Homepage (frontend & backend)</li><li>Built the Product Details page (frontend & backend)</li><li>Built the Customer Profile page (full-stack, including profile and pet photo uploads)</li><li>Contributed customer photo upload event requirements (`team1-check-avatar`) and test cases</li></ul>                                                                                                                    |
+| Rin Nairith | <ul><li>Built the Cart & Favorites pages (static UI and full backend)</li><li>Applied smooth reveal animations (`modern-web-guidance`) and Tailwind CSS styling across the application</li><li>Contributed order/sales event ideas (`team1-notify-vendor`, `team1-summarize-daily-sales`) and reviewed the report</li></ul>                                                                                                                        |
 
 ## 8. Questions
 
