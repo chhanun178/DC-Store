@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-white rounded-2xl border border-warm-200/90 p-5 sm:p-6 shadow-card">
+ <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card">
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
       <div class="flex items-center gap-3">
@@ -23,7 +23,7 @@
     <!-- Appointment Cards Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <!-- Appointment 1 -->
-      <div class="bg-warm-50/50 rounded-xl border border-warm-200/80 p-4 flex flex-col justify-between hover:border-brand-200 hover:bg-white transition-all">
+ <div class="bg-warm-50/50 rounded-xl p-4 flex flex-col justify-between hover:shadow-card-hover hover:bg-white transition-all">
         <div>
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-bold text-blue-700 tracking-wide">
@@ -57,7 +57,7 @@
       </div>
 
       <!-- Appointment 2 -->
-      <div class="bg-warm-50/50 rounded-xl border border-warm-200/80 p-4 flex flex-col justify-between hover:border-brand-200 hover:bg-white transition-all">
+ <div class="bg-warm-50/50 rounded-xl p-4 flex flex-col justify-between hover:shadow-card-hover hover:bg-white transition-all">
         <div>
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-bold text-blue-700 tracking-wide">

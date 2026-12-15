@@ -4,7 +4,7 @@
     class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-xs transition-opacity"
   >
     <div
-      class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-warm-200 relative animate-in fade-in zoom-in-95 duration-200"
+ class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200"
     >
       <!-- Close button (hidden on print) -->
       <button
@@ -22,7 +22,7 @@
         <div class="flex items-start justify-between border-b-2 border-stone-900 pb-5 mb-6">
           <div>
             <div class="flex items-center gap-2">
-              <span class="text-2xl font-black text-stone-900 tracking-tight">Pet<span class="text-[#EA580C]">Mall</span></span>
+              <span class="text-2xl font-black text-stone-900 tracking-tight">Pet<span class="text-[#0077B6]">Mall</span></span>
               <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-stone-100 text-stone-600">
                 Merchant Fulfillment
               </span>

@@ -157,7 +157,7 @@ async function handleResend() {
               v-if="verified"
               key="verified-state"
               title="Email verified!"
-              subtitle="Your Pet Mall account is active. Taking you to your profile..."
+              subtitle="Your DC Store account is active. Taking you to your profile..."
               accent="customer"
             />
 
@@ -202,7 +202,7 @@ async function handleResend() {
                     autocomplete="email"
                     required
                     placeholder="you@example.com"
-                    class="w-full h-11 px-3.5 rounded-xl border border-warm-200 bg-white text-base sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15"
+ class="w-full h-11 px-3.5 rounded-xl bg-white shadow-card text-base sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15"
                   />
                 </div>
 

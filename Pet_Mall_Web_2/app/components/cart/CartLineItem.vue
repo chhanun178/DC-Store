@@ -32,7 +32,7 @@ const maxQuantity = computed(() => props.item.maxQuantity ?? 10)
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center rounded-full border border-warm-200 bg-[#fdf8f6]" role="group" :aria-label="`Quantity for ${item.name}`">
+        <div class="flex items-center rounded-full border border-warm-200 bg-[#F5F5F7]" role="group" :aria-label="`Quantity for ${item.name}`">
           <button
             type="button"
             class="grid h-9 w-9 place-items-center rounded-full text-lg font-bold text-stone-600 hover:text-brand-600 disabled:opacity-30"

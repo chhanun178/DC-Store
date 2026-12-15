@@ -1,5 +1,5 @@
 <template>
-  <div class="revenue-chart-card bg-white rounded-2xl border border-warm-200/90 p-5 sm:p-6 shadow-card h-full flex flex-col justify-between">
+ <div class="revenue-chart-card bg-white rounded-2xl p-5 sm:p-6 shadow-card h-full flex flex-col justify-between">
     <!-- Header & Legend -->
     <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
       <div>
@@ -12,7 +12,7 @@
       <!-- Legend -->
       <div class="legend-container flex items-center gap-5 text-xs font-semibold text-stone-700 shrink-0">
         <div class="legend-item flex items-center gap-2">
-          <span class="legend-dot" style="background-color: #EA580C;"></span>
+          <span class="legend-dot" style="background-color: #0077B6;"></span>
           <span class="text-xs font-semibold text-stone-700">Physical Goods</span>
         </div>
         <div class="legend-item flex items-center gap-2">
@@ -44,7 +44,7 @@
             <!-- Orange Bar: Physical Goods -->
             <div
               class="revenue-bar goods-bar"
-              :style="{ height: `${week.goodsHeight}%`, backgroundColor: '#EA580C' }"
+              :style="{ height: `${week.goodsHeight}%`, backgroundColor: '#0077B6' }"
               :title="`${week.label} Physical Goods: ${week.goodsAmount}`"
             ></div>
 
@@ -182,7 +182,7 @@ const { weeklyRevenue } = useSales()
 }
 
 .goods-bar {
-  background-color: #EA580C;
+  background-color: #0077B6;
 }
 
 .services-bar {

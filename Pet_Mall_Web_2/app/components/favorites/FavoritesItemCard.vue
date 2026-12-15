@@ -65,7 +65,7 @@ const soldOut = computed(() => props.item.availability === 'out-of-stock' || pro
               ? 'bg-emerald-50 text-emerald-700'
               : soldOut
                 ? 'bg-stone-100 text-stone-400'
-                : 'bg-[#fce8d3]/75 text-[#9d4300] hover:bg-[#fce8d3]'"
+                : 'bg-[#CAF0F8]/75 text-[#03045E] hover:bg-[#CAF0F8]'"
             :disabled="soldOut"
             @click="$emit('move-to-cart')"
           >{{ inCart ? '✓ In Cart' : soldOut ? 'Unavailable' : 'Move to Cart' }}</button>

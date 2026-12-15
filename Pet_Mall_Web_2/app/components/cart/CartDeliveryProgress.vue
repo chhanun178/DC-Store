@@ -6,7 +6,7 @@ const qualified = computed(() => remainingForFreeDeliveryCents.value === 0)
 </script>
 
 <template>
-  <section v-if="freeDeliveryThresholdCents > 0" class="rounded-2xl border border-[#f1dcd3] bg-white p-5 shadow-card" aria-labelledby="delivery-progress-title">
+ <section v-if="freeDeliveryThresholdCents > 0" class="rounded-2xl bg-white p-5 shadow-card" aria-labelledby="delivery-progress-title">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
       <div class="flex items-start gap-3">
         <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600">

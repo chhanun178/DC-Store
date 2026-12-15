@@ -11,7 +11,7 @@
         v-model="searchQuery"
         type="text"
         placeholder="Search by Order ID, Pet Name, Customer..."
-        class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-warm-200/90 bg-white text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all shadow-card"
+ class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all shadow-card"
       />
       <button
         v-if="searchQuery"

@@ -55,7 +55,7 @@ function changeSort(event: Event) {
         <select
           id="catalog-sort"
           :value="filters.sort"
-          class="rounded-xl border border-warm-200 bg-white px-3 py-2 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+ class="rounded-xl bg-white shadow-card px-3 py-2 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
           @change="changeSort"
         >
           <option value="newest">Newest first</option>
@@ -97,12 +97,12 @@ function changeSort(event: Event) {
           <div v-for="item in 4" :key="item" class="aspect-[4/5] rounded-2xl border border-warm-200 bg-warm-100" />
         </div>
       </div>
-      <div v-else-if="status === 'error'" class="rounded-2xl border border-warm-200 bg-white p-8 text-center shadow-card">
+ <div v-else-if="status === 'error'" class="rounded-2xl bg-white p-8 text-center shadow-card">
         <h3 class="font-bold text-stone-900">Listings are temporarily unavailable</h3>
         <p role="alert" class="mt-1 text-sm text-stone-600">The catalog could not load.</p>
         <BaseButton class="mt-4" @click="refresh()">Try again</BaseButton>
       </div>
-      <div v-else-if="!data?.items.length" class="rounded-2xl border border-warm-200 bg-white p-8 text-center shadow-card">
+ <div v-else-if="!data?.items.length" class="rounded-2xl bg-white p-8 text-center shadow-card">
         <h3 class="font-bold text-stone-900">No matching listings</h3>
         <NuxtLink to="/marketplace" class="mt-4 inline-block text-sm font-semibold text-brand-700 hover:underline">Back to marketplace</NuxtLink>
       </div>

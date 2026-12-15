@@ -168,15 +168,15 @@ const autoGrow = (event: Event) => {
 const activeStatus = computed(() => formatActiveStatus(props.conversation.counterpartPresence, props.now ?? Date.now()))
 const isOnline = computed(() => Boolean(props.conversation.counterpartPresence?.online))
 
-const bubbleMine = computed(() => props.accent === 'vendor' ? 'bg-[#9A3412]' : 'bg-brand-600')
-const sendButton = computed(() => props.accent === 'vendor' ? 'bg-[#9A3412] hover:bg-[#7C2D12]' : 'bg-brand-600 hover:bg-brand-700')
+const bubbleMine = computed(() => props.accent === 'vendor' ? 'bg-[#03045E]' : 'bg-brand-600')
+const sendButton = computed(() => props.accent === 'vendor' ? 'bg-[#03045E] hover:bg-[#7C2D12]' : 'bg-brand-600 hover:bg-brand-700')
 const avatarTone = computed(() =>
-  props.conversation.counterpart.role === 'VENDOR' ? 'bg-[#E8F3EF] text-[#1B6B52]' : 'bg-brand-50 text-brand-700',
+  props.conversation.counterpart.role === 'VENDOR' ? 'bg-[#CAF0F8] text-[#0077B6]' : 'bg-brand-50 text-brand-700',
 )
 </script>
 
 <template>
-  <section class="flex flex-col bg-white rounded-2xl border border-warm-200/90 shadow-card overflow-hidden h-full min-h-0" :aria-label="`Conversation with ${conversation.counterpart.name}`">
+ <section class="flex flex-col bg-white rounded-2xl shadow-card overflow-hidden h-full min-h-0" :aria-label="`Conversation with ${conversation.counterpart.name}`">
     <!-- Header -->
     <div class="px-3 sm:px-5 py-2.5 sm:py-3 pt-[max(0.625rem,env(safe-area-inset-top))] sm:pt-3 border-b border-warm-200/80 flex items-center gap-3 bg-white">
       <button
@@ -321,7 +321,7 @@ const avatarTone = computed(() =>
                   <template v-if="row.msg.fromMe && row.msg.id === lastMineId">
                     <span v-if="!row.joinsNext" aria-hidden="true">•</span>
                     <Transition name="status-fade" mode="out-in">
-                      <span v-if="row.msg.id === lastReadMineId" key="read" class="text-[#1B6B52] font-semibold">Seen</span>
+                      <span v-if="row.msg.id === lastReadMineId" key="read" class="text-[#0077B6] font-semibold">Seen</span>
                       <span v-else key="sent">Sent</span>
                     </Transition>
                   </template>
@@ -370,7 +370,7 @@ const avatarTone = computed(() =>
           v-for="reply in quickReplies"
           :key="reply"
           type="button"
-          class="px-3 py-1 rounded-full bg-warm-50 hover:bg-[#FFF6ED] border border-warm-200 hover:border-[#FED7AA] text-xs font-semibold text-stone-700 hover:text-[#9A3412] transition-all active:scale-95 shrink-0"
+          class="px-3 py-1 rounded-full bg-warm-50 hover:bg-[#CAF0F8] border border-warm-200 hover:border-[#90E0EF] text-xs font-semibold text-stone-700 hover:text-[#03045E] transition-all active:scale-95 shrink-0"
           @click="emit('update:draftMessage', reply); input?.focus()"
         >
           {{ reply }}

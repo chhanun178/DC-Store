@@ -3,7 +3,7 @@
     <!-- Card 1: Awaiting Dispatch -->
     <div
       @click="setActiveTab('Needs Packing')"
-      class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card flex flex-col justify-between hover:border-brand-300 transition-all cursor-pointer group"
+ class="bg-white rounded-2xl p-5 shadow-card flex flex-col justify-between hover:shadow-card-hover transition-all cursor-pointer group"
     >
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-wider text-stone-600 group-hover:text-brand-600 transition-colors">
@@ -21,7 +21,7 @@
           {{ metrics.awaitingDispatch.count }}
         </div>
         <div class="mt-3 flex items-center gap-2 text-xs">
-          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-[#EA580C] font-bold border border-amber-200/60">
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-[#0077B6] font-bold border border-amber-200/60">
             {{ metrics.awaitingDispatch.delta }}
           </span>
           <span class="text-stone-600 font-medium">needs packing</span>
@@ -32,7 +32,7 @@
     <!-- Card 2: Scheduled Bookings -->
     <div
       @click="handleSelectServiceBookings"
-      class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card flex flex-col justify-between hover:border-blue-300 transition-all cursor-pointer group"
+ class="bg-white rounded-2xl p-5 shadow-card flex flex-col justify-between hover:shadow-card-hover transition-all cursor-pointer group"
     >
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-wider text-stone-600 group-hover:text-blue-600 transition-colors">
@@ -61,7 +61,7 @@
     <!-- Card 3: Store Pickups Ready -->
     <div
       @click="setActiveTab('Ready for Delivery / Pickup')"
-      class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card flex flex-col justify-between hover:border-emerald-300 transition-all cursor-pointer group"
+ class="bg-white rounded-2xl p-5 shadow-card flex flex-col justify-between hover:shadow-card-hover transition-all cursor-pointer group"
     >
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-wider text-stone-600 group-hover:text-emerald-600 transition-colors">
@@ -89,7 +89,7 @@
 
     <!-- Card 4: Fulfillment Velocity -->
     <div
-      class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card flex flex-col justify-between hover:border-slate-300 transition-all group"
+ class="bg-white rounded-2xl p-5 shadow-card flex flex-col justify-between hover:shadow-card-hover transition-all group"
     >
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-wider text-stone-600">

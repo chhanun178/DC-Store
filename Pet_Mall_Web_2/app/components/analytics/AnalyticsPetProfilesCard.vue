@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-white rounded-2xl border border-warm-200/90 p-5 sm:p-6 shadow-card flex flex-col justify-between">
+ <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card flex flex-col justify-between">
     <!-- Header -->
     <div>
       <h2 class="text-base sm:text-lg font-bold text-stone-900 tracking-tight">

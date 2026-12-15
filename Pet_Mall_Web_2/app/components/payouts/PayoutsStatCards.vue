@@ -12,7 +12,7 @@ const props = withDefaults(
 <template>
   <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
     <!-- Card 1: Available Balance -->
-    <div class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card flex flex-col justify-between">
+ <div class="bg-white rounded-2xl p-5 shadow-card flex flex-col justify-between">
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-wider text-stone-600">Available Balance</span>
         <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/60 flex items-center justify-center shrink-0">
@@ -34,7 +34,7 @@ const props = withDefaults(
     </div>
 
     <!-- Card 2: Pending Clearance -->
-    <div class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card flex flex-col justify-between">
+ <div class="bg-white rounded-2xl p-5 shadow-card flex flex-col justify-between">
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-wider text-stone-600">Pending Clearance</span>
         <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 border border-amber-200/60 flex items-center justify-center shrink-0">
@@ -56,7 +56,7 @@ const props = withDefaults(
     </div>
 
     <!-- Card 3: Next Auto-Transfer -->
-    <div class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card flex flex-col justify-between">
+ <div class="bg-white rounded-2xl p-5 shadow-card flex flex-col justify-between">
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-wider text-stone-600">Next Auto-Transfer</span>
         <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 border border-sky-200/60 flex items-center justify-center shrink-0">
@@ -79,7 +79,7 @@ const props = withDefaults(
     </div>
 
     <!-- Card 4: Lifetime Disbursed -->
-    <div class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card flex flex-col justify-between">
+ <div class="bg-white rounded-2xl p-5 shadow-card flex flex-col justify-between">
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-wider text-stone-600">Lifetime Disbursed</span>
         <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 border border-brand-200/60 flex items-center justify-center shrink-0">

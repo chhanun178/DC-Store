@@ -3,8 +3,8 @@ import type { ListingType, PetType } from '~/types/products'
 
 definePageMeta({ layout: 'marketplace', alias: ['/'] })
 useSeoMeta({
-  title: 'Shop for Pets | PetMall',
-  description: 'Find pet products and services from independent sellers on PetMall.',
+  title: 'Shop for Pets | DC Store',
+  description: 'Find pet products and services from independent sellers on DC Store.',
 })
 
 const route = useRoute()
@@ -36,7 +36,7 @@ const shelves: { title: string; description: string; type: ListingType; petType:
 
 <template>
   <div class="space-y-4 sm:space-y-5">
-    <h1 class="sr-only">PetMall Marketplace</h1>
+    <h1 class="sr-only">DC Store Marketplace</h1>
     <nav v-reveal.group aria-label="Shop by pet or category" class="flex flex-wrap justify-center gap-x-3 gap-y-4 sm:gap-x-6">
       <NuxtLink
         v-for="shortcut in shortcuts"
@@ -47,8 +47,8 @@ const shelves: { title: string; description: string; type: ListingType; petType:
         :class="isShortcutActive(shortcut.query) ? 'text-brand-700' : 'text-stone-700'"
       >
         <span
-          class="grid size-14 place-items-center rounded-xl border shadow-card transition-colors sm:size-16"
-          :class="isShortcutActive(shortcut.query) ? 'border-brand-600 bg-brand-50 text-brand-700' : 'border-brand-200 bg-white text-brand-600 group-hover:bg-brand-50'"
+          class="grid size-14 place-items-center rounded-xl shadow-card transition-colors sm:size-16"
+          :class="isShortcutActive(shortcut.query) ? 'bg-brand-50 text-brand-700' : 'bg-white text-brand-600 group-hover:bg-brand-50'"
         >
           <svg aria-hidden="true" class="size-6 sm:size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path :d="shortcut.icon" />

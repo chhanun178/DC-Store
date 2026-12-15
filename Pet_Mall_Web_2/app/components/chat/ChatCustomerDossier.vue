@@ -39,7 +39,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <aside class="flex flex-col bg-white rounded-2xl border border-warm-200/90 shadow-card overflow-hidden h-full min-h-[420px] lg:min-h-[540px] lg:max-h-[760px]">
+ <aside class="flex flex-col bg-white rounded-2xl shadow-card overflow-hidden h-full min-h-[420px] lg:min-h-[540px] lg:max-h-[760px]">
     <!-- Dossier Header -->
     <div class="px-4 py-3.5 border-b border-warm-200/80 flex items-center justify-between">
       <h2 class="text-sm font-bold text-stone-900">Customer &amp; Pet Dossier</h2>
@@ -84,7 +84,7 @@ const emit = defineEmits<{
       <div class="pt-4 border-t border-warm-200/80 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500">Pet Profile</h3>
-          <span class="text-[11px] font-semibold text-[#D46213]">Verified Patient</span>
+          <span class="text-[11px] font-semibold text-[#0077B6]">Verified Patient</span>
         </div>
 
         <div class="flex items-center gap-3 p-3 rounded-xl bg-[#FFFDF9] border border-warm-200/90">
@@ -174,7 +174,7 @@ const emit = defineEmits<{
 
       <button
         type="button"
-        class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#9A3412] hover:bg-[#7C2D12] text-white text-xs font-bold transition-colors shadow-sm cursor-pointer"
+        class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#03045E] hover:bg-[#7C2D12] text-white text-xs font-bold transition-colors shadow-sm cursor-pointer"
         @click="emit('createInvoice')"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">

@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card">
+ <div class="bg-white rounded-2xl p-5 shadow-card">
     <div class="flex items-center gap-3 mb-4">
       <div
         class="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-700">

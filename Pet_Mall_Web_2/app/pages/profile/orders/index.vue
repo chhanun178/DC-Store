@@ -4,7 +4,7 @@ import type { CustomerOrderPage } from '~/types/customer-profile'
 import { CUSTOMER_ORDERS_API } from '~/utils/customerProfile'
 
 definePageMeta({ layout: 'marketplace', middleware: ['customer-only'] })
-useHead({ title: 'Order History | PetMall' })
+useHead({ title: 'Order History | DC Store' })
 
 const route = useRoute()
 const page = computed(() => {
@@ -20,14 +20,14 @@ const { data, error, loading, load } = useCustomerData<CustomerOrderPage>(
   <div class="mx-auto max-w-[960px] space-y-4 py-3">
     <NuxtLink v-reveal="'fade'" to="/profile" class="text-sm font-bold text-brand-800 hover:underline">← Profile</NuxtLink>
     <h1 v-reveal="'text'" class="text-2xl font-bold tracking-tight text-petdark">Order History</h1>
-    <p v-if="loading" role="status" class="rounded-xl border border-warm-200 bg-white p-4 text-sm text-stone-600">Loading your orders…</p>
-    <div v-else-if="error" role="alert" class="rounded-xl border border-warm-200 bg-white p-4 text-sm">
+ <p v-if="loading" role="status" class="rounded-xl bg-white shadow-card p-4 text-sm text-stone-600">Loading your orders…</p>
+ <div v-else-if="error" role="alert" class="rounded-xl bg-white shadow-card p-4 text-sm">
       <p class="mb-2 text-red-700">{{ error }}</p>
       <UiBaseButton @click="load">Try again</UiBaseButton>
     </div>
     <template v-else-if="data">
       <ProfileOrderList v-if="data.orders.length" v-reveal.group :orders="data.orders" />
-      <p v-else v-reveal class="rounded-xl border border-warm-200 bg-white p-4 text-sm text-stone-600">
+ <p v-else v-reveal class="rounded-xl bg-white shadow-card p-4 text-sm text-stone-600">
         {{ page === 1 ? 'You have no orders yet.' : 'There are no orders on this page.' }}
       </p>
       <nav v-if="page > 1 || data.hasMore" v-reveal="'fade'" aria-label="Order history pages" class="flex flex-wrap items-center justify-between gap-4 text-sm">

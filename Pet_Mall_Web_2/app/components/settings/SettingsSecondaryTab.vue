@@ -17,7 +17,7 @@ const dailyDigest = ref(true)
 
 <template>
   <!-- Shipping & Fulfillment -->
-  <div v-if="props.tab === 'shipping'" class="bg-white rounded-2xl border border-warm-200/90 p-6 shadow-card space-y-5">
+ <div v-if="props.tab === 'shipping'" class="bg-white rounded-2xl p-6 shadow-card space-y-5">
     <div>
       <h2 class="text-lg font-bold text-stone-900">Shipping &amp; Fulfillment</h2>
       <p class="text-xs sm:text-sm text-stone-500 mt-0.5">
@@ -45,7 +45,7 @@ const dailyDigest = ref(true)
   </div>
 
   <!-- Booking & Services -->
-  <div v-else-if="props.tab === 'booking'" class="bg-white rounded-2xl border border-warm-200/90 p-6 shadow-card space-y-5">
+ <div v-else-if="props.tab === 'booking'" class="bg-white rounded-2xl p-6 shadow-card space-y-5">
     <div>
       <h2 class="text-lg font-bold text-stone-900">Booking &amp; Services</h2>
       <p class="text-xs sm:text-sm text-stone-500 mt-0.5">
@@ -73,7 +73,7 @@ const dailyDigest = ref(true)
   </div>
 
   <!-- Notifications & Alerts -->
-  <div v-else-if="props.tab === 'notifications'" class="bg-white rounded-2xl border border-warm-200/90 p-6 shadow-card space-y-5">
+ <div v-else-if="props.tab === 'notifications'" class="bg-white rounded-2xl p-6 shadow-card space-y-5">
     <div>
       <h2 class="text-lg font-bold text-stone-900">Notifications &amp; Alerts</h2>
       <p class="text-xs sm:text-sm text-stone-500 mt-0.5">
@@ -101,7 +101,7 @@ const dailyDigest = ref(true)
   </div>
 
   <!-- Staff & Permissions -->
-  <div v-else class="bg-white rounded-2xl border border-warm-200/90 p-6 shadow-card space-y-5">
+ <div v-else class="bg-white rounded-2xl p-6 shadow-card space-y-5">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
         <h2 class="text-lg font-bold text-stone-900">Staff &amp; Permissions</h2>
@@ -109,7 +109,7 @@ const dailyDigest = ref(true)
           Team members authorized to manage Velvet Paws inventory, appointments, and payouts.
         </p>
       </div>
-      <span class="px-3 py-1 rounded-xl bg-[#FFF6ED] text-[#9A3412] border border-[#FED7AA] text-xs font-bold self-start sm:self-center">
+      <span class="px-3 py-1 rounded-xl bg-[#CAF0F8] text-[#03045E] border border-[#90E0EF] text-xs font-bold self-start sm:self-center">
         3 Active Seats
       </span>
     </div>

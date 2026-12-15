@@ -34,7 +34,7 @@ import SalesSettlementTable from '~/components/sales/SalesSettlementTable.vue'
 import SalesPayoutBanner from '~/components/sales/SalesPayoutBanner.vue'
 
 useHead({
-  title: 'Sales & Transactions • Velvet Paws Atelier | Pet Mall',
+  title: 'Sales & Transactions • Velvet Paws Atelier | DC Store',
   meta: [
     {
       name: 'description',

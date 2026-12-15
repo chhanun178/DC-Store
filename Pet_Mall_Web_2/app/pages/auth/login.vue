@@ -87,7 +87,7 @@ async function handleSubmit() {
 
 <template>
   <main class="flex flex-1 items-center justify-center p-4">
-    <section v-reveal class="grid w-full max-w-4xl overflow-hidden rounded-3xl border border-warm-200 bg-white shadow-card lg:grid-cols-2">
+ <section v-reveal class="grid w-full max-w-4xl overflow-hidden rounded-3xl bg-white shadow-card lg:grid-cols-2">
       <div class="hidden p-3 lg:flex"><AuthShowcasePanel v-reveal="'image'" mode="customer" fit /></div>
       <div class="space-y-5 p-6 sm:p-9">
         <NuxtLink to="/" class="text-sm font-semibold text-brand-700">← Marketplace</NuxtLink>

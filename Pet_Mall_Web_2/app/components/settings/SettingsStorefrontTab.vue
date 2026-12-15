@@ -64,11 +64,11 @@ const triggerMediaNotice = (label: string) => {
     <!-- Left Main Form Column (8 cols) -->
     <div class="lg:col-span-8 space-y-6">
       <!-- 1. Store Identity & Visuals -->
-      <section class="bg-white rounded-2xl border border-warm-200/90 shadow-card overflow-hidden">
+ <section class="bg-white rounded-2xl shadow-card overflow-hidden">
         <div class="p-5 sm:p-6 border-b border-warm-200/80">
           <h2 class="text-base font-bold text-stone-900">Store Identity &amp; Visuals</h2>
           <p class="text-xs text-stone-500 mt-0.5 font-medium">
-            Your storefront cover banner, logo, public URL, and artisan description shown to PetMall shoppers.
+            Your storefront cover banner, logo, public URL, and artisan description shown to DC Store shoppers.
           </p>
         </div>
 
@@ -126,14 +126,14 @@ const triggerMediaNotice = (label: string) => {
               <input
                 v-model="storeName"
                 type="text"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-warm-50/60 border border-warm-200 text-sm font-medium text-stone-800 focus:outline-none focus:bg-white focus:border-brand-500"
+ class="w-full px-3.5 py-2.5 rounded-xl bg-warm-50/60 text-sm font-medium text-stone-800 focus:outline-none focus:bg-white shadow-card focus:border-brand-500"
               />
             </div>
 
             <div class="sm:col-span-2">
               <label class="block text-xs font-bold text-stone-700 mb-1.5">Store URL &amp; Marketplace Domain</label>
               <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                <div class="flex flex-1 items-center rounded-xl border border-warm-200 bg-warm-50/60 overflow-hidden focus-within:bg-white focus-within:border-brand-500">
+ <div class="flex flex-1 items-center rounded-xl bg-warm-50/60 overflow-hidden focus-within:bg-white shadow-card focus-within:border-brand-500">
                   <span class="px-3 py-2.5 bg-warm-100/80 border-r border-warm-200 text-xs font-semibold text-stone-500 whitespace-nowrap">
                     petmall.com/vendors/
                   </span>
@@ -158,7 +158,7 @@ const triggerMediaNotice = (label: string) => {
               <textarea
                 v-model="merchantBio"
                 rows="3"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-warm-50/60 border border-warm-200 text-sm text-stone-800 leading-relaxed focus:outline-none focus:bg-white focus:border-brand-500"
+ class="w-full px-3.5 py-2.5 rounded-xl bg-warm-50/60 text-sm text-stone-800 leading-relaxed focus:outline-none focus:bg-white shadow-card focus:border-brand-500"
               />
             </div>
 
@@ -180,7 +180,7 @@ const triggerMediaNotice = (label: string) => {
               <input
                 v-model="stallLocation"
                 type="text"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-warm-50/60 border border-warm-200 text-sm font-medium text-stone-800 focus:outline-none focus:bg-white focus:border-brand-500"
+ class="w-full px-3.5 py-2.5 rounded-xl bg-warm-50/60 text-sm font-medium text-stone-800 focus:outline-none focus:bg-white shadow-card focus:border-brand-500"
               />
             </div>
           </div>
@@ -188,7 +188,7 @@ const triggerMediaNotice = (label: string) => {
       </section>
 
       <!-- 2. Store Operating Hours -->
-      <section class="bg-white rounded-2xl border border-warm-200/90 shadow-card overflow-hidden">
+ <section class="bg-white rounded-2xl shadow-card overflow-hidden">
         <div class="p-5 sm:p-6 border-b border-warm-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-bold text-stone-900">Store Operating Hours</h2>
@@ -226,7 +226,7 @@ const triggerMediaNotice = (label: string) => {
       </section>
 
       <!-- 3. Shipping, Pet Safety & Return Policies -->
-      <section class="bg-white rounded-2xl border border-warm-200/90 shadow-card overflow-hidden">
+ <section class="bg-white rounded-2xl shadow-card overflow-hidden">
         <div class="p-5 sm:p-6 border-b border-warm-200/80">
           <h2 class="text-base font-bold text-stone-900">Shipping, Pet Safety &amp; Return Policies</h2>
           <p class="text-xs text-stone-500 mt-0.5 font-medium">
@@ -240,7 +240,7 @@ const triggerMediaNotice = (label: string) => {
             <textarea
               v-model="shippingSummary"
               rows="2"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-warm-50/60 border border-warm-200 text-sm text-stone-800 leading-relaxed focus:outline-none focus:bg-white focus:border-brand-500"
+ class="w-full px-3.5 py-2.5 rounded-xl bg-warm-50/60 text-sm text-stone-800 leading-relaxed focus:outline-none focus:bg-white shadow-card focus:border-brand-500"
             />
           </div>
 
@@ -249,14 +249,14 @@ const triggerMediaNotice = (label: string) => {
             <textarea
               v-model="safetyReturnPolicy"
               rows="2"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-warm-50/60 border border-warm-200 text-sm text-stone-800 leading-relaxed focus:outline-none focus:bg-white focus:border-brand-500"
+ class="w-full px-3.5 py-2.5 rounded-xl bg-warm-50/60 text-sm text-stone-800 leading-relaxed focus:outline-none focus:bg-white shadow-card focus:border-brand-500"
             />
           </div>
         </div>
       </section>
 
       <!-- 4. Direct Inquiries & Alerts -->
-      <section class="bg-white rounded-2xl border border-warm-200/90 shadow-card overflow-hidden">
+ <section class="bg-white rounded-2xl shadow-card overflow-hidden">
         <div class="p-5 sm:p-6 border-b border-warm-200/80">
           <h2 class="text-base font-bold text-stone-900">Direct Inquiries &amp; Alerts</h2>
           <p class="text-xs text-stone-500 mt-0.5 font-medium">
@@ -290,7 +290,7 @@ const triggerMediaNotice = (label: string) => {
               <input
                 v-model="autoReplySnippet"
                 type="text"
-                class="w-full px-3 py-2 rounded-xl bg-white border border-warm-200 text-xs text-stone-700 focus:outline-none focus:border-brand-500"
+ class="w-full px-3 py-2 rounded-xl bg-white shadow-card text-xs text-stone-700 focus:outline-none focus:border-brand-500"
               />
             </div>
           </div>
@@ -311,7 +311,7 @@ const triggerMediaNotice = (label: string) => {
     <!-- Right Sidebar Insights Column (4 cols) -->
     <div class="lg:col-span-4 space-y-6">
       <!-- Profile Strength Indicator -->
-      <section class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card space-y-4">
+ <section class="bg-white rounded-2xl p-5 shadow-card space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold text-stone-900">Profile Strength</h2>
           <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-xs font-extrabold">
@@ -344,7 +344,7 @@ const triggerMediaNotice = (label: string) => {
       </section>
 
       <!-- Social Profile Connection UI -->
-      <section class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card space-y-4">
+ <section class="bg-white rounded-2xl p-5 shadow-card space-y-4">
         <div>
           <h2 class="text-sm font-bold text-stone-900">Social Profile Connections</h2>
           <p class="text-xs text-stone-500 mt-0.5">Display verified social badges on your storefront.</p>
@@ -378,7 +378,7 @@ const triggerMediaNotice = (label: string) => {
       </section>
 
       <!-- Store Traffic Snapshot -->
-      <section class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card space-y-4">
+ <section class="bg-white rounded-2xl p-5 shadow-card space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold text-stone-900">Store Traffic Snapshot</h2>
           <span class="text-[11px] font-semibold text-stone-500">Last 30 days</span>
@@ -400,7 +400,7 @@ const triggerMediaNotice = (label: string) => {
       </section>
 
       <!-- Saved / Favorite Statistics -->
-      <section class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card space-y-3">
+ <section class="bg-white rounded-2xl p-5 shadow-card space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold text-stone-900">Saved &amp; Favorites</h2>
           <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200/80 text-[11px] font-bold">
@@ -413,8 +413,8 @@ const triggerMediaNotice = (label: string) => {
           <span class="text-xs text-stone-500 font-medium">pet parents favorited your stall</span>
         </div>
 
-        <div class="p-3 rounded-xl bg-[#FFF6ED] border border-[#FED7AA]/80 text-xs">
-          <div class="font-bold text-[#9A3412]">Most Wishlisted Product</div>
+        <div class="p-3 rounded-xl bg-[#CAF0F8] border border-[#90E0EF]/80 text-xs">
+          <div class="font-bold text-[#03045E]">Most Wishlisted Product</div>
           <div class="text-stone-700 font-semibold mt-0.5">Chamomile &amp; Oat Soothing Paw Balm (412 saves)</div>
         </div>
       </section>

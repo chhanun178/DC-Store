@@ -1,0 +1,19 @@
+:root {
+  /* Core Theme Palette */
+  --color-deep-twilight: #03045e;
+  --color-bright-teal-blue: #0077b6;
+  --color-turquoise-surf: #00b4d8;
+  --color-frosted-blue: #90e0ef;
+  --color-light-cyan: #caf0f8;
+
+  /* Semantic Theme Tokens */
+  --theme-primary: var(--color-bright-teal-blue);
+  --theme-primary-dark: var(--color-deep-twilight);
+  --theme-accent: var(--color-turquoise-surf);
+  --theme-accent-soft: var(--color-frosted-blue);
+  --theme-tint: var(--color-light-cyan);
+  --theme-bg: #f5f5f7;
+  --theme-surface: #ffffff;
+  --theme-border: #e5e7eb;
+  --theme-text: #1e293b;
+}

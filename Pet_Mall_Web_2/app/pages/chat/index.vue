@@ -2,7 +2,7 @@
 definePageMeta({ middleware: ['vendor-only'] })
 
 useHead({
-  title: 'Customer Messages | Pet Mall',
+  title: 'Customer Messages | DC Store',
   meta: [{ name: 'description', content: 'Reply to customer questions about your products and services.' }],
 })
 

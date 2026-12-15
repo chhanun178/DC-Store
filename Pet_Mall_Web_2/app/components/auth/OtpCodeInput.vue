@@ -133,7 +133,7 @@ function handlePaste(event: ClipboardEvent) {
           : error
             ? 'border-red-300 bg-red-50/30 text-red-700 focus:border-red-500 focus:ring-2 focus:ring-red-500/15'
             : accent === 'vendor'
-              ? 'border-warm-200 focus:border-[#1B6B52] focus:ring-2 focus:ring-[#1B6B52]/15'
+              ? 'border-warm-200 focus:border-[#0077B6] focus:ring-2 focus:ring-[#0077B6]/15'
               : 'border-warm-200 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15'
       "
       @input="handleDigitInput(index, $event)"

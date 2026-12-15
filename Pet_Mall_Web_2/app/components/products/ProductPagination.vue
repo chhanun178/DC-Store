@@ -23,7 +23,7 @@ const firstItem = computed(() => (props.page - 1) * props.pageSize + 1)
         :key="number"
         type="button"
         class="page-button"
-        :class="{ 'bg-[#fce8d3] font-bold text-[#9d4300]': number === page }"
+        :class="{ 'bg-[#CAF0F8] font-bold text-[#03045E]': number === page }"
         :aria-label="`Page ${number}`"
         :aria-current="number === page ? 'page' : undefined"
         @click="number !== page && emit('change', number)"
@@ -39,6 +39,6 @@ const firstItem = computed(() => (props.page - 1) * props.pageSize + 1)
 
 <style scoped>
 .page-button {
-  @apply grid size-8 place-items-center rounded-md text-[13px] enabled:hover:bg-[#f1f3ff] disabled:opacity-40;
+  @apply grid size-8 place-items-center rounded-md text-[13px] enabled:hover:bg-[#CAF0F8] disabled:opacity-40;
 }
 </style>

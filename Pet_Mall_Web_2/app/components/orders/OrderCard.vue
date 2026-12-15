@@ -1,6 +1,6 @@
 <template>
   <div
-    class="bg-white rounded-2xl border border-warm-200/90 shadow-card hover:shadow-card-hover transition-all p-4 sm:p-5 relative group"
+ class="bg-white rounded-2xl shadow-card hover:shadow-card-hover transition-all p-4 sm:p-5 relative group"
   >
     <!-- TOP ROW: Icon, Metadata, Payout, Actions -->
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -112,7 +112,7 @@
             <!-- Booking Time Badge (if service) -->
             <span
               v-if="order.service?.scheduledTime"
-              class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-[#FFF4E5] text-[#B45309] border border-[#FDE68A]"
+              class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-[#CAF0F8] text-[#B45309] border border-[#FDE68A]"
             >
               <svg class="w-3.5 h-3.5 text-[#B45309]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -132,7 +132,7 @@
             <span class="text-stone-300">•</span>
 
             <!-- Pet Name & Breed Badge -->
-            <span class="inline-flex items-center gap-1 font-semibold text-[#B45309] bg-[#FFF7ED] px-2 py-0.5 rounded-md border border-[#FED7AA]">
+            <span class="inline-flex items-center gap-1 font-semibold text-[#B45309] bg-[#FFF7ED] px-2 py-0.5 rounded-md border border-[#90E0EF]">
               <svg class="w-3.5 h-3.5 fill-current text-[#D97706]" viewBox="0 0 24 24">
                 <ellipse cx="8.5" cy="5" rx="2" ry="3" />
                 <ellipse cx="15.5" cy="5" rx="2" ry="3" />
@@ -178,7 +178,7 @@
           <button
             v-if="order.status === 'Needs Packing'"
             @click="openFulfillModal(order)"
-            class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-[#FB923C] hover:bg-[#F97316] text-stone-900 font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-[0.98]"
+            class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-[#FB923C] hover:bg-[#0077B6] text-stone-900 font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-[0.98]"
             title="Generate shipping label and fulfill package"
           >
             <svg class="w-4 h-4 text-stone-900" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -217,7 +217,7 @@
           <button
             v-else-if="order.status === 'Shipped'"
             @click="openTrackingModal(order)"
-            class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white hover:bg-stone-50 text-stone-700 border border-warm-200/90 font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-[0.98]"
+ class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white hover:bg-stone-50 text-stone-700 font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-[0.98]"
             title="Live GPS & Carrier Scan Status"
           >
             <svg class="w-4 h-4 text-stone-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -230,7 +230,7 @@
           <button
             v-else
             @click="openOrderDetails(order)"
-            class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white hover:bg-stone-50 text-stone-700 border border-warm-200/90 font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-[0.98]"
+ class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white hover:bg-stone-50 text-stone-700 font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-[0.98]"
           >
             <span>View Details</span>
           </button>
@@ -251,7 +251,7 @@
             <!-- Dropdown Menu -->
             <div
               v-if="isMenuOpen"
-              class="absolute right-0 mt-1.5 w-48 rounded-xl bg-white border border-warm-200 shadow-xl py-1 z-30 text-xs font-semibold text-stone-700"
+ class="absolute right-0 mt-1.5 w-48 rounded-xl bg-white shadow-xl py-1 z-30 text-xs font-semibold text-stone-700"
             >
               <button
                 @click="handleMenuAction('details')"
@@ -285,7 +285,7 @@
           <button
             v-else-if="order.fulfillmentType === 'pickup'"
             @click="openContactModal(order)"
-            class="p-2 sm:p-2.5 rounded-xl border border-warm-200/90 bg-white hover:bg-stone-50 text-stone-600 hover:text-stone-900 transition-colors shadow-xs"
+ class="p-2 sm:p-2.5 rounded-xl bg-white hover:bg-stone-50 text-stone-600 hover:text-stone-900 transition-colors shadow-xs"
             title="Send SMS reminder to customer"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -297,7 +297,7 @@
           <button
             v-else-if="order.fulfillmentType === 'service'"
             @click="openBookingModal(order)"
-            class="p-2 sm:p-2.5 rounded-xl border border-warm-200/90 bg-white hover:bg-stone-50 text-stone-600 hover:text-stone-900 transition-colors shadow-xs"
+ class="p-2 sm:p-2.5 rounded-xl bg-white hover:bg-stone-50 text-stone-600 hover:text-stone-900 transition-colors shadow-xs"
             title="Reschedule or update booking room"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -309,7 +309,7 @@
           <button
             v-else-if="order.status === 'Shipped'"
             @click="openPackingSlipModal(order)"
-            class="p-2 sm:p-2.5 rounded-xl border border-warm-200/90 bg-white hover:bg-stone-50 text-stone-600 hover:text-stone-900 transition-colors shadow-xs"
+ class="p-2 sm:p-2.5 rounded-xl bg-white hover:bg-stone-50 text-stone-600 hover:text-stone-900 transition-colors shadow-xs"
             title="View shipping slip & receipt"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -321,7 +321,7 @@
           <button
             v-else
             @click="openOrderDetails(order)"
-            class="p-2 sm:p-2.5 rounded-xl border border-warm-200/90 bg-white hover:bg-stone-50 text-stone-500 hover:text-stone-800 transition-colors shadow-xs"
+ class="p-2 sm:p-2.5 rounded-xl bg-white hover:bg-stone-50 text-stone-500 hover:text-stone-800 transition-colors shadow-xs"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />

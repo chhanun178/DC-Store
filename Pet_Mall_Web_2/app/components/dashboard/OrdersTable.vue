@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-white rounded-2xl border border-warm-200/90 shadow-card overflow-hidden">
+ <div class="bg-white rounded-2xl shadow-card overflow-hidden">
     <!-- Header -->
     <div class="p-5 sm:p-6 border-b border-warm-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div class="flex items-center gap-3">

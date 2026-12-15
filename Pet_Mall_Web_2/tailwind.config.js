@@ -1,4 +1,5 @@
 import motion from './tailwind.motion.js'
+import { themeColors } from './app/theme/colors.ts'
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -12,40 +13,17 @@ export default {
     },
     extend: {
       colors: {
-        brand: {
-          50: '#FFF7ED',
-          100: '#FFEDD5',
-          200: '#FED7AA',
-          300: '#FDBA74',
-          400: '#FB923C',
-          500: '#F97316',
-          600: '#EA580C', // Warm terracotta / artisan orange
-          700: '#C2410C',
-          800: '#9A3412',
-          900: '#7C2D12',
-          950: '#431407',
-        },
-        warm: {
-          50: '#FCFAF6',
-          100: '#F8F5EE',
-          200: '#EFEBE1',
-          300: '#DFD9CB',
-          400: '#BEB6A2',
-          500: '#9C927B',
-          600: '#7B725C',
-          700: '#5C5443',
-          800: '#3E382C',
-          900: '#221F18',
-        },
-        petdark: '#141A23',
+        brand: themeColors.brand,
+        warm: themeColors.warm,
+        petdark: themeColors.petdark,
       },
       fontFamily: {
         sans: ['"Google Sans"', 'sans-serif'],
         'google-sans': ['"Google Sans"', 'sans-serif'],
       },
       boxShadow: {
-        card: '0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.02)',
-        'card-hover': '0 4px 12px 0 rgba(0, 0, 0, 0.06)',
+        card: '0 4px 14px -2px rgba(3, 4, 94, 0.08), 0 2px 6px -1px rgba(3, 4, 94, 0.04)',
+        'card-hover': '0 10px 24px -4px rgba(3, 4, 94, 0.12), 0 4px 10px -2px rgba(3, 4, 94, 0.06)',
         // Reference "project card" elevation (used by .project-card in tailwind.css)
         project: '0 4px 12px rgba(0, 0, 0, 0.03), 0 12px 32px rgba(0, 0, 0, 0.06)',
         'project-hover': '0 6px 16px rgba(0, 0, 0, 0.05), 0 18px 40px rgba(0, 0, 0, 0.09)',

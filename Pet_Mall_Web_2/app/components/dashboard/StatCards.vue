@@ -1,7 +1,7 @@
 <template>
   <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
     <!-- Card 1: Today's Sales -->
-    <div class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card hover:shadow-card-hover transition-all">
+ <div class="bg-white rounded-2xl p-5 shadow-card hover:shadow-card-hover transition-all">
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Today's Sales</span>
         <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 border border-amber-200/60 flex items-center justify-center">
@@ -18,7 +18,7 @@
     </div>
 
     <!-- Card 2: Pending Orders -->
-    <div class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card hover:shadow-card-hover transition-all">
+ <div class="bg-white rounded-2xl p-5 shadow-card hover:shadow-card-hover transition-all">
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Pending Orders</span>
         <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 border border-blue-200/60 flex items-center justify-center">
@@ -33,7 +33,7 @@
     </div>
 
     <!-- Card 3: Pet Care Rituals -->
-    <div class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card hover:shadow-card-hover transition-all">
+ <div class="bg-white rounded-2xl p-5 shadow-card hover:shadow-card-hover transition-all">
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Pet Care Rituals</span>
         <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-700 border border-purple-200/60 flex items-center justify-center">
@@ -48,7 +48,7 @@
     </div>
 
     <!-- Card 4: Storefront Rating -->
-    <div class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card hover:shadow-card-hover transition-all">
+ <div class="bg-white rounded-2xl p-5 shadow-card hover:shadow-card-hover transition-all">
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Storefront Rating</span>
         <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 border border-amber-200/60 flex items-center justify-center">

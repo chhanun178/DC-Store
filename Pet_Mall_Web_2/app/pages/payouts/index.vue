@@ -8,7 +8,7 @@ import PayoutsLedgerTable, { type DisbursementRow } from '~/components/payouts/P
 import { useProducts } from '~/composables/useProducts'
 
 useHead({
-  title: 'Payouts & Banking • Velvet Paws Atelier | Pet Mall',
+  title: 'Payouts & Banking • Velvet Paws Atelier | DC Store',
   meta: [{ name: 'description', content: 'Track merchant balances, connected bank accounts, transfer schedules, and settlement statements.' }],
 })
 

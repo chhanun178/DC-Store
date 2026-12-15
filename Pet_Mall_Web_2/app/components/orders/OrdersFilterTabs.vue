@@ -19,11 +19,11 @@
       <button @click="setActiveTab('Needs Packing')"
         class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all border"
         :class="activeTab === 'Needs Packing'
-            ? 'bg-[#FFF4E5] text-[#D46213] border-[#FDBA74] shadow-xs ring-1 ring-[#FED7AA]'
+            ? 'bg-[#CAF0F8] text-[#0077B6] border-[#FDBA74] shadow-xs ring-1 ring-[#90E0EF]'
             : 'bg-white hover:bg-[#FFF9F3] text-stone-700 border-warm-200/90'
           ">
         <span>Needs Packing</span>
-        <span class="px-2 py-0.5 rounded-full text-xs font-extrabold text-white bg-[#EA580C]">
+        <span class="px-2 py-0.5 rounded-full text-xs font-extrabold text-white bg-[#0077B6]">
           {{ counts.needsPacking }}
         </span>
       </button>

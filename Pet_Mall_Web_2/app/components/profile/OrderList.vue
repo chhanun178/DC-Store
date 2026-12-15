@@ -7,7 +7,7 @@ defineProps<{ orders: CustomerOrder[] }>()
 </script>
 
 <template>
-  <ul class="divide-y divide-warm-200 rounded-xl border border-warm-200 bg-white">
+ <ul class="divide-y divide-warm-200 rounded-xl bg-white shadow-card">
     <li v-for="order in orders" :key="order.id" class="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 px-4 py-3 sm:px-5">
       <div class="min-w-0">
         <div class="flex flex-wrap items-center gap-2">

@@ -32,7 +32,7 @@
 <script setup lang="ts">
 definePageMeta({ middleware: ['vendor-only'] })
 useHead({
-  title: 'Storefront Analytics • Pet Mall Artisan Merchant Portal',
+  title: 'Storefront Analytics • DC Store Artisan Merchant Portal',
   meta: [
     {
       name: 'description',

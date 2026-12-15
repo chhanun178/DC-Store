@@ -66,12 +66,12 @@ function scroll(direction: -1 | 1) {
         </div>
       </div>
     </div>
-    <div v-if="status === 'pending' || status === 'idle'" class="rounded-xl border border-warm-200 bg-white p-5 text-sm text-stone-600" role="status">Loading listings…</div>
-    <div v-else-if="status === 'error'" class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-warm-200 bg-white p-5">
+ <div v-if="status === 'pending' || status === 'idle'" class="rounded-xl bg-white shadow-card p-5 text-sm text-stone-600" role="status">Loading listings…</div>
+ <div v-else-if="status === 'error'" class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white shadow-card p-5">
       <p class="text-sm text-stone-600" role="alert">This section could not load.</p>
       <BaseButton @click="refresh()">Try again</BaseButton>
     </div>
-    <p v-else-if="!data?.items.length" class="rounded-xl border border-warm-200 bg-white p-5 text-sm text-stone-600">No listings available in this section yet.</p>
+ <p v-else-if="!data?.items.length" class="rounded-xl bg-white shadow-card p-5 text-sm text-stone-600">No listings available in this section yet.</p>
     <ul v-else ref="track" v-reveal.group class="shelf-track -mx-6 -mb-7 grid snap-x snap-mandatory scroll-px-6 grid-flow-col gap-3 overflow-x-auto px-6 pb-12 pt-5 sm:gap-4" @scroll.passive="updateControls">
       <li v-for="product in data.items" :key="product.id" class="relative min-w-0 snap-start hover:z-10">
         <MarketplaceProductCard :product="product" />

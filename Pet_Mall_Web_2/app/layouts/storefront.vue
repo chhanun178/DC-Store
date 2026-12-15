@@ -13,7 +13,7 @@ function mobileSearch() {
 </script>
 
 <template>
-  <div class="flex min-h-dvh flex-col overflow-x-hidden bg-[#fbf5f4] font-sans text-[#141b2b] selection:bg-brand-500 selection:text-white">
+  <div class="flex min-h-dvh flex-col overflow-x-hidden bg-warm-50 font-sans text-[#141b2b] selection:bg-brand-500 selection:text-white">
     <LayoutAppHeader>
       <template #navigation>
         <StorefrontHeaderNav />
@@ -27,8 +27,8 @@ function mobileSearch() {
         id="storefront-search-mobile"
         v-model="mobileQuery"
         type="search"
-        placeholder="Search PetMall"
-        class="h-10 min-w-0 flex-1 rounded-full border border-warm-200 bg-[#fdf8f6] px-4 text-sm focus:border-brand-400 focus:outline-none"
+        placeholder="Search DC Store"
+        class="h-10 min-w-0 flex-1 rounded-full border border-warm-200 bg-[#F5F5F7] px-4 text-sm focus:border-brand-400 focus:outline-none"
       >
       <button type="submit" class="h-10 rounded-full bg-brand-600 px-4 text-xs font-bold text-white">Search</button>
       <!-- Favorites & Messages move here on phones to keep the shared header from overflowing -->
@@ -44,7 +44,6 @@ function mobileSearch() {
       <slot />
     </main>
 
-    <LayoutTrustBadges />
     <LayoutAppFooter />
 
     <transition

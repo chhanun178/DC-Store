@@ -78,17 +78,17 @@ const sortedAddresses = computed(() => [...(data.value?.addresses ?? [])]
 
 <template>
   <div class="mx-auto max-w-[960px] space-y-6 pb-4 pt-2 sm:space-y-7 sm:pb-7 sm:pt-4">
-    <p v-if="loading" role="status" class="rounded-xl border border-warm-200 bg-white p-5 text-sm text-stone-600">
+ <p v-if="loading" role="status" class="rounded-xl bg-white shadow-card p-5 text-sm text-stone-600">
       Loading your profile…
     </p>
-    <div v-else-if="error" role="alert" class="rounded-xl border border-warm-200 bg-white p-5">
+ <div v-else-if="error" role="alert" class="rounded-xl bg-white shadow-card p-5">
       <h1 class="text-lg font-bold">Your Profile</h1>
       <p class="my-2 text-sm text-red-700">{{ error }}</p>
       <UiBaseButton @click="load">Try again</UiBaseButton>
     </div>
 
     <template v-else-if="data">
-      <section v-reveal aria-labelledby="customer-name" class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-warm-200 bg-white p-4 sm:p-6">
+ <section v-reveal aria-labelledby="customer-name" class="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white shadow-card p-4 sm:p-6">
         <div class="flex min-w-0 items-center gap-4">
           <ProfileAvatar :src="avatarUrl" :initials="initials" alt="Profile photo" class="size-14 text-xl sm:size-[72px]" />
           <div class="min-w-0">
@@ -126,12 +126,12 @@ const sortedAddresses = computed(() => [...(data.value?.addresses ?? [])]
             <ProfilePetCard :pet="pet" @edit="photoUrl => openEditor({ kind: 'pet', value: pet, photoUrl })" />
           </li>
         </ul>
-        <p v-else class="rounded-xl border border-warm-200 bg-white px-4 py-4 text-sm text-stone-600">You haven’t added any pets yet.</p>
+ <p v-else class="rounded-xl bg-white shadow-card px-4 py-4 text-sm text-stone-600">You haven’t added any pets yet.</p>
       </section>
 
       <section v-reveal aria-labelledby="auto-refills">
         <h2 id="auto-refills" class="mb-2 text-base font-bold text-petdark">Active Auto-Refills</h2>
-        <p class="rounded-xl border border-warm-200 bg-white px-4 py-4 text-sm text-stone-600">Auto-refills are currently unavailable on PetMall.</p>
+ <p class="rounded-xl bg-white shadow-card px-4 py-4 text-sm text-stone-600">Auto-refills are currently unavailable on DC Store.</p>
       </section>
 
       <section v-reveal aria-labelledby="recent-orders">
@@ -140,11 +140,11 @@ const sortedAddresses = computed(() => [...(data.value?.addresses ?? [])]
           <NuxtLink to="/profile/orders" class="rounded py-2 text-xs font-bold text-brand-800 hover:underline focus-visible:outline-brand-700">View All</NuxtLink>
         </div>
         <ProfileOrderList v-if="data.recentOrders.length" :orders="data.recentOrders" />
-        <p v-else class="rounded-xl border border-warm-200 bg-white px-4 py-4 text-sm text-stone-600">You have no orders yet.</p>
+ <p v-else class="rounded-xl bg-white shadow-card px-4 py-4 text-sm text-stone-600">You have no orders yet.</p>
       </section>
 
       <div v-reveal.group class="grid items-start gap-4 md:grid-cols-2">
-        <section aria-labelledby="saved-addresses" class="min-w-0 rounded-xl border border-warm-200 bg-white p-4">
+ <section aria-labelledby="saved-addresses" class="min-w-0 rounded-xl bg-white shadow-card p-4">
           <div class="mb-2 flex items-center justify-between gap-3">
             <h2 id="saved-addresses" class="text-base font-bold text-petdark">Saved Addresses</h2>
             <button type="button" aria-label="Add address" class="shrink-0 rounded py-2 text-xs font-bold text-brand-800 hover:underline focus-visible:outline-brand-700" @click="openEditor({ kind: 'address' })">
@@ -153,7 +153,7 @@ const sortedAddresses = computed(() => [...(data.value?.addresses ?? [])]
           </div>
           <p v-if="addressError" class="mb-2 text-sm text-red-700" role="alert">{{ addressError }}</p>
           <ul v-if="sortedAddresses.length" class="space-y-2">
-            <li v-for="address in sortedAddresses" :key="address.id" class="rounded-lg border border-warm-200 bg-[#fbf5f4] p-3" :aria-label="address.label">
+            <li v-for="address in sortedAddresses" :key="address.id" class="rounded-lg border border-warm-200 bg-[#F5F5F7] p-3" :aria-label="address.label">
               <div class="flex items-start justify-between gap-2">
                 <p class="min-w-0 break-words text-sm font-bold">{{ address.label }}</p>
                 <span v-if="address.isDefault" class="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-semibold text-brand-900">Default</span>
@@ -171,12 +171,12 @@ const sortedAddresses = computed(() => [...(data.value?.addresses ?? [])]
               </div>
             </li>
           </ul>
-          <p v-else class="rounded-lg border border-warm-200 bg-[#fbf5f4] p-3 text-sm text-stone-600">You haven’t saved any addresses yet.</p>
+          <p v-else class="rounded-lg border border-warm-200 bg-[#F5F5F7] p-3 text-sm text-stone-600">You haven’t saved any addresses yet.</p>
         </section>
 
-        <section aria-labelledby="payment-methods" class="min-w-0 rounded-xl border border-warm-200 bg-white p-4">
+ <section aria-labelledby="payment-methods" class="min-w-0 rounded-xl bg-white shadow-card p-4">
           <h2 id="payment-methods" class="mb-2 py-2 text-base font-bold leading-4 text-petdark">Payment Methods</h2>
-          <p class="rounded-lg border border-warm-200 bg-[#fbf5f4] p-3 text-sm text-stone-600">Saved payment methods are currently unavailable on PetMall.</p>
+          <p class="rounded-lg border border-warm-200 bg-[#F5F5F7] p-3 text-sm text-stone-600">Saved payment methods are currently unavailable on DC Store.</p>
         </section>
       </div>
 

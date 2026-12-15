@@ -54,7 +54,7 @@ const emit = defineEmits<{
 
       <button
         type="button"
-        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#9A3412] hover:bg-[#7C2D12] text-white text-sm font-bold transition-all shadow-sm active:scale-95 cursor-pointer"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#03045E] hover:bg-[#7C2D12] text-white text-sm font-bold transition-all shadow-sm active:scale-95 cursor-pointer"
         @click="emit('transferFunds')"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">

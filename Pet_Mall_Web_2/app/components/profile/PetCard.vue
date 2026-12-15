@@ -38,7 +38,7 @@ watch([() => pet.photoVersion, () => user.value?.id], async ([version, owner], _
   <button
     type="button"
     :aria-label="`View or edit ${pet.name}`"
-    class="flex w-full items-center gap-3 rounded-xl border border-warm-200 bg-white px-4 py-3 text-left hover:border-brand-300 focus-visible:outline-brand-700"
+ class="flex w-full items-center gap-3 rounded-xl bg-white px-4 py-3 text-left hover:shadow-card-hover focus-visible:outline-brand-700"
     @click="emit('edit', photoUrl)"
   >
     <ProfileAvatar

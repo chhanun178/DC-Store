@@ -24,7 +24,7 @@ const tabs: Array<{ id: SettingsTabId; label: string }> = [
 </script>
 
 <template>
-  <div class="bg-white rounded-2xl border border-warm-200/90 p-1.5 shadow-card overflow-x-auto no-scrollbar">
+ <div class="bg-white rounded-2xl p-1.5 shadow-card overflow-x-auto no-scrollbar">
     <nav aria-label="Vendor settings sections" class="flex items-center gap-1 min-w-max">
       <button
         v-for="tab in tabs"
@@ -33,7 +33,7 @@ const tabs: Array<{ id: SettingsTabId; label: string }> = [
         class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap"
         :class="
           props.activeTab === tab.id
-            ? 'bg-[#FFF6ED] text-[#D46213] border border-[#FED7AA] shadow-sm'
+            ? 'bg-[#CAF0F8] text-[#0077B6] border border-[#90E0EF] shadow-sm'
             : 'text-stone-600 hover:text-stone-900 hover:bg-warm-50 border border-transparent'
         "
         @click="emit('update:activeTab', tab.id)"

@@ -5,7 +5,7 @@ const { toastMessage } = useStorefrontToast()
 </script>
 
 <template>
-  <div class="flex min-h-dvh flex-col bg-[#fbf5f4] font-sans text-stone-800 selection:bg-brand-500 selection:text-white">
+  <div class="flex min-h-dvh flex-col bg-warm-50 font-sans text-stone-800 selection:bg-brand-500 selection:text-white">
     <LayoutAppHeader home-to="/" responsive-navigation>
       <template #navigation>
         <MarketplaceCatalogNavigation />
@@ -14,7 +14,6 @@ const { toastMessage } = useStorefrontToast()
     <main class="mx-auto w-full max-w-[1440px] flex-1 px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
       <slot />
     </main>
-    <LayoutTrustBadges />
     <LayoutAppFooter>
       <template #links>
         <div>

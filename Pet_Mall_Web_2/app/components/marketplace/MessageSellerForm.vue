@@ -67,7 +67,7 @@ async function submit() {
       rows="3"
       required
       :maxlength="MESSAGE_MAX_LENGTH"
-      class="w-full resize-y rounded-xl border border-warm-200 bg-white px-3 py-2 text-base sm:text-sm text-stone-800 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/15"
+ class="w-full resize-y rounded-xl bg-white shadow-card px-3 py-2 text-base sm:text-sm text-stone-800 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/15"
       @keydown.esc="emit('close')"
     />
     <p v-if="error" role="alert" class="text-sm font-semibold text-red-700">{{ error }}</p>

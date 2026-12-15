@@ -4,7 +4,7 @@
     class="fixed inset-0 z-50 overflow-y-auto bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
     @click.self="closeStaffModal"
   >
-    <div class="bg-white rounded-2xl max-w-xl w-full border border-warm-200 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+ <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
       <!-- Modal Header -->
       <div class="px-6 py-5 border-b border-warm-200/90 flex items-center justify-between bg-warm-50/60">
         <div class="flex items-center gap-3">

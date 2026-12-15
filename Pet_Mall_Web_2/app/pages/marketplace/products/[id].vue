@@ -19,8 +19,8 @@ if (import.meta.server && error.value) {
 }
 
 useSeoMeta({
-  title: () => product.value ? `${product.value.name} | PetMall` : 'Product Details | PetMall',
-  description: () => product.value?.description || product.value?.subtitle || 'Explore products from independent sellers on PetMall.',
+  title: () => product.value ? `${product.value.name} | DC Store` : 'Product Details | DC Store',
+  description: () => product.value?.description || product.value?.subtitle || 'Explore products from independent sellers on DC Store.',
 })
 
 const petTypes = { all: 'All pets', dogs: 'Dogs', cats: 'Cats', other: 'Other pets' }
@@ -74,13 +74,13 @@ function openMessageSeller() {
       </div>
     </div>
 
-    <section v-else-if="unavailable" v-reveal class="rounded-3xl border border-warm-200 bg-white px-6 py-12 text-center shadow-card">
+ <section v-else-if="unavailable" v-reveal class="rounded-3xl bg-white px-6 py-12 text-center shadow-card">
       <h1 class="text-2xl font-bold text-stone-900">Product unavailable</h1>
       <p class="mt-2 text-sm text-stone-600">This product could not be found in the marketplace.</p>
       <NuxtLink to="/marketplace" class="mt-5 inline-block font-semibold text-brand-700 hover:underline">Browse products</NuxtLink>
     </section>
 
-    <section v-else-if="status === 'error' || !product" v-reveal class="rounded-3xl border border-warm-200 bg-white px-6 py-12 text-center shadow-card">
+ <section v-else-if="status === 'error' || !product" v-reveal class="rounded-3xl bg-white px-6 py-12 text-center shadow-card">
       <h1 class="text-2xl font-bold text-stone-900">Product could not load</h1>
       <p role="alert" class="mt-2 text-sm text-stone-600">Please try again in a moment.</p>
       <BaseButton class="mt-5" @click="refresh()">Try again</BaseButton>
@@ -96,7 +96,7 @@ function openMessageSeller() {
           contain
         />
 
-        <section class="min-w-0 space-y-5 rounded-3xl border border-warm-200 bg-white p-5 shadow-card sm:p-7" aria-labelledby="listing-name">
+ <section class="min-w-0 space-y-5 rounded-3xl bg-white p-5 shadow-card sm:p-7" aria-labelledby="listing-name">
           <div>
             <p class="mb-2 text-sm font-bold text-brand-700 [overflow-wrap:anywhere]">By {{ product.sellerName }}</p>
             <h1 id="listing-name" class="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl [overflow-wrap:anywhere]">{{ product.name }}</h1>
@@ -155,7 +155,7 @@ function openMessageSeller() {
         </section>
       </div>
 
-      <section v-if="product.description" v-reveal class="rounded-3xl border border-warm-200 bg-white p-5 shadow-card sm:p-7" aria-labelledby="product-description">
+ <section v-if="product.description" v-reveal class="rounded-3xl bg-white p-5 shadow-card sm:p-7" aria-labelledby="product-description">
         <h2 id="product-description" class="text-xl font-bold text-stone-900">About this {{ product.type }}</h2>
         <p class="mt-2 max-w-prose whitespace-pre-line text-sm leading-relaxed text-stone-700 [overflow-wrap:anywhere]">{{ product.description }}</p>
       </section>

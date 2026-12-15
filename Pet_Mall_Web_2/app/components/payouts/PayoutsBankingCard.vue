@@ -48,11 +48,11 @@ const scheduleOptions: Array<{
 <template>
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
     <!-- Connected Payout Account & Transfer Schedule (8 cols) -->
-    <div class="lg:col-span-8 bg-white rounded-2xl border border-warm-200/90 p-5 sm:p-6 shadow-card space-y-6">
+ <div class="lg:col-span-8 bg-white rounded-2xl p-5 sm:p-6 shadow-card space-y-6">
       <!-- Connected Payout Account -->
       <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-warm-200/80">
         <div class="flex items-start gap-4">
-          <div class="w-12 h-12 rounded-2xl bg-[#FFF6ED] border border-[#FED7AA] text-[#C2410C] flex items-center justify-center shrink-0">
+          <div class="w-12 h-12 rounded-2xl bg-[#CAF0F8] border border-[#90E0EF] text-[#C2410C] flex items-center justify-center shrink-0">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M4 10v8m4-8v8m4-8v8m4-8v8m4-8v8M2 18h20M12 3l9 5H3l9-5z" />
             </svg>
@@ -108,7 +108,7 @@ const scheduleOptions: Array<{
             <input
               :value="props.bankName"
               type="text"
-              class="w-full px-3 py-2 rounded-xl bg-white border border-warm-200 text-sm text-stone-800 focus:outline-none focus:border-brand-500"
+ class="w-full px-3 py-2 rounded-xl bg-white shadow-card text-sm text-stone-800 focus:outline-none focus:border-brand-500"
               @input="emit('update:bankName', ($event.target as HTMLInputElement).value)"
             />
           </div>
@@ -118,7 +118,7 @@ const scheduleOptions: Array<{
               :value="props.accountLast4"
               type="text"
               maxlength="4"
-              class="w-full px-3 py-2 rounded-xl bg-white border border-warm-200 text-sm text-stone-800 focus:outline-none focus:border-brand-500"
+ class="w-full px-3 py-2 rounded-xl bg-white shadow-card text-sm text-stone-800 focus:outline-none focus:border-brand-500"
               @input="emit('update:accountLast4', ($event.target as HTMLInputElement).value)"
             />
           </div>
@@ -134,7 +134,7 @@ const scheduleOptions: Array<{
           </button>
           <button
             type="button"
-            class="px-3.5 py-1.5 rounded-xl bg-[#9A3412] hover:bg-[#7C2D12] text-white text-xs font-bold cursor-pointer"
+            class="px-3.5 py-1.5 rounded-xl bg-[#03045E] hover:bg-[#7C2D12] text-white text-xs font-bold cursor-pointer"
             @click="emit('saveAccount')"
           >
             Save Bank Details
@@ -149,7 +149,7 @@ const scheduleOptions: Array<{
             <h3 class="text-sm font-bold text-stone-900">Transfer Schedule</h3>
             <p class="text-xs text-stone-500 font-medium">Choose how often available funds automatically settle to your bank.</p>
           </div>
-          <span class="text-xs font-semibold text-[#D46213] self-start sm:self-center">
+          <span class="text-xs font-semibold text-[#0077B6] self-start sm:self-center">
             No minimum payout threshold
           </span>
         </div>
@@ -162,7 +162,7 @@ const scheduleOptions: Array<{
             class="text-left p-4 rounded-xl border transition-all cursor-pointer"
             :class="
               props.selectedSchedule === option.id
-                ? 'bg-[#FFF6ED] border-[#EA580C] ring-1 ring-[#EA580C]/20 shadow-sm'
+                ? 'bg-[#CAF0F8] border-[#0077B6] ring-1 ring-[#0077B6]/20 shadow-sm'
                 : 'bg-warm-50/50 border-warm-200 hover:border-warm-300 hover:bg-white'
             "
             @click="emit('update:selectedSchedule', option.id)"
@@ -171,11 +171,11 @@ const scheduleOptions: Array<{
               <span class="text-sm font-bold text-stone-900">{{ option.title }}</span>
               <span
                 class="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0"
-                :class="props.selectedSchedule === option.id ? 'border-[#EA580C]' : 'border-stone-300'"
+                :class="props.selectedSchedule === option.id ? 'border-[#0077B6]' : 'border-stone-300'"
               >
                 <span
                   v-if="props.selectedSchedule === option.id"
-                  class="w-2 h-2 rounded-full bg-[#EA580C]"
+                  class="w-2 h-2 rounded-full bg-[#0077B6]"
                 />
               </span>
             </div>
@@ -187,7 +187,7 @@ const scheduleOptions: Array<{
     </div>
 
     <!-- Payment Processing Fee Information (4 cols) -->
-    <div class="lg:col-span-4 bg-white rounded-2xl border border-warm-200/90 p-5 sm:p-6 shadow-card flex flex-col justify-between space-y-5">
+ <div class="lg:col-span-4 bg-white rounded-2xl p-5 sm:p-6 shadow-card flex flex-col justify-between space-y-5">
       <div class="space-y-4">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
@@ -214,7 +214,7 @@ const scheduleOptions: Array<{
 
           <div class="flex items-center justify-between p-3 rounded-xl bg-warm-50/70 border border-warm-200/70">
             <div>
-              <div class="font-bold text-stone-800">PetMall Platform Fee</div>
+              <div class="font-bold text-stone-800">DC Store Platform Fee</div>
               <div class="text-stone-500">Artisan verified tier</div>
             </div>
             <span class="font-extrabold text-stone-900 text-sm">5.0%</span>

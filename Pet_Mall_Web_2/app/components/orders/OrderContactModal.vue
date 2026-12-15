@@ -4,7 +4,7 @@
     class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-xs transition-opacity"
   >
     <div
-      class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-warm-200 relative animate-in fade-in zoom-in-95 duration-200"
+ class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200"
     >
       <!-- Close button -->
       <button
@@ -88,7 +88,7 @@
         <textarea
           v-model="messageBody"
           rows="4"
-          class="w-full p-3 rounded-xl border border-warm-200 bg-white text-xs text-stone-800 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 resize-none font-sans"
+ class="w-full p-3 rounded-xl bg-white shadow-card text-xs text-stone-800 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 resize-none font-sans"
           placeholder="Write your update..."
         ></textarea>
         <p class="text-[11px] text-stone-400 text-right mt-1">
@@ -130,7 +130,7 @@ const applyTemplate = (type: 'pickup' | 'shipped' | 'appointment') => {
   if (!selectedOrder.value) return
   const o = selectedOrder.value
   if (type === 'pickup') {
-    messageBody.value = `Hi ${o.customer.name}! Your Pet Mall order ${o.displayId} for ${o.customer.petName} is bagged and ready for pickup at ${o.customer.pickupCubby || 'Front Desk Cubby #04'}. Store open until 7:00 PM.`
+    messageBody.value = `Hi ${o.customer.name}! Your DC Store order ${o.displayId} for ${o.customer.petName} is bagged and ready for pickup at ${o.customer.pickupCubby || 'Front Desk Cubby #04'}. Store open until 7:00 PM.`
   } else if (type === 'shipped') {
     messageBody.value = `Hi ${o.customer.name}! Order ${o.displayId} is on its way to you via ${o.shippingCarrier || 'courier'}. Tracking: ${o.trackingNumber || 'Available shortly'}. Thank you for supporting Artisan Paws!`
   } else if (type === 'appointment') {

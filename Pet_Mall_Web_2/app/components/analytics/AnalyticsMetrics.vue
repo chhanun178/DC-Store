@@ -1,7 +1,7 @@
 <template>
   <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
     <!-- Card 1: Total Storefront Visits -->
-    <div class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card flex flex-col justify-between hover:border-sky-300 transition-all group">
+ <div class="bg-white rounded-2xl p-5 shadow-card flex flex-col justify-between hover:shadow-card-hover transition-all group">
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-wider text-stone-600 group-hover:text-sky-700 transition-colors">
           Total Storefront Visits
@@ -34,7 +34,7 @@
     </div>
 
     <!-- Card 2: Unique Pet Owners -->
-    <div class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card flex flex-col justify-between hover:border-amber-300 transition-all group">
+ <div class="bg-white rounded-2xl p-5 shadow-card flex flex-col justify-between hover:shadow-card-hover transition-all group">
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-wider text-stone-600 group-hover:text-amber-700 transition-colors">
           Unique Pet Owners
@@ -71,7 +71,7 @@
     </div>
 
     <!-- Card 3: Storefront Conversion -->
-    <div class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card flex flex-col justify-between hover:border-blue-300 transition-all group">
+ <div class="bg-white rounded-2xl p-5 shadow-card flex flex-col justify-between hover:shadow-card-hover transition-all group">
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-wider text-stone-600 group-hover:text-blue-700 transition-colors">
           Storefront Conversion
@@ -103,12 +103,12 @@
     </div>
 
     <!-- Card 4: Repeat Customer Rate -->
-    <div class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card flex flex-col justify-between hover:border-orange-300 transition-all group">
+ <div class="bg-white rounded-2xl p-5 shadow-card flex flex-col justify-between hover:shadow-card-hover transition-all group">
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-wider text-stone-600 group-hover:text-orange-700 transition-colors">
           Repeat Customer Rate
         </span>
-        <div class="w-9 h-9 rounded-xl bg-orange-50 text-[#EA580C] border border-orange-200/60 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+        <div class="w-9 h-9 rounded-xl bg-orange-50 text-[#0077B6] border border-orange-200/60 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
@@ -129,7 +129,7 @@
         </div>
         <div class="mt-3 flex items-center justify-between text-xs font-medium pt-1 border-t border-warm-100">
           <span class="text-stone-600">{{ metrics.repeatCustomerRate.subtextLeft }}</span>
-          <span class="text-[#D46213] font-bold">{{ metrics.repeatCustomerRate.subtextRight }}</span>
+          <span class="text-[#0077B6] font-bold">{{ metrics.repeatCustomerRate.subtextRight }}</span>
         </div>
       </div>
     </div>

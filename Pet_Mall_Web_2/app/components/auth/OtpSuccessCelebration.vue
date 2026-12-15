@@ -21,7 +21,7 @@ withDefaults(defineProps<Props>(), {
       <!-- Expanding Radial Halo -->
       <span
         class="absolute inset-1 rounded-full otp-halo"
-        :class="accent === 'vendor' ? 'bg-[#1B6B52]/15' : 'bg-emerald-500/15'"
+        :class="accent === 'vendor' ? 'bg-[#0077B6]/15' : 'bg-emerald-500/15'"
         aria-hidden="true"
       />
 
@@ -36,7 +36,7 @@ withDefaults(defineProps<Props>(), {
       <!-- Main Check Circle -->
       <div
         class="relative w-16 h-16 rounded-full flex items-center justify-center text-white shadow-sm otp-circle-pop"
-        :class="accent === 'vendor' ? 'bg-[#1B6B52]' : 'bg-emerald-600'"
+        :class="accent === 'vendor' ? 'bg-[#0077B6]' : 'bg-emerald-600'"
       >
         <svg
           class="w-8 h-8"
@@ -57,7 +57,7 @@ withDefaults(defineProps<Props>(), {
       class="text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full mb-3"
       :class="
         accent === 'vendor'
-          ? 'bg-[#1B6B52]/10 text-[#1B6B52]'
+          ? 'bg-[#0077B6]/10 text-[#0077B6]'
           : 'bg-emerald-50 text-emerald-700'
       "
     >
@@ -75,7 +75,7 @@ withDefaults(defineProps<Props>(), {
     <div class="mt-6 w-48 h-1 rounded-full bg-warm-200 overflow-hidden" aria-hidden="true">
       <div
         class="h-full w-full origin-left otp-progress"
-        :class="accent === 'vendor' ? 'bg-[#1B6B52]' : 'bg-emerald-600'"
+        :class="accent === 'vendor' ? 'bg-[#0077B6]' : 'bg-emerald-600'"
       />
     </div>
   </div>

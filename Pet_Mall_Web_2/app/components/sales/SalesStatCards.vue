@@ -1,7 +1,7 @@
 <template>
   <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
     <!-- Card 1: Gross Sales -->
-    <div class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card flex flex-col justify-between">
+ <div class="bg-white rounded-2xl p-5 shadow-card flex flex-col justify-between">
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-wider text-stone-600">Gross Sales</span>
         <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 border border-amber-200/60 flex items-center justify-center shrink-0">
@@ -25,7 +25,7 @@
     </div>
 
     <!-- Card 2: Physical Goods -->
-    <div class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card flex flex-col justify-between">
+ <div class="bg-white rounded-2xl p-5 shadow-card flex flex-col justify-between">
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-wider text-stone-600">Physical Goods</span>
         <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 border border-blue-200/60 flex items-center justify-center shrink-0">
@@ -39,7 +39,7 @@
         <div class="text-2xl font-extrabold tracking-tight text-stone-900">$17,420.00</div>
         <div class="mt-3.5 flex items-center gap-3 text-xs">
           <div class="flex-1 h-2 rounded-full bg-warm-100 overflow-hidden">
-            <div class="h-full rounded-full bg-[#EA580C]" style="width: 70.1%; background-color: #EA580C;"></div>
+            <div class="h-full rounded-full bg-[#0077B6]" style="width: 70.1%; background-color: #0077B6;"></div>
           </div>
           <span class="font-bold text-stone-700 shrink-0">70.1%</span>
         </div>
@@ -47,7 +47,7 @@
     </div>
 
     <!-- Card 3: Holistic Services -->
-    <div class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card flex flex-col justify-between">
+ <div class="bg-white rounded-2xl p-5 shadow-card flex flex-col justify-between">
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-wider text-stone-600">Holistic Services</span>
         <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 border border-sky-200/60 flex items-center justify-center shrink-0">
@@ -69,7 +69,7 @@
     </div>
 
     <!-- Card 4: Average Order Value -->
-    <div class="bg-white rounded-2xl border border-warm-200/90 p-5 shadow-card flex flex-col justify-between">
+ <div class="bg-white rounded-2xl p-5 shadow-card flex flex-col justify-between">
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-wider text-stone-600">Average Order Value</span>
         <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 border border-amber-200/60 flex items-center justify-center shrink-0">

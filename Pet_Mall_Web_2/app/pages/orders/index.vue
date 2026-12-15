@@ -54,7 +54,7 @@
     <!-- Empty State (When no orders match active filters) -->
     <div
       v-else
-      class="bg-white rounded-3xl border border-warm-200 p-12 text-center shadow-card space-y-4"
+ class="bg-white rounded-3xl p-12 text-center shadow-card space-y-4"
     >
       <div class="w-16 h-16 rounded-3xl bg-warm-100 text-stone-400 mx-auto flex items-center justify-center">
         <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -124,7 +124,7 @@ const hasActiveFilters = computed(() => {
 })
 
 useHead({
-  title: 'Orders & Bookings • Artisan Paws Co. | Pet Mall',
+  title: 'Orders & Bookings • Artisan Paws Co. | DC Store',
   meta: [
     {
       name: 'description',

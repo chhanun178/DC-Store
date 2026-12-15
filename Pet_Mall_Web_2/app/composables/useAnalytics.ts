@@ -88,8 +88,8 @@ const baseFunnel: FunnelStep[] = [
     displayCount: '1,468',
     percentage: 3.82,
     displayPercentage: '3.82% Total',
-    colorClass: 'bg-[#EA580C]',
-    badgeClass: 'bg-orange-100 text-[#D46213] border-orange-200',
+    colorClass: 'bg-[#0077B6]',
+    badgeClass: 'bg-orange-100 text-[#0077B6] border-orange-200',
   },
 ]
 
@@ -232,7 +232,7 @@ const baseHeroProducts: HeroProduct[] = [
     title: 'Stress-Free Coat & Skin Spa',
     type: 'service',
     badgeLabel: 'SERVICE STAR',
-    badgeColorClass: 'bg-orange-100 text-[#D46213] border-orange-200/60',
+    badgeColorClass: 'bg-orange-100 text-[#0077B6] border-orange-200/60',
     conversionRate: '6.2% conv',
     unitsOrBookings: 184,
     unitsLabel: '184 bookings',

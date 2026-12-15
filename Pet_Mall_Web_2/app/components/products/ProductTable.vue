@@ -52,7 +52,7 @@ function act(action: (typeof actions)[number]['event'], item: InventoryItem) {
       <tr v-for="item in items" :key="item.id" role="row" class="catalog-row">
         <th scope="row" role="rowheader" class="item-cell font-normal">
           <div class="flex min-w-0 items-center gap-3 sm:gap-4">
-            <div class="relative grid size-14 shrink-0 place-items-center overflow-hidden rounded-lg bg-[#e9edff] text-[#006398]">
+            <div class="relative grid size-14 shrink-0 place-items-center overflow-hidden rounded-lg bg-[#e9edff] text-[#0077B6]">
               <svg v-if="item.type === 'service'" aria-hidden="true" class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-5 0-9-4.5-9-11 4 0 8 3 9 6 1-3 5-6 9-6 0 6.5-4 11-9 11Zm0 0c-3-5-3-12 0-17 3 5 3 12 0 17Z" />
               </svg>
@@ -77,7 +77,7 @@ function act(action: (typeof actions)[number]['event'], item: InventoryItem) {
             </div>
           </div>
         </th>
-        <td role="cell" class="type-cell text-[13px] text-[#584237]">
+        <td role="cell" class="type-cell text-[13px] text-[#03045E]">
           <span v-if="item.type === 'service'" class="rounded-md bg-[#e2f0ff] px-2 py-0.5 font-medium text-[#00476e]">Service</span>
           <span v-else>Product</span>
         </td>
@@ -93,7 +93,7 @@ function act(action: (typeof actions)[number]['event'], item: InventoryItem) {
             <span
               aria-hidden="true"
               class="size-2 shrink-0 rounded-full"
-              :class="item.stock <= 5 ? 'bg-[#ef4444]' : item.type === 'service' ? 'bg-[#006398]' : 'bg-[#10b981]'"
+              :class="item.stock <= 5 ? 'bg-[#ef4444]' : item.type === 'service' ? 'bg-[#0077B6]' : 'bg-[#10b981]'"
             />
             <span>{{ availability(item) }}</span>
           </div>
@@ -105,7 +105,7 @@ function act(action: (typeof actions)[number]['event'], item: InventoryItem) {
             :disabled="busy"
             :aria-label="`Active listing for ${item.name}`"
             :class="item.isActive ? '!bg-[#fdba74]' : ''"
-            class="align-middle focus-visible:ring-2 focus-visible:ring-[#006398] disabled:opacity-60"
+            class="align-middle focus-visible:ring-2 focus-visible:ring-[#0077B6] disabled:opacity-60"
             @update:model-value="emit('status', item, $event)"
           />
           <span class="ml-2 text-xs text-[#6b7280] sm:sr-only">{{ item.isActive ? 'Active' : 'Inactive' }}</span>
@@ -116,7 +116,7 @@ function act(action: (typeof actions)[number]['event'], item: InventoryItem) {
               v-for="action in actions"
               :key="action.event"
               type="button"
-              class="grid size-9 place-items-center rounded-md transition enabled:hover:bg-[#f1f3ff] enabled:hover:text-[#141b2b] disabled:opacity-50 sm:size-8"
+              class="grid size-9 place-items-center rounded-md transition enabled:hover:bg-[#CAF0F8] enabled:hover:text-[#141b2b] disabled:opacity-50 sm:size-8"
               :class="{ 'enabled:hover:!text-[#ba1a1a]': action.event === 'delete' }"
               :title="action.event === 'stock' ? 'Update stock' : action.label"
               :aria-label="`${action.label} ${item.name}`"

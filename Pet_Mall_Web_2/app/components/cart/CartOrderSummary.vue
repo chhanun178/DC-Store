@@ -24,7 +24,7 @@ const empty = computed(() => items.value.length === 0)
 </script>
 
 <template>
-  <aside class="rounded-2xl border border-warm-200 bg-white p-5 shadow-card sm:p-6" aria-labelledby="summary-title">
+ <aside class="rounded-2xl bg-white p-5 shadow-card sm:p-6" aria-labelledby="summary-title">
     <h2 id="summary-title" class="text-base font-bold text-[#141b2b]">Order Summary</h2>
 
     <dl class="mt-4 space-y-2.5 text-sm">
@@ -59,7 +59,7 @@ const empty = computed(() => items.value.length === 0)
           type="text"
           autocomplete="off"
           placeholder="Enter code"
-          class="h-10 min-w-0 flex-1 rounded-xl border border-warm-200 bg-[#fdf8f6] px-3 text-sm uppercase placeholder:normal-case focus:border-brand-400 focus:outline-none"
+          class="h-10 min-w-0 flex-1 rounded-xl border border-warm-200 bg-[#F5F5F7] px-3 text-sm uppercase placeholder:normal-case focus:border-brand-400 focus:outline-none"
           :aria-describedby="feedback ? 'coupon-feedback' : undefined"
         >
         <button type="submit" class="h-10 shrink-0 rounded-xl bg-[#141b2b] px-4 text-xs font-bold text-white hover:bg-stone-800">Apply</button>

@@ -2,8 +2,8 @@
 definePageMeta({ layout: 'marketplace', middleware: ['customer-only'] })
 
 useSeoMeta({
-  title: 'Messages | PetMall',
-  description: 'Your conversations with PetMall sellers.',
+  title: 'Messages | DC Store',
+  description: 'Your conversations with DC Store sellers.',
   robots: 'noindex',
 })
 </script>

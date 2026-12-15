@@ -4,7 +4,7 @@
     class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-xs transition-opacity"
   >
     <div
-      class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-warm-200 relative animate-in fade-in zoom-in-95 duration-200"
+ class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200"
     >
       <!-- Close button -->
       <button
@@ -18,7 +18,7 @@
 
       <!-- Modal Title -->
       <div class="flex items-center gap-3 mb-5">
-        <div class="w-10 h-10 rounded-2xl bg-[#FFF4E5] text-[#D46213] flex items-center justify-center shrink-0">
+        <div class="w-10 h-10 rounded-2xl bg-[#CAF0F8] text-[#0077B6] flex items-center justify-center shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
           </svg>
@@ -61,7 +61,7 @@
               type="button"
               @click="carrier = 'UPS Ground'"
               class="py-2.5 px-3 rounded-xl border text-xs font-bold transition-all text-center flex flex-col items-center justify-center gap-1"
-              :class="carrier === 'UPS Ground' ? 'border-[#EA580C] bg-[#FFF7ED] text-[#C2410C] ring-1 ring-[#FB923C]' : 'border-warm-200 bg-white text-stone-700 hover:bg-stone-50'"
+              :class="carrier === 'UPS Ground' ? 'border-[#0077B6] bg-[#FFF7ED] text-[#C2410C] ring-1 ring-[#FB923C]' : 'border-warm-200 bg-white text-stone-700 hover:bg-stone-50'"
             >
               <span>UPS Ground</span>
               <span class="text-[10px] text-stone-400 font-normal">1-2 Business Days</span>
@@ -70,7 +70,7 @@
               type="button"
               @click="carrier = 'FedEx Home'"
               class="py-2.5 px-3 rounded-xl border text-xs font-bold transition-all text-center flex flex-col items-center justify-center gap-1"
-              :class="carrier === 'FedEx Home' ? 'border-[#EA580C] bg-[#FFF7ED] text-[#C2410C] ring-1 ring-[#FB923C]' : 'border-warm-200 bg-white text-stone-700 hover:bg-stone-50'"
+              :class="carrier === 'FedEx Home' ? 'border-[#0077B6] bg-[#FFF7ED] text-[#C2410C] ring-1 ring-[#FB923C]' : 'border-warm-200 bg-white text-stone-700 hover:bg-stone-50'"
             >
               <span>FedEx Home</span>
               <span class="text-[10px] text-stone-400 font-normal">2-3 Business Days</span>
@@ -79,7 +79,7 @@
               type="button"
               @click="carrier = 'USPS Priority'"
               class="py-2.5 px-3 rounded-xl border text-xs font-bold transition-all text-center flex flex-col items-center justify-center gap-1"
-              :class="carrier === 'USPS Priority' ? 'border-[#EA580C] bg-[#FFF7ED] text-[#C2410C] ring-1 ring-[#FB923C]' : 'border-warm-200 bg-white text-stone-700 hover:bg-stone-50'"
+              :class="carrier === 'USPS Priority' ? 'border-[#0077B6] bg-[#FFF7ED] text-[#C2410C] ring-1 ring-[#FB923C]' : 'border-warm-200 bg-white text-stone-700 hover:bg-stone-50'"
             >
               <span>USPS Priority</span>
               <span class="text-[10px] text-stone-400 font-normal">1-3 Business Days</span>
@@ -98,7 +98,7 @@
                 v-model="trackingNumber"
                 type="text"
                 required
-                class="w-full px-3 py-2 rounded-xl border border-warm-200 bg-white text-xs font-mono text-stone-800 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
+ class="w-full px-3 py-2 rounded-xl bg-white shadow-card text-xs font-mono text-stone-800 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
               />
               <button
                 type="button"
@@ -120,7 +120,7 @@
               type="number"
               step="0.05"
               min="0.1"
-              class="w-full px-3 py-2 rounded-xl border border-warm-200 bg-white text-xs font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
+ class="w-full px-3 py-2 rounded-xl bg-white shadow-card text-xs font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
             />
           </div>
         </div>
@@ -156,7 +156,7 @@
           </button>
           <button
             type="submit"
-            class="px-5 py-2.5 rounded-xl bg-[#FB923C] hover:bg-[#F97316] text-stone-900 text-xs font-bold transition-all shadow-xs active:scale-[0.98]"
+            class="px-5 py-2.5 rounded-xl bg-[#FB923C] hover:bg-[#0077B6] text-stone-900 text-xs font-bold transition-all shadow-xs active:scale-[0.98]"
           >
             Confirm & Dispatch Parcel
           </button>

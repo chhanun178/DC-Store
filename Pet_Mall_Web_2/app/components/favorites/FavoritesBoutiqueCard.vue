@@ -11,7 +11,7 @@ const toggleLabel = computed(() => {
 </script>
 
 <template>
-  <article class="flex flex-col gap-4 rounded-2xl border border-warm-200 bg-white p-4 shadow-card sm:flex-row sm:p-5">
+ <article class="flex flex-col gap-4 rounded-2xl bg-white p-4 shadow-card sm:flex-row sm:p-5">
     <StorefrontPhoto :src="boutique.image" :alt="boutique.name" class="aspect-[16/9] w-full shrink-0 rounded-xl sm:aspect-square sm:w-32" />
     <div class="flex min-w-0 flex-1 flex-col">
       <div class="flex flex-wrap items-start justify-between gap-2">

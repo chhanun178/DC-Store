@@ -4,7 +4,7 @@ import { useMessagesSocket } from '~/composables/chat/useMessagesSocket'
 import { useUnreadMessages } from '~/composables/chat/useMessages'
 
 definePageMeta({ layout: false, middleware: ['auth'], mobileVendor: true })
-useSeoMeta({ title: 'Notifications | PetMall', robots: 'noindex' })
+useSeoMeta({ title: 'Notifications | DC Store', robots: 'noindex' })
 
 interface Alert {
   conversationId: string
@@ -89,7 +89,7 @@ if (import.meta.client) {
         <h1 id="alerts-heading" class="text-3xl font-bold tracking-tight text-stone-900">Notifications</h1>
         <p class="mt-1 text-sm text-stone-600">{{ isVendor ? 'Messages from your customers.' : 'Messages from the shops you contact.' }}</p>
       </header>
-      <div v-reveal class="overflow-hidden rounded-2xl border border-warm-200 bg-white shadow-card">
+ <div v-reveal class="overflow-hidden rounded-2xl bg-white shadow-card">
         <div class="flex gap-2 border-b border-warm-200 p-4" aria-label="Filter notifications" role="group">
           <button v-for="choice in filters" :key="choice" type="button"
             class="rounded-full px-4 py-2 text-sm font-semibold" :aria-pressed="filter === choice"

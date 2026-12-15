@@ -8,8 +8,8 @@ import SettingsSecondaryTab from '~/components/settings/SettingsSecondaryTab.vue
 import { useProducts } from '~/composables/useProducts'
 
 useHead({
-  title: 'Vendor Settings • Velvet Paws Atelier | Pet Mall',
-  meta: [{ name: 'description', content: 'Configure your Pet Mall vendor storefront profile, operating hours, policies, and notifications.' }],
+  title: 'Vendor Settings • Velvet Paws Atelier | DC Store',
+  meta: [{ name: 'description', content: 'Configure your DC Store vendor storefront profile, operating hours, policies, and notifications.' }],
 })
 
 const { showToast } = useProducts()

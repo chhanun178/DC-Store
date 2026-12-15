@@ -21,8 +21,8 @@
       <div>
         <div class="flex items-center gap-2.5 flex-wrap">
           <h1 class="text-2xl font-bold text-stone-900 tracking-tight">Orders & Bookings</h1>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FFF4E5] text-[#D46213] border border-[#FED7AA]">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#EA580C] animate-pulse"></span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#CAF0F8] text-[#0077B6] border border-[#90E0EF]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#0077B6] animate-pulse"></span>
             Live Pipeline
           </span>
         </div>

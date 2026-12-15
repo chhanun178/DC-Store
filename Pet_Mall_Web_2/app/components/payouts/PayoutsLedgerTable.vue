@@ -65,7 +65,7 @@ const goToPage = (page: number) => {
 </script>
 
 <template>
-  <div class="bg-white rounded-2xl border border-warm-200/90 shadow-card overflow-hidden">
+ <div class="bg-white rounded-2xl shadow-card overflow-hidden">
     <!-- Header & Filters -->
     <div class="p-5 sm:p-6 border-b border-warm-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div>
@@ -88,7 +88,7 @@ const goToPage = (page: number) => {
             v-model="searchQuery"
             type="text"
             placeholder="Search payout reference..."
-            class="w-full pl-10 pr-4 py-2 rounded-xl bg-warm-50/60 border border-warm-200 text-stone-800 placeholder-stone-500 text-sm focus:outline-none focus:bg-white focus:border-brand-500 shadow-sm"
+ class="w-full pl-10 pr-4 py-2 rounded-xl bg-warm-50/60 text-stone-800 placeholder-stone-500 text-sm focus:outline-none focus:bg-white focus:border-brand-500 shadow-sm"
             @input="currentPage = 1"
           />
         </div>
@@ -218,7 +218,7 @@ const goToPage = (page: number) => {
           class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center transition-colors cursor-pointer"
           :class="
             currentPage === page
-              ? 'bg-[#9A3412] text-white shadow-sm'
+              ? 'bg-[#03045E] text-white shadow-sm'
               : 'border border-warm-200 text-stone-700 hover:bg-warm-50'
           "
           @click="goToPage(page)"

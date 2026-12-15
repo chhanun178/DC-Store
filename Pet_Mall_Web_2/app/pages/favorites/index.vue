@@ -4,7 +4,7 @@ import { useFavorites } from '~/composables/favorites/useFavorites'
 import type { FavoriteCategory, FavoriteItem } from '~/types/storefront'
 
 definePageMeta({ layout: 'marketplace' })
-useHead({ title: 'Favorites & Wishlist | PetMall' })
+useHead({ title: 'Favorites & Wishlist | DC Store' })
 
 const { items: saved, loading, isFavorite, toggleFavorite, isPurchasable, toCartProduct } = useFavorites()
 const cart = useCart()
@@ -91,7 +91,7 @@ function resetFilters() {
       <div class="mt-4 max-w-2xl">
         <h1 class="text-2xl font-bold tracking-tight text-[#141b2b] sm:text-3xl">My Saved Favorites &amp; Wishlists</h1>
         <p class="mt-2 text-sm leading-relaxed text-stone-500">
-          Everything you've hearted across PetMall's artisan stalls and spa studios, organized by pet so restocking and booking take seconds.
+          Everything you've hearted across DC Store's artisan stalls and spa studios, organized by pet so restocking and booking take seconds.
         </p>
       </div>
     </section>
@@ -162,14 +162,14 @@ function resetFilters() {
             @book="showToast(`Booking for ${item.name} opens soon`)"
           />
         </div>
-        <div v-else-if="loading" class="rounded-2xl border border-warm-200 bg-white px-6 py-12 text-center" aria-busy="true">
+ <div v-else-if="loading" class="rounded-2xl bg-white shadow-card px-6 py-12 text-center" aria-busy="true">
           <p role="status" class="text-sm text-stone-500">Loading your favorites…</p>
         </div>
-        <div v-else-if="!saved.length" class="rounded-2xl border border-dashed border-warm-300 bg-white px-6 py-12 text-center">
+ <div v-else-if="!saved.length" class="rounded-2xl bg-white shadow-card px-6 py-12 text-center">
           <p class="text-sm font-semibold">You haven't saved any products yet.</p>
           <NuxtLink to="/marketplace" class="mt-3 inline-block text-xs font-bold text-brand-600 hover:underline">Browse the marketplace</NuxtLink>
         </div>
-        <div v-else class="rounded-2xl border border-dashed border-warm-300 bg-white px-6 py-12 text-center">
+ <div v-else class="rounded-2xl bg-white shadow-card px-6 py-12 text-center">
           <p class="text-sm font-semibold">No saved items match these filters.</p>
           <button type="button" class="mt-3 text-xs font-bold text-brand-600 hover:underline" @click="resetFilters">Clear filters</button>
         </div>

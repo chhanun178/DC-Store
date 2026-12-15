@@ -17,7 +17,7 @@ const heroImage = computed(() =>
 
 const heroAlt = computed(() =>
   isVendor.value
-    ? 'Pet Mall partner boutique with a happy dog'
+    ? 'DC Store partner boutique with a happy dog'
     : 'Happy golden retriever and cat in a bright warm home',
 )
 
@@ -71,7 +71,7 @@ const headlineLine2 = computed(() =>
             />
           </svg>
         </span>
-        <span class="text-lg font-bold tracking-tight">Pet Mall</span>
+        <span class="text-lg font-bold tracking-tight">DC Store</span>
       </NuxtLink>
 
       <div

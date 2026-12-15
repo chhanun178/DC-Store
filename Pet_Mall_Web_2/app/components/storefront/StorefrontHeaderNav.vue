@@ -39,7 +39,7 @@ const iconClass = 'relative grid h-9 w-9 place-items-center rounded-full text-st
         v-model="query"
         type="search"
         placeholder="Search balms, treats, groomers…"
-        class="h-9 min-w-0 flex-1 rounded-l-full border border-r-0 border-warm-200 bg-[#fdf8f6] px-4 text-sm text-stone-800 placeholder-stone-400 focus:border-brand-400 focus:outline-none"
+        class="h-9 min-w-0 flex-1 rounded-l-full border border-r-0 border-warm-200 bg-[#F5F5F7] px-4 text-sm text-stone-800 placeholder-stone-400 focus:border-brand-400 focus:outline-none"
       >
       <button type="submit" class="h-9 shrink-0 rounded-r-full bg-brand-600 px-4 text-xs font-bold text-white transition-colors hover:bg-brand-700">
         Search

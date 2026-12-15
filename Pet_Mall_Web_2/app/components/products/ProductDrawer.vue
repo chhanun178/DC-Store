@@ -109,7 +109,7 @@ function submit() {
         <h2 id="product-drawer-title" class="text-xl font-bold sm:text-2xl">
           {{ item ? `Edit ${type}` : `Add a new ${type}` }}
         </h2>
-        <button type="button" aria-label="Close editor" :disabled="saving" class="rounded-lg p-2 hover:bg-[#f1f3ff]" @click="emit('close')">
+        <button type="button" aria-label="Close editor" :disabled="saving" class="rounded-lg p-2 hover:bg-[#CAF0F8]" @click="emit('close')">
           <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
           </svg>
@@ -163,7 +163,7 @@ function submit() {
               <input v-model.number="cost" required type="number" min="0" max="999999.99" step="0.01" inputmode="decimal">
             </label>
           </div>
-          <div class="flex items-center justify-between gap-2 rounded-lg bg-[#f1f3ff] p-3 text-sm">
+          <div class="flex items-center justify-between gap-2 rounded-lg bg-[#CAF0F8] p-3 text-sm">
             <span class="text-[#6b7280]">Margin / Profit</span>
             <span class="font-semibold">{{ margin }}</span>
           </div>
@@ -176,7 +176,7 @@ function submit() {
         <section class="space-y-3" aria-labelledby="listing-media">
           <h3 id="listing-media" class="font-bold">Media</h3>
           <label
-            class="image-picker grid cursor-pointer place-items-center gap-1 rounded-xl border border-dashed border-[#cdd3e7] p-4 text-center hover:bg-[#f1f3ff] focus-within:ring-2 focus-within:ring-[#006398]"
+            class="image-picker grid cursor-pointer place-items-center gap-1 rounded-xl border border-dashed border-[#cdd3e7] p-4 text-center hover:bg-[#CAF0F8] focus-within:ring-2 focus-within:ring-[#0077B6]"
             @dragover.prevent
             @drop.prevent="chooseImage($event.dataTransfer?.files[0])"
           >
@@ -192,7 +192,7 @@ function submit() {
             <svg v-else aria-hidden="true" class="mb-1 size-6 text-[#6b7280]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            <span class="font-semibold text-[#9d4300]">{{ preview || (existingImage && !removeImage) ? 'Replace image' : 'Click to upload or drag and drop' }}</span>
+            <span class="font-semibold text-[#03045E]">{{ preview || (existingImage && !removeImage) ? 'Replace image' : 'Click to upload or drag and drop' }}</span>
             <span class="text-xs text-[#6b7280]">JPEG, PNG or WebP · up to 5 MB</span>
           </label>
           <button
@@ -203,7 +203,7 @@ function submit() {
           >
             {{ preview || imageError ? 'Clear selection' : 'Remove image' }}
           </button>
-          <button v-if="removeImage && !imageError" type="button" class="text-sm font-semibold text-[#006398] hover:underline" @click="removeImage = false">Keep image</button>
+          <button v-if="removeImage && !imageError" type="button" class="text-sm font-semibold text-[#0077B6] hover:underline" @click="removeImage = false">Keep image</button>
           <p v-if="imageError" role="alert" class="text-sm text-[#ba1a1a]">{{ imageError }}</p>
         </section>
       </fieldset>
@@ -211,7 +211,7 @@ function submit() {
       <footer class="space-y-2 border-t border-[#edf0ff] bg-white px-5 py-4 sm:px-6">
         <p v-if="error" role="alert" class="text-sm text-[#ba1a1a]">{{ error }}</p>
         <div class="flex justify-end gap-3">
-          <button type="button" :disabled="saving" class="rounded-lg px-4 py-2.5 text-sm font-semibold hover:bg-[#f1f3ff]" @click="emit('close')">Cancel</button>
+          <button type="button" :disabled="saving" class="rounded-lg px-4 py-2.5 text-sm font-semibold hover:bg-[#CAF0F8]" @click="emit('close')">Cancel</button>
           <button type="submit" :disabled="saving" class="rounded-lg bg-[#fdba74] px-6 py-2.5 text-sm font-semibold text-[#582200] hover:bg-[#ffab58] disabled:opacity-60">
             {{ saving ? 'Saving…' : 'Save' }}
           </button>
@@ -229,7 +229,7 @@ function submit() {
 }
 
 .product-drawer :is(input:not([type=file]), select, textarea) {
-  @apply w-full min-w-0 rounded-lg border border-[#e5e7eb] bg-white px-3 py-2 text-sm font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#006398];
+  @apply w-full min-w-0 rounded-lg border border-[#e5e7eb] bg-white px-3 py-2 text-sm font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0077B6];
 }
 
 .product-drawer textarea { @apply resize-y; }

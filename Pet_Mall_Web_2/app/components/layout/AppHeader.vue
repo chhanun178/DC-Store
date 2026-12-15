@@ -20,7 +20,6 @@ const {
   isCustomer,
   displayName,
   initials,
-  logout,
 } = useAuth()
 const { unread } = useUnreadMessages()
 const { avatarUrl } = useCustomerAvatar()
@@ -37,17 +36,8 @@ const { avatarUrl } = useCustomerAvatar()
     >
       <!-- Left: Logo -->
       <div class="flex shrink-0 items-center">
-        <NuxtLink :to="homeTo" class="flex items-center gap-2 group">
-          <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-600 font-bold group-hover:bg-brand-500 group-hover:text-white transition-colors">
-            <svg class="w-4.5 h-4.5 sm:w-5 sm:h-5 fill-current" viewBox="0 0 24 24">
-              <ellipse cx="8.5" cy="5" rx="2" ry="3"/>
-              <ellipse cx="15.5" cy="5" rx="2" ry="3"/>
-              <ellipse cx="4.5" cy="10" rx="2" ry="3"/>
-              <ellipse cx="19.5" cy="10" rx="2" ry="3"/>
-              <path d="M12 10.5c-3.3 0-6 2.3-6 5.5 0 2.2 1.8 4 4 4 1.2 0 1.5-.7 2-.7s.8.7 2 .7c2.2 0 4-1.8 4-4 0-3.2-2.7-5.5-6-5.5z"/>
-            </svg>
-          </div>
-          <span class="text-lg sm:text-xl font-bold tracking-tight text-stone-900">Pet<span :class="catalog ? '' : 'text-brand-600'">{{ catalog ? ' Mall' : 'Mall' }}</span></span>
+        <NuxtLink :to="homeTo" class="flex items-center">
+          <span class="text-lg sm:text-xl font-bold tracking-tight text-stone-900">DC <span :class="catalog ? '' : 'text-brand-600'">Store</span></span>
         </NuxtLink>
       </div>
 
@@ -107,7 +97,7 @@ const { avatarUrl } = useCustomerAvatar()
               class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs ring-2 ring-warm-200 transition-all"
               :class="
                 isVendor
-                  ? (catalog ? 'bg-[#9d4300] text-white group-hover:ring-[#9d4300]/40' : 'bg-[#1B6B52] text-white group-hover:ring-[#1B6B52]/40')
+                  ? (catalog ? 'bg-[#03045E] text-white group-hover:ring-[#03045E]/40' : 'bg-[#0077B6] text-white group-hover:ring-[#0077B6]/40')
                   : 'bg-brand-600 text-white group-hover:ring-brand-500/40'
               "
             >
@@ -119,20 +109,12 @@ const { avatarUrl } = useCustomerAvatar()
               </span>
               <span
                 class="text-[10px] font-semibold uppercase tracking-wide"
-                :class="isVendor ? 'text-[#1B6B52]' : 'text-brand-600'"
+                :class="isVendor ? 'text-[#0077B6]' : 'text-brand-600'"
               >
                 {{ isVendor ? 'Vendor' : 'Customer' }}
               </span>
             </div>
           </NuxtLink>
-
-          <button
-            type="button"
-            class="text-xs font-medium text-stone-500 hover:text-stone-900 px-2.5 py-1 rounded-lg border border-warm-200 hover:bg-warm-50 transition-colors"
-            @click="logout()"
-          >
-            Sign out
-          </button>
         </div>
 
         <!-- Guest State -->

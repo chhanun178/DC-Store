@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-white rounded-2xl border border-warm-200/90 shadow-card overflow-hidden">
+ <div class="bg-white rounded-2xl shadow-card overflow-hidden">
     <!-- Card Header & Filters -->
     <div class="p-5 sm:p-6 border-b border-warm-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div>
@@ -23,7 +23,7 @@
             type="text"
             v-model="searchQuery"
             placeholder="Search customer or order ID..."
-            class="w-full pl-11 pr-4 py-2 rounded-xl bg-warm-50/60 border border-warm-200 text-stone-800 placeholder-stone-500 text-sm focus:outline-none focus:bg-white focus:border-brand-500 shadow-sm"
+ class="w-full pl-11 pr-4 py-2 rounded-xl bg-warm-50/60 text-stone-800 placeholder-stone-500 text-sm focus:outline-none focus:bg-white focus:border-brand-500 shadow-sm"
           />
         </div>
 
@@ -201,7 +201,7 @@
 
         <button
           type="button"
-          class="w-7 h-7 rounded-lg bg-[#9A3412] text-white font-bold flex items-center justify-center text-xs shadow-sm cursor-pointer"
+          class="w-7 h-7 rounded-lg bg-[#03045E] text-white font-bold flex items-center justify-center text-xs shadow-sm cursor-pointer"
         >
           1
         </button>

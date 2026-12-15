@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-white rounded-2xl border border-warm-200/90 p-5 sm:p-6 shadow-card">
+ <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card">
     <!-- Header -->
     <div class="flex items-start justify-between gap-3 flex-wrap mb-5">
       <div>
@@ -25,7 +25,7 @@
       <div
         v-for="item in heroProducts"
         :key="item.id"
-        class="p-4 rounded-xl border border-warm-200/90 bg-warm-50/40 hover:bg-white hover:border-brand-300 hover:shadow-card transition-all flex items-center gap-3.5 group cursor-pointer"
+ class="p-4 rounded-xl bg-warm-50/40 hover:bg-white hover:shadow-card-hover hover:shadow-card transition-all flex items-center gap-3.5 group cursor-pointer"
       >
         <!-- Product / Service Thumbnail Image -->
         <div class="w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-warm-200 bg-white">

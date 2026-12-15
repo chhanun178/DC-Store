@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-white rounded-3xl border border-stone-200/80 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+ <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
     <!-- Store Identity -->
     <div class="flex items-start sm:items-center gap-4">
       <!-- Store Avatar (Dog in yellow hoodie with green checkmark) -->

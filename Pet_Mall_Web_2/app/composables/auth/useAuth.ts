@@ -29,7 +29,7 @@ export const useAuth = () => {
     if (!user.value) return ''
     if (user.value.vendorProfile?.storeName) return user.value.vendorProfile.storeName
     if (user.value.customerProfile?.fullName) return user.value.customerProfile.fullName
-    return user.value.email.split('@')[0] || 'Pet Mall User'
+    return user.value.email.split('@')[0] || 'DC Store User'
   })
 
   const initials = computed(() => {

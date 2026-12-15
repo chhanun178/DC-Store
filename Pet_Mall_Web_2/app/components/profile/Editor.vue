@@ -206,7 +206,7 @@ async function save() {
   <dialog
     ref="dialog"
     aria-labelledby="profile-editor-title"
-    class="pm-dialog m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border border-warm-200 bg-white p-5 text-stone-900 shadow-xl backdrop:bg-stone-900/45 sm:p-6"
+ class="pm-dialog m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl bg-white p-5 text-stone-900 shadow-xl backdrop:bg-stone-900/45 sm:p-6"
     @cancel.prevent="!saving && close()"
   >
     <form novalidate @submit.prevent="save">

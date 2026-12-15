@@ -10,7 +10,7 @@ defineProps<{ product: CatalogProduct }>()
     :to="`/marketplace/products/${product.id}`"
     class="project-card-link focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"
   >
-    <div class="project-card border border-stone-200/70">
+    <div class="project-card">
       <div class="relative overflow-hidden bg-stone-100">
         <MarketplaceProductImage :src="product.imageUrl" alt="" class="aspect-[3/2] w-full object-cover" />
       </div>
@@ -30,7 +30,7 @@ defineProps<{ product: CatalogProduct }>()
               {{ product.type === 'service' ? 'Unavailable' : 'Out of stock' }}
             </span>
           </div>
-          <span class="shrink-0 text-xs font-semibold text-[#9d4300] sm:text-sm">
+          <span class="shrink-0 text-xs font-semibold text-[#03045E] sm:text-sm">
             View Details
           </span>
         </div>

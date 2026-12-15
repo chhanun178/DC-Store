@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-white rounded-2xl border border-warm-200/90 p-5 sm:p-6 shadow-card flex flex-col justify-between">
+ <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card flex flex-col justify-between">
     <!-- Header with Legend -->
     <div>
       <div class="flex items-start justify-between gap-3 flex-wrap">
@@ -15,7 +15,7 @@
         <!-- Legend Pills -->
         <div class="flex items-center gap-4 text-xs font-semibold">
           <div class="flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#A05A2C]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#00B4D8]"></span>
             <span class="text-stone-700">Products</span>
           </div>
           <div class="flex items-center gap-1.5">
@@ -37,7 +37,7 @@
             <span>{{ item.day }}</span>
             <span
               v-if="item.isPeak"
-              class="text-[10px] text-[#EA580C] font-extrabold hidden sm:inline"
+              class="text-[10px] text-[#0077B6] font-extrabold hidden sm:inline"
             >
               (Peak)
             </span>
@@ -50,13 +50,13 @@
               <div class="flex-1 h-3.5 bg-warm-100 rounded-full overflow-hidden">
                 <div
                   class="h-full rounded-full transition-all duration-500"
-                  :class="item.isPeak ? 'bg-[#EA580C]' : 'bg-[#A05A2C]'"
+                  :class="item.isPeak ? 'bg-[#0077B6]' : 'bg-[#00B4D8]'"
                   :style="{ width: `${(item.productsOrders / 350) * 100}%` }"
                 ></div>
               </div>
               <span
                 class="w-24 text-[11px] font-semibold text-right shrink-0"
-                :class="item.isPeak ? 'text-[#EA580C] font-bold' : 'text-stone-600'"
+                :class="item.isPeak ? 'text-[#0077B6] font-bold' : 'text-stone-600'"
               >
                 {{ item.productsOrders }} orders
               </span>

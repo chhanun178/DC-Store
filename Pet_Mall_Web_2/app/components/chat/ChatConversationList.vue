@@ -30,13 +30,13 @@ const filterTabs: Array<{ id: ConversationFilter, label: string }> = [
 
 const selectedClass = computed(() =>
   props.accent === 'vendor'
-    ? 'bg-[#FFF6ED] border-l-[#D46213]'
+    ? 'bg-[#CAF0F8] border-l-[#0077B6]'
     : 'bg-brand-50 border-l-brand-600',
 )
 </script>
 
 <template>
-  <aside class="flex flex-col bg-white rounded-2xl border border-warm-200/90 shadow-card overflow-hidden h-full min-h-0">
+ <aside class="flex flex-col bg-white rounded-2xl shadow-card overflow-hidden h-full min-h-0">
     <div class="p-4 border-b border-warm-200/80 space-y-3">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
@@ -66,7 +66,7 @@ const selectedClass = computed(() =>
           maxlength="100"
           :placeholder="accent === 'vendor' ? 'Search customers or products…' : 'Search shops or products…'"
           aria-label="Search conversations"
-          class="w-full pl-9 pr-3 py-2 rounded-xl bg-warm-50/70 border border-warm-200 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:bg-white focus:border-brand-500 transition-colors"
+ class="w-full pl-9 pr-3 py-2 rounded-xl bg-warm-50/70 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:bg-white shadow-card focus:border-brand-500 transition-colors"
           @input="emit('update:searchQuery', ($event.target as HTMLInputElement).value)"
         />
       </div>
@@ -120,7 +120,7 @@ const selectedClass = computed(() =>
           <span class="relative shrink-0">
             <span
               class="w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold ring-1 ring-warm-200"
-              :class="item.counterpart.role === 'VENDOR' ? 'bg-[#E8F3EF] text-[#1B6B52]' : 'bg-brand-50 text-brand-700'"
+              :class="item.counterpart.role === 'VENDOR' ? 'bg-[#CAF0F8] text-[#0077B6]' : 'bg-brand-50 text-brand-700'"
               aria-hidden="true"
             >
               {{ initialsOf(item.counterpart.name) }}
@@ -147,7 +147,7 @@ const selectedClass = computed(() =>
               <span class="text-sm font-bold text-stone-900 truncate">{{ item.counterpart.name }}</span>
               <span
                 class="text-[11px] shrink-0"
-                :class="item.unreadCount > 0 ? 'font-bold text-[#D46213]' : 'font-medium text-stone-400'"
+                :class="item.unreadCount > 0 ? 'font-bold text-[#0077B6]' : 'font-medium text-stone-400'"
               >
                 {{ formatChatTime(item.lastMessageAt) }}
               </span>

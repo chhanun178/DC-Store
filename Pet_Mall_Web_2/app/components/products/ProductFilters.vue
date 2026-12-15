@@ -50,7 +50,7 @@ const sort = defineModel<ProductSort>('sort', { required: true })
 
 <style scoped>
 .catalog-control {
-  @apply rounded-lg bg-[#f8f9ff] text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#006398] sm:bg-white sm:hover:bg-[#f7f8ff] sm:focus:bg-[#f1f3ff];
+  @apply rounded-lg bg-[#f8f9ff] text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0077B6] sm:bg-white sm:hover:bg-[#f7f8ff] sm:focus:bg-[#CAF0F8];
 }
 
 .catalog-select {

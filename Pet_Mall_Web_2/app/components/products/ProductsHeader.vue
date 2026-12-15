@@ -14,12 +14,12 @@ const emit = defineEmits<{ add: [type: ListingType] }>()
 <template>
   <div>
     <div class="mb-8 flex items-center gap-4 sm:gap-5">
-      <div class="grid size-14 shrink-0 place-items-center rounded-full bg-[#fce8d3] text-lg font-bold text-[#9d4300] sm:size-20 sm:text-2xl" aria-hidden="true">
+      <div class="grid size-14 shrink-0 place-items-center rounded-full bg-[#CAF0F8] text-lg font-bold text-[#03045E] sm:size-20 sm:text-2xl" aria-hidden="true">
         {{ initials }}
       </div>
       <div class="min-w-0">
         <p class="break-words text-xl font-bold leading-tight tracking-tight sm:text-2xl">{{ storeName }}</p>
-        <p v-if="storeSlug" class="mt-1 break-words text-sm text-[#6b7280]">Marketplace storefront <span class="text-[#584237]">· {{ storeSlug }}</span></p>
+        <p v-if="storeSlug" class="mt-1 break-words text-sm text-[#6b7280]">Marketplace storefront <span class="text-[#03045E]">· {{ storeSlug }}</span></p>
       </div>
     </div>
 
@@ -34,10 +34,10 @@ const emit = defineEmits<{ add: [type: ListingType] }>()
           :key="type"
           type="button"
           :disabled="disabled"
-          class="inline-flex items-center gap-2 rounded-lg bg-white px-3 py-2.5 text-sm font-semibold text-[#006398] shadow-sm transition hover:bg-[#f1f3ff] enabled:active:scale-[0.98] disabled:opacity-50 sm:px-4"
+          class="inline-flex items-center gap-2 rounded-lg bg-white px-3 py-2.5 text-sm font-semibold text-[#0077B6] shadow-sm transition hover:bg-[#CAF0F8] enabled:active:scale-[0.98] disabled:opacity-50 sm:px-4"
           @click="emit('add', type)"
         >
-          <svg aria-hidden="true" class="size-5 text-[#00a2f4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <svg aria-hidden="true" class="size-5 text-[#00B4D8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="12" cy="12" r="9" />
             <path d="M12 8v8m-4-4h8" stroke-linecap="round" />
           </svg>

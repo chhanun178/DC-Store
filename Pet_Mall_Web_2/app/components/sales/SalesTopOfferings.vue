@@ -1,10 +1,10 @@
 <template>
-  <div class="bg-white rounded-2xl border border-warm-200/90 p-5 sm:p-6 shadow-card h-full flex flex-col justify-between">
+ <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card h-full flex flex-col justify-between">
     <div>
       <!-- Header -->
       <div class="flex items-center justify-between gap-2">
         <h2 class="text-xl font-bold text-stone-900 leading-snug">Top Grossing Offerings</h2>
-        <span class="text-xs font-bold text-[#D46213] shrink-0">By Revenue</span>
+        <span class="text-xs font-bold text-[#0077B6] shrink-0">By Revenue</span>
       </div>
       <p class="text-sm text-stone-600 mt-1 leading-relaxed font-medium">
         Highest revenue generators across apothecary & booking channels.
@@ -54,14 +54,14 @@
     </div>
 
     <!-- Bottom Summary Banner -->
-    <div class="mt-4 px-3.5 py-2.5 rounded-xl bg-[#F0F7FF] border border-[#D0E6FF] flex items-center justify-between">
+    <div class="mt-4 px-3.5 py-2.5 rounded-xl bg-[#CAF0F8] border border-[#90E0EF] flex items-center justify-between">
       <div class="flex items-center gap-2 text-xs font-bold text-stone-800">
-        <svg class="w-5 h-5 text-[#1D68E2] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-5 h-5 text-[#0077B6] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
         </svg>
         <span>Net profit margin average</span>
       </div>
-      <span class="text-sm font-extrabold text-[#1D68E2]">71.4%</span>
+      <span class="text-sm font-extrabold text-[#0077B6]">71.4%</span>
     </div>
   </div>
 </template>

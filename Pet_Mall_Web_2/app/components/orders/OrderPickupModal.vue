@@ -4,7 +4,7 @@
     class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-xs transition-opacity"
   >
     <div
-      class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-warm-200 relative animate-in fade-in zoom-in-95 duration-200"
+ class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200"
     >
       <!-- Close button -->
       <button
@@ -81,7 +81,7 @@
             v-model="verificationCode"
             type="text"
             maxlength="6"
-            class="flex-1 px-3 py-2 text-center text-sm font-mono tracking-widest font-bold rounded-xl border border-warm-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+ class="flex-1 px-3 py-2 text-center text-sm font-mono tracking-widest font-bold rounded-xl bg-white shadow-card focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
           />
           <span class="text-xs text-emerald-600 font-bold bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-200">
             PIN Verified ✓

@@ -68,18 +68,12 @@ const isActive = (to: string) => route.path === to || route.path.startsWith(to +
         :aria-current="isActive(item.to) ? 'page' : undefined"
         class="group relative flex h-10 items-center gap-3 rounded-xl px-3 text-sm transition-colors"
         :class="isActive(item.to)
-          ? 'bg-[#FFF6ED] text-[#D46213] font-bold'
+          ? 'bg-[#CAF0F8] text-[#0077B6] font-bold'
           : 'text-stone-600 font-semibold hover:bg-warm-50 hover:text-stone-900'"
       >
-        <!-- Active accent bar -->
-        <span
-          class="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#D46213] transition-opacity"
-          :class="isActive(item.to) ? 'opacity-100' : 'opacity-0'"
-          aria-hidden="true"
-        />
         <svg
           class="h-5 w-5 shrink-0 transition-colors"
-          :class="isActive(item.to) ? 'text-[#D46213]' : 'text-stone-400 group-hover:text-stone-600'"
+          :class="isActive(item.to) ? 'text-[#0077B6]' : 'text-stone-400 group-hover:text-stone-600'"
           fill="none"
           stroke="currentColor"
           stroke-width="1.8"
@@ -104,16 +98,16 @@ const isActive = (to: string) => route.path === to || route.path.startsWith(to +
     <div class="mt-auto pt-6">
       <NuxtLink
         :to="storefrontLink || '/vendors/velvet-paws'"
-        class="group flex items-center gap-3 rounded-2xl border border-[#D0E6FF] bg-[#F5F9FF] px-3 py-3 text-[#1D68E2] transition-colors hover:bg-[#EAF3FF]"
+        class="group flex items-center gap-3 rounded-2xl border border-[#90E0EF] bg-[#CAF0F8] px-3 py-3 text-[#0077B6] transition-colors hover:bg-[#90E0EF]"
       >
-        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white ring-1 ring-[#D0E6FF]">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white ring-1 ring-[#90E0EF]">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
           </svg>
         </span>
         <span class="min-w-0 flex-1">
           <span class="block truncate text-xs font-bold">Storefront Profile</span>
-          <span class="block truncate text-[11px] font-medium text-[#1D68E2]/70">Public shop page</span>
+          <span class="block truncate text-[11px] font-medium text-[#0077B6]/70">Public shop page</span>
         </span>
         <svg class="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />

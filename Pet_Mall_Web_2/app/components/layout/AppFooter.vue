@@ -62,7 +62,7 @@
               type="submit"
               class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-all shadow-sm"
             >
-              <span>Join Pet Mall Family</span>
+              <span>Join DC Store Family</span>
               <span>→</span>
             </button>
           </form>
@@ -73,7 +73,7 @@
       <!-- Bottom Bar -->
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
         <div>
-          © 2025 Pet Mall Commerce Inc. All rights reserved. Crafted with care for animals and their people.
+          © 2025 DC Store Commerce Inc. All rights reserved. Crafted with care for animals and their people.
         </div>
         <div v-if="!$slots.links" class="flex items-center gap-6">
           <a href="#" class="hover:text-stone-300 transition-colors">Privacy Policy</a>

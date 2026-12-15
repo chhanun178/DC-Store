@@ -96,7 +96,7 @@ async function handleSubmit() {
 <template>
   <main class="flex-1 min-h-0 flex items-center justify-center p-3 sm:p-5 lg:p-6 [@media(max-height:640px)]:p-2">
     <section v-reveal
-      class="flex w-full max-w-[1040px] max-h-full bg-white rounded-[28px] [@media(max-height:640px)]:rounded-2xl border border-warm-200 shadow-[0_12px_40px_rgba(41,37,36,0.06)] overflow-hidden"
+ class="flex w-full max-w-[1040px] max-h-full bg-white rounded-[28px] [@media(max-height:640px)]:rounded-2xl shadow-[0_12px_40px_rgba(41,37,36,0.06)] overflow-hidden"
     >
       <!-- Left Showcase Panel (Desktop) -->
       <div class="hidden lg:flex w-1/2 shrink-0 p-3">
@@ -129,7 +129,7 @@ async function handleSubmit() {
                   <path d="M12 11.2c-2.9 0-5.2 2.1-5.2 4.6 0 1.5 1.2 2.7 2.8 2.7.9 0 1.6-.3 2.4-.3s1.5.3 2.4.3c1.6 0 2.8-1.2 2.8-2.7 0-2.5-2.3-4.6-5.2-4.6z" />
                 </svg>
               </span>
-              <span class="text-base font-bold tracking-tight truncate">Pet Mall</span>
+              <span class="text-base font-bold tracking-tight truncate">DC Store</span>
             </NuxtLink>
           </div>
         </div>
@@ -178,7 +178,7 @@ async function handleSubmit() {
                 minlength="2"
                 maxlength="100"
                 placeholder="Alex Rivera"
-                class="w-full h-11 [@media(max-height:759px)]:h-10 px-3.5 rounded-xl border border-warm-200 bg-white text-base sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15"
+ class="w-full h-11 [@media(max-height:759px)]:h-10 px-3.5 rounded-xl bg-white shadow-card text-base sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15"
               />
             </div>
             <div class="min-w-0">
@@ -192,7 +192,7 @@ async function handleSubmit() {
                 autocomplete="tel"
                 maxlength="25"
                 placeholder="+1 555 234 5678"
-                class="w-full h-11 [@media(max-height:759px)]:h-10 px-3.5 rounded-xl border border-warm-200 bg-white text-base sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15"
+ class="w-full h-11 [@media(max-height:759px)]:h-10 px-3.5 rounded-xl bg-white shadow-card text-base sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15"
               />
             </div>
           </div>
@@ -207,7 +207,7 @@ async function handleSubmit() {
               required
               maxlength="254"
               placeholder="you@example.com"
-              class="w-full h-11 [@media(max-height:759px)]:h-10 px-3.5 rounded-xl border border-warm-200 bg-white text-base sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15"
+ class="w-full h-11 [@media(max-height:759px)]:h-10 px-3.5 rounded-xl bg-white shadow-card text-base sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15"
             />
           </div>
 
@@ -225,7 +225,7 @@ async function handleSubmit() {
                   maxlength="72"
                   placeholder="8+ characters"
                   aria-describedby="reg-password-hint"
-                  class="w-full h-11 [@media(max-height:759px)]:h-10 pl-3.5 pr-10 rounded-xl border border-warm-200 bg-white text-base sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15"
+ class="w-full h-11 [@media(max-height:759px)]:h-10 pl-3.5 pr-10 rounded-xl bg-white shadow-card text-base sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15"
                 />
                 <button
                   type="button"
@@ -251,7 +251,7 @@ async function handleSubmit() {
                 minlength="8"
                 maxlength="72"
                 placeholder="Repeat password"
-                class="w-full h-11 [@media(max-height:759px)]:h-10 px-3.5 rounded-xl border border-warm-200 bg-white text-base sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15"
+ class="w-full h-11 [@media(max-height:759px)]:h-10 px-3.5 rounded-xl bg-white shadow-card text-base sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15"
               />
             </div>
           </div>

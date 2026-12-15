@@ -399,7 +399,7 @@ onBeforeUnmount(() => {
 
     <div
       v-else
-      class="flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-warm-300 bg-white/60 text-center p-8"
+ class="flex-col items-center justify-center gap-2 rounded-2xl bg-white shadow-card/60 text-center p-8"
       :class="selectedId ? 'flex' : 'hidden md:flex'"
     >
       <svg class="w-10 h-10 text-stone-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">

@@ -5,7 +5,7 @@ defineProps<{ name: string, items: CartItem[] }>()
 </script>
 
 <template>
-  <section class="rounded-2xl border border-warm-200 bg-white shadow-card" :aria-label="`Items from ${name}`">
+ <section class="rounded-2xl bg-white shadow-card" :aria-label="`Items from ${name}`">
     <header class="flex flex-wrap items-center justify-between gap-3 border-b border-warm-200 px-4 py-3 sm:px-5">
       <h2 class="min-w-0 truncate text-sm font-bold text-stone-900">{{ name }}</h2>
       <NuxtLink to="/messages" class="inline-flex items-center gap-1.5 rounded-full border border-warm-200 px-3 py-1.5 text-xs font-semibold text-brand-700 transition-colors hover:border-brand-300 hover:bg-brand-50">

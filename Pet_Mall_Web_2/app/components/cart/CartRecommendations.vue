@@ -27,20 +27,31 @@ function addRecommendation({ shortDescription: _shortDescription, ...product }: 
 <template>
   <section v-if="recommendations.length" aria-labelledby="recs-title">
     <h2 id="recs-title" class="mb-3 text-sm font-bold text-[#141b2b]">More products</h2>
-    <div v-reveal.group class="grid gap-3 sm:grid-cols-3">
-      <article v-for="rec in recommendations" :key="rec.id" class="flex gap-3 rounded-2xl border border-warm-200 bg-white p-3 shadow-card sm:flex-col">
-        <StorefrontPhoto :src="rec.image" :alt="rec.name" class="aspect-square w-20 shrink-0 rounded-xl sm:w-full" />
-        <div class="flex min-w-0 flex-1 flex-col">
-          <h3 class="text-sm font-bold leading-snug text-[#141b2b]">{{ rec.name }}</h3>
-          <p class="mt-0.5 text-xs text-stone-500">{{ rec.shortDescription }}</p>
-          <div class="mt-auto flex items-center justify-between gap-2 pt-2">
-            <span class="text-sm font-bold">{{ formatMoney(rec.priceCents) }}</span>
-            <button
-              type="button"
-              class="rounded-full bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-700 hover:bg-brand-100"
-              :aria-label="`Add ${rec.name} to cart`"
-              @click="addRecommendation(rec)"
-            >+ Add</button>
+    <div v-reveal.group class="grid gap-4 sm:grid-cols-3">
+      <article v-for="rec in recommendations" :key="rec.id" class="project-card-link">
+        <div class="project-card">
+          <NuxtLink
+            :to="`/marketplace/products/${rec.id}`"
+            class="relative block overflow-hidden bg-stone-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"
+          >
+            <MarketplaceProductImage :src="rec.image" :alt="rec.name" class="aspect-[3/2] w-full object-cover" />
+          </NuxtLink>
+          <div class="flex flex-1 flex-col p-4 py-6 sm:p-5 sm:py-7">
+            <NuxtLink :to="`/marketplace/products/${rec.id}`" class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600">
+              <h3 class="line-clamp-2 text-base font-bold leading-snug text-stone-900 [overflow-wrap:anywhere]">{{ rec.name }}</h3>
+            </NuxtLink>
+            <p class="mt-2 line-clamp-2 text-xs leading-relaxed text-stone-600 sm:text-sm [overflow-wrap:anywhere]">
+              {{ rec.merchantId }}<template v-if="rec.shortDescription"> · {{ rec.shortDescription }}</template>
+            </p>
+            <div class="mt-auto flex items-center justify-between gap-2 pt-8">
+              <span class="text-sm font-extrabold tabular-nums text-stone-900">{{ formatMoney(rec.priceCents) }}</span>
+              <button
+                type="button"
+                class="shrink-0 rounded-full bg-brand-50 px-3 py-1.5 text-xs font-semibold text-[#03045E] hover:bg-brand-100"
+                :aria-label="`Add ${rec.name} to cart`"
+                @click="addRecommendation(rec)"
+              >+ Add</button>
+            </div>
           </div>
         </div>
       </article>

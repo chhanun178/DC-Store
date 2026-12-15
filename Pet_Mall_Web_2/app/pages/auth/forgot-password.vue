@@ -173,7 +173,7 @@ async function handleResetPassword() {
                 step === 'done'
                   ? 'text-emerald-700 bg-emerald-50 border-emerald-200'
                   : isVendor
-                    ? 'text-[#1B6B52] bg-[#1B6B52]/10 border-[#1B6B52]/20'
+                    ? 'text-[#0077B6] bg-[#0077B6]/10 border-[#0077B6]/20'
                     : 'text-brand-600 bg-brand-50 border-brand-100'
               "
             >
@@ -238,10 +238,10 @@ async function handleResetPassword() {
                     autocomplete="email"
                     required
                     placeholder="you@example.com"
-                    class="w-full h-12 px-3.5 rounded-xl border border-warm-200 bg-white text-base sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 transition-shadow"
+ class="w-full h-12 px-3.5 rounded-xl bg-white shadow-card text-base sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 transition-shadow"
                     :class="
                       isVendor
-                        ? 'focus:border-[#1B6B52] focus:ring-[#1B6B52]/15'
+                        ? 'focus:border-[#0077B6] focus:ring-[#0077B6]/15'
                         : 'focus:border-brand-600 focus:ring-brand-600/15'
                     "
                   />
@@ -253,7 +253,7 @@ async function handleResetPassword() {
                   class="w-full h-12 rounded-xl text-sm font-semibold text-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                   :class="
                     isVendor
-                      ? 'bg-[#1B6B52] hover:bg-[#155440]'
+                      ? 'bg-[#0077B6] hover:bg-[#03045E]'
                       : 'bg-brand-600 hover:bg-brand-700'
                   "
                 >
@@ -272,7 +272,7 @@ async function handleResetPassword() {
                       type="button"
                       :disabled="cooldown > 0 || loading"
                       class="text-xs font-semibold hover:underline disabled:text-stone-400 disabled:no-underline"
-                      :class="isVendor ? 'text-[#1B6B52]' : 'text-brand-600'"
+                      :class="isVendor ? 'text-[#0077B6]' : 'text-brand-600'"
                       @click="handleSendCode"
                     >
                       {{ cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend OTP' }}
@@ -304,10 +304,10 @@ async function handleResetPassword() {
                       minlength="8"
                       maxlength="72"
                       placeholder="Min. 8 chars (A-Z, 0-9)"
-                      class="w-full h-11 pl-3.5 pr-10 rounded-xl border border-warm-200 bg-white text-base sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2"
+ class="w-full h-11 pl-3.5 pr-10 rounded-xl bg-white shadow-card text-base sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2"
                       :class="
                         isVendor
-                          ? 'focus:border-[#1B6B52] focus:ring-[#1B6B52]/15'
+                          ? 'focus:border-[#0077B6] focus:ring-[#0077B6]/15'
                           : 'focus:border-brand-600 focus:ring-brand-600/15'
                       "
                     />
@@ -350,10 +350,10 @@ async function handleResetPassword() {
                     minlength="8"
                     maxlength="72"
                     placeholder="Repeat new password"
-                    class="w-full h-11 px-3.5 rounded-xl border border-warm-200 bg-white text-base sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2"
+ class="w-full h-11 px-3.5 rounded-xl bg-white shadow-card text-base sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2"
                     :class="
                       isVendor
-                        ? 'focus:border-[#1B6B52] focus:ring-[#1B6B52]/15'
+                        ? 'focus:border-[#0077B6] focus:ring-[#0077B6]/15'
                         : 'focus:border-brand-600 focus:ring-brand-600/15'
                     "
                   />
@@ -365,7 +365,7 @@ async function handleResetPassword() {
                   class="w-full h-12 rounded-xl text-sm font-semibold text-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                   :class="
                     isVendor
-                      ? 'bg-[#1B6B52] hover:bg-[#155440]'
+                      ? 'bg-[#0077B6] hover:bg-[#03045E]'
                       : 'bg-brand-600 hover:bg-brand-700'
                   "
                 >
@@ -384,7 +384,7 @@ async function handleResetPassword() {
               query: { role: isVendor ? 'vendor' : undefined, redirect: route.query.redirect },
             }"
             class="font-semibold hover:underline ml-1"
-            :class="isVendor ? 'text-[#1B6B52]' : 'text-brand-600'"
+            :class="isVendor ? 'text-[#0077B6]' : 'text-brand-600'"
           >
             Back to sign in
           </NuxtLink>
