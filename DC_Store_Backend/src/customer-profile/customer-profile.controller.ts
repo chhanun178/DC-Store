@@ -9,7 +9,6 @@ import {
   ParseUUIDPipe,
   Patch,
   Post,
-  Query,
   Req,
   StreamableFile,
   UploadedFile,
@@ -26,7 +25,6 @@ import type { RasterImage } from '../storage/supabase-storage.js';
 import { CUSTOMER_PHOTO_LIMIT } from './customer-photo-storage.service.js';
 import {
   AddressDto,
-  OrderPageDto,
   PetDto,
   ProfileDto,
 } from './customer-profile.dto.js';
@@ -139,17 +137,5 @@ export class CustomerProfileController {
     @Param('id', ParseUUIDPipe) id: string,
   ) {
     await this.profiles.setDefaultAddress(req.user.sub, id);
-  }
-
-  @Get('orders')
-  @Header('Cache-Control', 'no-store')
-  getOrders(@Req() req: AuthedRequest, @Query() query: OrderPageDto) {
-    return this.profiles.getOrders(req.user.sub, query.page);
-  }
-
-  @Get('orders/:id')
-  @Header('Cache-Control', 'no-store')
-  getOrder(@Req() req: AuthedRequest, @Param('id', ParseUUIDPipe) id: string) {
-    return this.profiles.getOrder(req.user.sub, id);
   }
 }
