@@ -30,7 +30,8 @@ onMounted(() => {
 <template>
   <div>
     <NuxtRouteAnnouncer />
-    <div v-if="notice" role="status" class="fixed bottom-4 right-4 z-50 flex items-center gap-3 rounded-xl bg-stone-900 px-4 py-3 text-sm text-white">
+    <div v-if="notice" role="status"
+      class="fixed bottom-4 right-4 z-50 flex items-center gap-3 rounded-xl bg-stone-900 px-4 py-3 text-sm text-white">
       {{ notice }} <button type="button" aria-label="Dismiss notification" @click="notice = ''">&#215;</button>
     </div>
     <NuxtLayout>

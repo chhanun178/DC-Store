@@ -6,13 +6,24 @@ import type { CustomerProfileData, ProfileEditor, ProfileEditResult } from '~/ty
 import { formatProfileDate, PROFILE_API } from '~/utils/customerProfile'
 import { apiErrorMessage } from '~/utils/shoppingApi'
 
-const { authorizedFetch, initials, user, isAuthenticated, updateCustomerDetails } = useAuth()
+const { authorizedFetch, initials, user, isAuthenticated, updateCustomerDetails, logout } = useAuth()
 const { avatarUrl, refreshAvatar } = useCustomerAvatar()
 const { data, error, loading, load } = useCustomerData<CustomerProfileData>(PROFILE_API, 'Your profile could not be loaded.')
 const editor = ref<ProfileEditor>()
 const notice = ref('')
 const addressError = ref('')
 const changingDefault = ref(false)
+const loggingOut = ref(false)
+
+async function handleLogout() {
+  if (loggingOut.value) return
+  loggingOut.value = true
+  try {
+    await logout()
+  } finally {
+    loggingOut.value = false
+  }
+}
 
 watch(() => user.value?.id, () => {
   editor.value = undefined
@@ -102,12 +113,20 @@ const sortedAddresses = computed(() => [...(data.value?.addresses ?? [])]
             </div>
           </div>
         </div>
-        <UiBaseButton @click="openEditor({ kind: 'profile', value: data.profile })">
-          <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 4l4 4M4 20l4.5-.9L21 6.6 17.4 3 4.9 15.5 4 20Z" />
-          </svg>
-          Edit Profile
-        </UiBaseButton>
+        <div class="flex flex-wrap items-center gap-2">
+          <UiBaseButton @click="openEditor({ kind: 'profile', value: data.profile })">
+            <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 4l4 4M4 20l4.5-.9L21 6.6 17.4 3 4.9 15.5 4 20Z" />
+            </svg>
+            Edit Profile
+          </UiBaseButton>
+          <UiBaseButton :disabled="loggingOut" @click="handleLogout">
+            <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />
+            </svg>
+            {{ loggingOut ? 'Logging out…' : 'Log out' }}
+          </UiBaseButton>
+        </div>
       </section>
 
       <p v-if="notice" role="status" class="motion-safe:animate-reveal-up rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-800">

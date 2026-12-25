@@ -3,7 +3,7 @@ import { formatMoney, useCart } from '~/composables/cart/useCart'
 
 const {
   items, itemCount, subtotalCents, shippingCents, packagingCents, taxCents, discountCents, totalCents,
-  fulfillment, appliedCoupon, couponMessage, applyCoupon, removeCoupon, taxRatePercent,
+  fulfillment, appliedCoupon, couponMessage, applyCoupon, removeCoupon, taxRatePercent, loading,
 } = useCart()
 
 const code = ref('')
@@ -20,6 +20,8 @@ function clearCoupon() {
 }
 
 const empty = computed(() => items.value.length === 0)
+const hasIssues = computed(() => items.value.some(item => Boolean(item.issue)))
+const canCheckout = computed(() => !empty.value && !loading.value && !hasIssues.value)
 
 </script>
 
@@ -75,6 +77,27 @@ const empty = computed(() => items.value.length === 0)
     <div class="mt-5 flex items-baseline justify-between border-t border-warm-200 pt-4">
       <span class="text-sm font-bold">Total</span>
       <span class="text-2xl font-bold text-[#141b2b]">{{ formatMoney(totalCents) }}</span>
+    </div>
+
+    <div class="mt-5 space-y-2">
+      <NuxtLink
+        v-if="canCheckout"
+        to="/checkout"
+        class="flex w-full items-center justify-center rounded-xl bg-brand-600 px-5 py-3 text-sm font-bold text-white shadow-card transition-colors hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+      >
+        Proceed to Checkout
+      </NuxtLink>
+      <button
+        v-else
+        type="button"
+        disabled
+        class="flex w-full cursor-not-allowed items-center justify-center rounded-xl bg-brand-600 px-5 py-3 text-sm font-bold text-white opacity-50 shadow-card"
+      >
+        Proceed to Checkout
+      </button>
+      <p v-if="hasIssues" class="text-center text-xs text-red-600" role="status">
+        Resolve item availability issues before checking out.
+      </p>
     </div>
 
   </aside>
