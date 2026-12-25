@@ -550,6 +550,178 @@ export class ProductsService {
     return found;
   }
 
+  /** Resolves a stored product image path to its public URL. */
+  resolveImageUrl(imagePath: string | null): string | null {
+    return imagePath ? this.storage.publicUrl(imagePath) : null;
+  }
+
+  /**
+   * Internal server-only lookup used by checkout to group active cart lines
+   * by vendorId without exposing vendorId on public ProductSummary DTOs.
+   */
+  async findShoppableWithVendor(
+    ids: string[],
+  ): Promise<Map<string, ShoppableProduct & { vendorId: string }>> {
+    const unique = [...new Set(ids)];
+    const found = new Map<string, ShoppableProduct & { vendorId: string }>();
+    if (!unique.length) return found;
+
+    if (this.isMemoryMode) {
+      const demo = await this.authRepo.findUserByEmail('partner@happypaws.shop');
+      if (demo?.isActive && demo.vendorProfile?.vendorStatus === 'ACTIVE') {
+        await this.requireActiveVendorInMemory(demo.id);
+      }
+      for (const id of unique) {
+        const row = this.memoryProducts.get(id);
+        if (!row) continue;
+        const seller = await this.authRepo.findUserById(row.vendorId);
+        const sellerActive = Boolean(
+          seller?.isActive &&
+            seller.role === 'VENDOR' &&
+            seller.vendorProfile?.vendorStatus === 'ACTIVE',
+        );
+        found.set(id, {
+          id: row.id,
+          vendorId: row.vendorId,
+          name: row.name,
+          subtitle: row.subtitle,
+          description: row.description,
+          type: row.type,
+          category: row.category,
+          petType: row.petType,
+          priceCents: row.priceCents,
+          stock: row.stock,
+          imageUrl: row.imagePath ? this.storage.publicUrl(row.imagePath) : null,
+          sellerName: seller?.vendorProfile?.storeName ?? '',
+          sellerSlug: seller?.vendorProfile?.storeSlug ?? '',
+          isListed: row.isActive && sellerActive,
+        });
+      }
+      return found;
+    }
+
+    const rows = await this.db
+      .select({
+        id: products.id,
+        vendorId: products.vendorId,
+        name: products.name,
+        subtitle: products.subtitle,
+        description: products.description,
+        type: products.type,
+        category: products.category,
+        petType: products.petType,
+        priceCents: products.priceCents,
+        stock: products.stock,
+        imagePath: products.imagePath,
+        isActive: products.isActive,
+        sellerName: vendorProfiles.storeName,
+        sellerSlug: vendorProfiles.storeSlug,
+        vendorStatus: vendorProfiles.vendorStatus,
+        vendorUserActive: users.isActive,
+        vendorRole: users.role,
+      })
+      .from(products)
+      .innerJoin(vendorProfiles, eq(vendorProfiles.userId, products.vendorId))
+      .innerJoin(users, eq(users.id, vendorProfiles.userId))
+      .where(inArray(products.id, unique));
+
+    for (const row of rows) {
+      const { imagePath, isActive, vendorStatus, vendorUserActive, vendorRole, ...rest } = row;
+      found.set(row.id, {
+        ...rest,
+        imageUrl: imagePath ? this.storage.publicUrl(imagePath) : null,
+        isListed:
+          isActive &&
+          vendorStatus === 'ACTIVE' &&
+          vendorUserActive &&
+          vendorRole === 'VENDOR',
+      });
+    }
+    return found;
+  }
+
+  /**
+   * Synchronous all-or-nothing stock reservation for in-memory test mode.
+   * PostgreSQL mode uses row locks inside a SQL transaction instead.
+   */
+  async reserveMemoryStock(
+    adjustments: Array<{ productId: string; quantity: number }>,
+  ): Promise<
+    | { ok: true }
+    | {
+        ok: false;
+        code: 'ITEM_UNAVAILABLE' | 'INSUFFICIENT_STOCK';
+        productId: string;
+        productName: string;
+        availableStock: number;
+      }
+  > {
+    if (!this.isMemoryMode) {
+      throw new Error('reserveMemoryStock is only valid in memory mode');
+    }
+    const vendorCache = new Map<string, boolean>();
+    for (const item of adjustments) {
+      const row = this.memoryProducts.get(item.productId);
+      if (!row || !row.isActive || row.type !== 'product') {
+        return {
+          ok: false,
+          code: 'ITEM_UNAVAILABLE',
+          productId: item.productId,
+          productName: row?.name ?? 'Item',
+          availableStock: 0,
+        };
+      }
+      let sellerActive = vendorCache.get(row.vendorId);
+      if (sellerActive === undefined) {
+        const seller = await this.authRepo.findUserById(row.vendorId);
+        sellerActive = Boolean(
+          seller?.isActive &&
+            seller.role === 'VENDOR' &&
+            seller.vendorProfile?.vendorStatus === 'ACTIVE',
+        );
+        vendorCache.set(row.vendorId, sellerActive);
+      }
+      if (!sellerActive) {
+        return {
+          ok: false,
+          code: 'ITEM_UNAVAILABLE',
+          productId: row.id,
+          productName: row.name,
+          availableStock: 0,
+        };
+      }
+      if (row.stock < item.quantity) {
+        return {
+          ok: false,
+          code: 'INSUFFICIENT_STOCK',
+          productId: row.id,
+          productName: row.name,
+          availableStock: Math.max(0, row.stock),
+        };
+      }
+    }
+
+    const now = new Date();
+    for (const item of adjustments) {
+      const row = this.memoryProducts.get(item.productId)!;
+      row.stock -= item.quantity;
+      row.updatedAt = now;
+    }
+    return { ok: true };
+  }
+
+  /** Restores stock for cancelled orders in in-memory mode. */
+  restoreMemoryStock(adjustments: Array<{ productId: string; quantity: number }>): void {
+    if (!this.isMemoryMode) return;
+    const now = new Date();
+    for (const item of adjustments) {
+      const row = this.memoryProducts.get(item.productId);
+      if (!row) continue;
+      row.stock += item.quantity;
+      row.updatedAt = now;
+    }
+  }
+
   async create(vendorId: string, body: ProductDto, image?: ProductImage) {
     if (this.isMemoryMode) {
       await this.requireActiveVendorInMemory(vendorId);

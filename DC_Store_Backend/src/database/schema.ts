@@ -494,6 +494,129 @@ export const emailOtpCodesRelations = relations(emailOtpCodes, ({ one }) => ({
   }),
 }));
 
+export interface OrderDeliveryAddress {
+  fullName: string;
+  phone: string;
+  line1: string;
+  line2?: string;
+  city: string;
+  region?: string;
+  postalCode?: string;
+}
+
+export interface OrderPickupDetails {
+  contactName: string;
+  contactPhone: string;
+  pickupWindow?: string;
+}
+
+export const orders = pgTable(
+  'orders',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    checkoutGroupId: uuid('checkout_group_id').notNull(),
+    orderNumber: text('order_number').notNull().unique(),
+    customerId: uuid('customer_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    vendorId: uuid('vendor_id')
+      .notNull()
+      .references(() => vendorProfiles.userId, { onDelete: 'restrict' }),
+    sellerName: text('seller_name').notNull(),
+    sellerSlug: text('seller_slug').notNull(),
+    status: text('status').notNull().default('PLACED'),
+    fulfillment: text('fulfillment').notNull(),
+    paymentMethod: text('payment_method').notNull(),
+    paymentStatus: text('payment_status').notNull().default('PENDING'),
+    currency: text('currency').notNull().default('USD'),
+    subtotalCents: integer('subtotal_cents').notNull(),
+    discountCents: integer('discount_cents').notNull().default(0),
+    shippingCents: integer('shipping_cents').notNull().default(0),
+    packagingCents: integer('packaging_cents').notNull().default(0),
+    taxCents: integer('tax_cents').notNull().default(0),
+    totalCents: integer('total_cents').notNull(),
+    couponCode: text('coupon_code'),
+    notes: text('notes').notNull().default(''),
+    deliveryAddress: jsonb('delivery_address').$type<OrderDeliveryAddress | null>(),
+    pickupDetails: jsonb('pickup_details').$type<OrderPickupDetails | null>(),
+    cancelReason: text('cancel_reason'),
+    stockRestoredAt: timestamp('stock_restored_at', { withTimezone: true }),
+    placedAt: timestamp('placed_at', { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index('idx_orders_customer_placed').on(table.customerId, table.placedAt),
+    index('idx_orders_vendor_placed').on(table.vendorId, table.placedAt),
+    index('idx_orders_checkout_group').on(table.checkoutGroupId),
+  ],
+);
+
+export const orderItems = pgTable(
+  'order_items',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    orderId: uuid('order_id')
+      .notNull()
+      .references(() => orders.id, { onDelete: 'cascade' }),
+    productId: uuid('product_id').references(() => products.id, { onDelete: 'set null' }),
+    productName: text('product_name').notNull(),
+    productSubtitle: text('product_subtitle').notNull().default(''),
+    imageUrl: text('image_url'),
+    category: text('category').notNull().default(''),
+    unitPriceCents: integer('unit_price_cents').notNull(),
+    quantity: integer('quantity').notNull(),
+    lineTotalCents: integer('line_total_cents').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index('idx_order_items_order').on(table.orderId)],
+);
+
+export const orderStatusEvents = pgTable(
+  'order_status_events',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    orderId: uuid('order_id')
+      .notNull()
+      .references(() => orders.id, { onDelete: 'cascade' }),
+    status: text('status').notNull(),
+    note: text('note').notNull().default(''),
+    actorRole: text('actor_role').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index('idx_order_status_events_order').on(table.orderId, table.createdAt)],
+);
+
+export const ordersRelations = relations(orders, ({ one, many }) => ({
+  customer: one(users, {
+    fields: [orders.customerId],
+    references: [users.id],
+  }),
+  vendor: one(vendorProfiles, {
+    fields: [orders.vendorId],
+    references: [vendorProfiles.userId],
+  }),
+  items: many(orderItems),
+  events: many(orderStatusEvents),
+}));
+
+export const orderItemsRelations = relations(orderItems, ({ one }) => ({
+  order: one(orders, {
+    fields: [orderItems.orderId],
+    references: [orders.id],
+  }),
+  product: one(products, {
+    fields: [orderItems.productId],
+    references: [products.id],
+  }),
+}));
+
+export const orderStatusEventsRelations = relations(orderStatusEvents, ({ one }) => ({
+  order: one(orders, {
+    fields: [orderStatusEvents.orderId],
+    references: [orders.id],
+  }),
+}));
+
 export const schema = {
   shoppingStates,
   users,
@@ -512,9 +635,15 @@ export const schema = {
   customerCarts,
   cartItems,
   favorites,
+  orders,
+  orderItems,
+  orderStatusEvents,
   usersRelations,
   customerProfilesRelations,
   vendorProfilesRelations,
   refreshSessionsRelations,
   emailOtpCodesRelations,
+  ordersRelations,
+  orderItemsRelations,
+  orderStatusEventsRelations,
 };

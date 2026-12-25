@@ -7,6 +7,7 @@ import { FavoritesModule } from './favorites/favorites.module.js';
 import { CustomerProfileModule } from './customer-profile/customer-profile.module.js';
 import { DrizzleModule } from './database/drizzle.module.js';
 import { MessagesModule } from './messages/messages.module.js';
+import { OrdersModule } from './orders/orders.module.js';
 import { ProductsModule } from './products/products.module.js';
 import { SecurityModule } from './security/security.module.js';
 
@@ -20,6 +21,7 @@ import { SecurityModule } from './security/security.module.js';
     CartModule,
     FavoritesModule,
     CustomerProfileModule,
+    OrdersModule,
   ],
   controllers: [AppController],
   providers: [AppService],

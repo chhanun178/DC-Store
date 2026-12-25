@@ -9,5 +9,6 @@ import { CartService } from './cart.service.js';
   imports: [AuthModule, ProductsModule],
   controllers: [CartController, CartPricingController],
   providers: [CartRepository, CartService],
+  exports: [CartRepository, CartService],
 })
 export class CartModule {}

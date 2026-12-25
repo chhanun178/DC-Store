@@ -19,7 +19,9 @@ export function useStorefrontToast() {
  * Every amount here comes from the server's `summary`; nothing is priced in the browser.
  */
 export function useCart() {
-  const { data, cart, pricing, status, change, applyCoupon: applyServerCoupon } = useShopping()
+  const { data, cart, pricing, status, load, change, applyCoupon: applyServerCoupon } = useShopping()
+  const canCheckout = computed(() => Boolean(cart.value?.canCheckout))
+  const notes = computed(() => data.value.notes)
   const items = computed(() => data.value.items)
   const savedForLater = computed(() => data.value.savedForLater)
   const fulfillment = computed({
@@ -70,7 +72,10 @@ export function useCart() {
     items,
     savedForLater,
     fulfillment,
+    notes,
+    canCheckout,
     appliedCoupon,
+    reload: load,
     couponMessage,
     loading,
     freeDeliveryThresholdCents,
