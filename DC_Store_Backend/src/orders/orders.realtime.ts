@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import type { Namespace } from 'socket.io';
+import type { OrderNotificationRealtimePayload } from '../messages/messages.realtime.js';
 import type { OrderStatus } from './orders.types.js';
 
 export const orderUserRoom = (userId: string) => `order-user:${userId}`;
@@ -14,11 +15,12 @@ export interface OrderRealtimePayload {
 export interface OrdersServerToClientEvents {
   'order:created': (payload: OrderRealtimePayload) => void;
   'order:status': (payload: OrderRealtimePayload) => void;
+  'order:notification': (payload: OrderNotificationRealtimePayload) => void;
 }
 
 /**
- * Best-effort Socket.IO broadcaster on `/orders` so customer order history & detail
- * pages reflect status updates immediately without polling delay.
+ * Best-effort Socket.IO broadcaster on `/orders` so customer & vendor order pages
+ * reflect creation, status updates, and notifications immediately without polling delay.
  */
 @Injectable()
 export class OrdersRealtime {
@@ -39,14 +41,18 @@ export class OrdersRealtime {
     this.emitToUser(vendorId, 'order:status', payload);
   }
 
-  private emitToUser(
+  orderNotification(recipientId: string, payload: OrderNotificationRealtimePayload): void {
+    this.emitToUser(recipientId, 'order:notification', payload);
+  }
+
+  private emitToUser<E extends keyof OrdersServerToClientEvents>(
     userId: string,
-    event: keyof OrdersServerToClientEvents,
-    payload: OrderRealtimePayload,
+    event: E,
+    ...args: Parameters<OrdersServerToClientEvents[E]>
   ): void {
     if (!this.server) return;
     try {
-      this.server.to(orderUserRoom(userId)).emit(event, payload);
+      this.server.to(orderUserRoom(userId)).emit(event, ...args);
     } catch (error) {
       this.logger.warn(`Failed to emit ${String(event)}: ${String(error)}`);
     }

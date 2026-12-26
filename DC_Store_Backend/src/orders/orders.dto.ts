@@ -155,4 +155,95 @@ export class UpdateOrderStatusDto {
   @MaxLength(240)
   @Matches(SAFE_TEXT, { message: 'Status note contains invalid characters.' })
   note?: string;
+
+  @Transform(trim)
+  @IsOptional()
+  @IsString()
+  @MaxLength(80)
+  @Matches(SAFE_TEXT, { message: 'Carrier contains invalid characters.' })
+  shippingCarrier?: string;
+
+  @Transform(trim)
+  @IsOptional()
+  @IsString()
+  @MaxLength(80)
+  @Matches(SAFE_TEXT, { message: 'Tracking number contains invalid characters.' })
+  trackingNumber?: string;
+
+  @Transform(trim)
+  @IsOptional()
+  @IsString()
+  @MaxLength(120)
+  @Matches(SAFE_TEXT, { message: 'Pickup cubby contains invalid characters.' })
+  pickupCubby?: string;
+}
+
+export class AddVendorOrderNoteDto {
+  @Transform(trim)
+  @IsString()
+  @MinLength(1)
+  @MaxLength(500)
+  @Matches(SAFE_TEXT, { message: 'Note contains invalid characters.' })
+  text!: string;
+}
+
+export class SalesQueryDto {
+  @IsOptional()
+  @IsIn(['7d', '30d', '90d', 'ytd'])
+  period?: '7d' | '30d' | '90d' | 'ytd';
+}
+
+export class UpdatePayoutSettingsDto {
+  @Transform(trim)
+  @IsOptional()
+  @IsString()
+  @MinLength(2)
+  @MaxLength(100)
+  @Matches(SAFE_TEXT, { message: 'Bank name contains invalid characters.' })
+  bankName?: string;
+
+  @Transform(trim)
+  @IsOptional()
+  @IsString()
+  @MinLength(2)
+  @MaxLength(120)
+  @Matches(SAFE_TEXT, { message: 'Account holder contains invalid characters.' })
+  accountHolder?: string;
+
+  @Transform(trim)
+  @IsOptional()
+  @Matches(/^\d{4}$/, { message: 'accountLast4 must be 4 digits.' })
+  accountLast4?: string;
+
+  @Transform(trim)
+  @IsOptional()
+  @Matches(/^\d{4}$/, { message: 'routingLast4 must be 4 digits.' })
+  routingLast4?: string;
+
+  @IsOptional()
+  @IsIn(['daily', 'weekly', 'monthly'])
+  schedule?: 'daily' | 'weekly' | 'monthly';
+}
+
+export class RequestPayoutDto {
+  @IsOptional()
+  @IsIn(['standard', 'express'])
+  speed?: 'standard' | 'express';
+}
+
+export class NotificationsQueryDto {
+  @IsOptional()
+  @IsIn(['all', 'unread'])
+  filter?: 'all' | 'unread';
+
+  @IsOptional()
+  @IsIn(['all', 'orders', 'messages'])
+  kind?: 'all' | 'orders' | 'messages';
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  @Max(2147483647)
+  offset?: number;
 }

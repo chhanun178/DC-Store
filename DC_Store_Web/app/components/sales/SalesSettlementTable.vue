@@ -1,11 +1,11 @@
 <template>
- <div class="bg-white rounded-2xl shadow-card overflow-hidden">
+  <div class="bg-white rounded-2xl shadow-card overflow-hidden">
     <!-- Card Header & Filters -->
     <div class="p-5 sm:p-6 border-b border-warm-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div>
         <h2 class="text-xl font-bold text-stone-900 leading-snug">Recent Settlement Logs</h2>
         <p class="text-sm text-stone-600 mt-0.5 font-medium">
-          Real-time payment clearance, channel deductions, and net deposited earnings.
+          Real-time payment clearance, 5.0% platform fee deductions, and net merchant earnings.
         </p>
       </div>
 
@@ -20,10 +20,10 @@
             </svg>
           </div>
           <input
-            type="text"
             v-model="searchQuery"
+            type="text"
             placeholder="Search customer or order ID..."
- class="w-full pl-11 pr-4 py-2 rounded-xl bg-warm-50/60 text-stone-800 placeholder-stone-500 text-sm focus:outline-none focus:bg-white focus:border-brand-500 shadow-sm"
+            class="w-full pl-11 pr-4 py-2 rounded-xl bg-warm-50/60 text-stone-800 placeholder-stone-500 text-sm focus:outline-none focus:bg-white focus:border-brand-500 shadow-sm"
           />
         </div>
 
@@ -52,10 +52,10 @@
       <table class="w-full text-left border-collapse">
         <thead>
           <tr class="bg-warm-50/70 border-b border-warm-200/80 text-xs font-bold uppercase tracking-wider text-stone-600 leading-normal">
-            <th class="py-4 px-5 sm:px-6">Transaction ID</th>
-            <th class="py-4 px-4">Date & Time</th>
+            <th class="py-4 px-5 sm:px-6">Order / TX ID</th>
+            <th class="py-4 px-4">Date &amp; Time</th>
             <th class="py-4 px-4">Customer</th>
-            <th class="py-4 px-4">Items / Ritual</th>
+            <th class="py-4 px-4">Items</th>
             <th class="py-4 px-4">Payment</th>
             <th class="py-4 px-4">Platform Fee</th>
             <th class="py-4 px-4">Net Payout</th>
@@ -64,8 +64,8 @@
         </thead>
         <tbody class="divide-y divide-warm-100 text-sm">
           <tr
-            v-for="tx in filteredTransactions"
-            :key="tx.id"
+            v-for="tx in paginatedTransactions"
+            :key="tx.orderId || tx.id"
             class="odd:bg-white even:bg-warm-50 align-top"
           >
             <!-- Transaction ID -->
@@ -90,12 +90,12 @@
               <div class="font-bold text-stone-900 text-sm leading-snug">
                 {{ tx.customerName }}
               </div>
-              <div class="text-xs text-stone-500 mt-1.5 leading-relaxed font-medium">
+              <div v-if="tx.customerEmail" class="text-xs text-stone-500 mt-1.5 leading-relaxed font-medium">
                 {{ tx.customerEmail }}
               </div>
             </td>
 
-            <!-- Items / Ritual -->
+            <!-- Items -->
             <td class="py-5 px-4 align-top">
               <div
                 class="text-sm font-semibold leading-snug"
@@ -108,32 +108,7 @@
             <!-- Payment Method -->
             <td class="py-5 px-4 align-top">
               <div class="inline-flex items-center gap-2 text-xs font-semibold text-stone-700 leading-snug">
-                <!-- Apple Pay / Wallet Icon -->
                 <svg
-                  v-if="tx.paymentType === 'apple'"
-                  class="w-5 h-5 text-stone-500 shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  viewBox="0 0 24 24"
-                >
-                  <circle cx="12" cy="12" r="9" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-3-3v6" />
-                </svg>
-                <!-- Klarna / Bag Icon -->
-                <svg
-                  v-else-if="tx.paymentType === 'klarna'"
-                  class="w-5 h-5 text-stone-500 shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  viewBox="0 0 24 24"
-                >
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                </svg>
-                <!-- Credit Card Icon -->
-                <svg
-                  v-else
                   class="w-5 h-5 text-stone-500 shrink-0"
                   fill="none"
                   stroke="currentColor"
@@ -181,6 +156,18 @@
               </span>
             </td>
           </tr>
+
+          <tr v-if="!loading && paginatedTransactions.length === 0">
+            <td colspan="8" class="py-10 text-center text-sm text-stone-500">
+              No settlement transactions found for the selected filter and period.
+            </td>
+          </tr>
+
+          <tr v-if="loading && paginatedTransactions.length === 0">
+            <td colspan="8" class="py-10 text-center text-sm text-stone-500">
+              Loading live settlement records...
+            </td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -188,41 +175,43 @@
     <!-- Pagination Footer -->
     <div class="px-5 sm:px-6 py-4 border-t border-warm-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-600">
       <div>
-        Showing <span class="font-bold text-stone-900">1 - {{ filteredTransactions.length }}</span> of <span class="font-bold text-stone-900">128</span> recorded transactions
+        Showing
+        <span class="font-bold text-stone-900">{{ paginationInfo.start }} - {{ paginationInfo.end }}</span>
+        of
+        <span class="font-bold text-stone-900">{{ paginationInfo.total }}</span>
+        recorded transactions
       </div>
 
       <div class="flex items-center gap-1.5">
         <button
           type="button"
-          class="px-3 py-1.5 rounded-lg border border-warm-200 text-stone-500 hover:text-stone-800 hover:bg-warm-50 font-semibold transition-colors cursor-pointer"
+          :disabled="currentPage <= 1"
+          class="px-3 py-1.5 rounded-lg border border-warm-200 text-stone-600 hover:text-stone-900 hover:bg-warm-50 font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          @click="goToPage(currentPage - 1)"
         >
           Previous
         </button>
 
         <button
+          v-for="page in totalPages"
+          :key="page"
           type="button"
-          class="w-7 h-7 rounded-lg bg-[#03045E] text-white font-bold flex items-center justify-center text-xs shadow-sm cursor-pointer"
+          class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center transition-colors cursor-pointer"
+          :class="
+            currentPage === page
+              ? 'bg-[#03045E] text-white shadow-sm'
+              : 'border border-warm-200 text-stone-700 hover:bg-warm-50 hover:text-stone-950'
+          "
+          @click="goToPage(page)"
         >
-          1
+          {{ page }}
         </button>
 
         <button
           type="button"
-          class="w-7 h-7 rounded-lg border border-warm-200 flex items-center justify-center text-stone-700 hover:bg-warm-50 hover:text-stone-950 font-medium transition-colors cursor-pointer"
-        >
-          2
-        </button>
-
-        <button
-          type="button"
-          class="w-7 h-7 rounded-lg border border-warm-200 flex items-center justify-center text-stone-700 hover:bg-warm-50 hover:text-stone-950 font-medium transition-colors cursor-pointer"
-        >
-          3
-        </button>
-
-        <button
-          type="button"
-          class="px-3 py-1.5 rounded-lg border border-warm-200 text-stone-700 hover:text-stone-950 hover:bg-warm-50 font-semibold transition-colors cursor-pointer"
+          :disabled="currentPage >= totalPages"
+          class="px-3 py-1.5 rounded-lg border border-warm-200 text-stone-700 hover:text-stone-950 hover:bg-warm-50 font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          @click="goToPage(currentPage + 1)"
         >
           Next
         </button>
@@ -234,5 +223,19 @@
 <script setup lang="ts">
 import { useSales } from '~/composables/useSales'
 
-const { searchQuery, selectedStatus, filteredTransactions } = useSales()
+const {
+  loading,
+  searchQuery,
+  selectedStatus,
+  currentPage,
+  totalPages,
+  paginationInfo,
+  paginatedTransactions,
+} = useSales()
+
+const goToPage = (page: number) => {
+  if (page >= 1 && page <= totalPages.value) {
+    currentPage.value = page
+  }
+}
 </script>

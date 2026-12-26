@@ -21,7 +21,9 @@ export function useOrdersSocket() {
   const apiBase = (useRuntimeConfig().public.apiBase as string) || 'http://localhost:4000'
 
   const canSubscribe = computed(
-    () => Boolean(accessToken.value) && user.value?.role === 'CUSTOMER',
+    () =>
+      Boolean(accessToken.value) &&
+      (user.value?.role === 'CUSTOMER' || user.value?.role === 'VENDOR'),
   )
 
   async function reconnectWithFreshToken() {

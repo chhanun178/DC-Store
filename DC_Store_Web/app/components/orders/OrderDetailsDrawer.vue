@@ -166,12 +166,12 @@
           </div>
 
           <!-- Cancel order if not completed -->
-          <div v-if="selectedOrder.status !== 'Cancelled'" class="pt-4 border-t border-warm-200">
+          <div v-if="selectedOrder.status !== 'Cancelled' && selectedOrder.status !== 'Completed'" class="pt-4 border-t border-warm-200">
             <button
               @click="handleCancel"
-              class="w-full py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition-colors"
+              class="w-full py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition-colors cursor-pointer"
             >
-              Cancel Order & Issue Full Refund
+              Cancel Order &amp; Issue Full Refund
             </button>
           </div>
         </div>
@@ -230,6 +230,8 @@ const statusBadgeClass = computed(() => {
   switch (selectedOrder.value.status) {
     case 'Needs Packing':
       return 'bg-[#FEF3C7] text-[#B45309] border-[#FDE68A]'
+    case 'Packed':
+      return 'bg-amber-100 text-amber-900 border-amber-300'
     case 'Ready for Pickup':
       return 'bg-[#DBEAFE] text-[#1D4ED8] border-[#BFDBFE]'
     case 'Confirmed Booking':

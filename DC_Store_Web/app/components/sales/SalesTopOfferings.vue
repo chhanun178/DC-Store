@@ -1,20 +1,20 @@
 <template>
- <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card h-full flex flex-col justify-between">
+  <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card h-full flex flex-col justify-between">
     <div>
       <!-- Header -->
       <div class="flex items-center justify-between gap-2">
-        <h2 class="text-xl font-bold text-stone-900 leading-snug">Top Grossing Offerings</h2>
+        <h2 class="text-xl font-bold text-stone-900 leading-snug">Top Selling Products</h2>
         <span class="text-xs font-bold text-[#0077B6] shrink-0">By Revenue</span>
       </div>
       <p class="text-sm text-stone-600 mt-1 leading-relaxed font-medium">
-        Highest revenue generators across apothecary & booking channels.
+        Highest grossing store products and services in the selected period.
       </p>
 
       <!-- Offerings List -->
-      <div class="mt-4 space-y-3">
+      <div v-if="topOfferings.length > 0" class="mt-4 space-y-3">
         <div
           v-for="item in topOfferings"
-          :key="item.rank"
+          :key="item.productId || item.rank"
           class="p-3.5 rounded-xl bg-warm-50/70 border border-warm-200/80 flex items-start justify-between gap-3"
         >
           <div class="flex items-start gap-3 min-w-0">
@@ -31,7 +31,7 @@
             </span>
 
             <div class="min-w-0">
-              <div class="text-sm font-bold text-stone-900 leading-snug">
+              <div class="text-sm font-bold text-stone-900 leading-snug truncate">
                 {{ item.name }}
               </div>
               <div class="text-xs text-stone-500 font-medium mt-1">
@@ -51,6 +51,14 @@
           </div>
         </div>
       </div>
+
+      <!-- Empty State -->
+      <div
+        v-else
+        class="mt-6 rounded-xl border border-dashed border-warm-200 bg-warm-50/50 p-6 text-center text-xs text-stone-500 font-medium"
+      >
+        No product sales recorded in this period yet. Top-selling items will appear automatically as orders come in.
+      </div>
     </div>
 
     <!-- Bottom Summary Banner -->
@@ -61,7 +69,9 @@
         </svg>
         <span>Net profit margin average</span>
       </div>
-      <span class="text-sm font-extrabold text-[#0077B6]">71.4%</span>
+      <span class="text-sm font-extrabold text-[#0077B6]">
+        {{ stats.averageProfitMarginPercent.toFixed(1) }}%
+      </span>
     </div>
   </div>
 </template>
@@ -69,5 +79,5 @@
 <script setup lang="ts">
 import { useSales } from '~/composables/useSales'
 
-const { topOfferings } = useSales()
+const { topOfferings, stats } = useSales()
 </script>

@@ -172,26 +172,66 @@
         </div>
 
         <!-- Action Buttons Group -->
-        <div class="flex items-center gap-2">
-          <!-- PRIMARY BUTTON: Dynamic per status -->
-          <!-- 1. Needs Packing: Fulfill & Print Label -->
-          <button
-            v-if="order.status === 'Needs Packing'"
-            @click="openFulfillModal(order)"
-            class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-[#FB923C] hover:bg-[#0077B6] text-stone-900 font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-[0.98]"
-            title="Generate shipping label and fulfill package"
-          >
-            <svg class="w-4 h-4 text-stone-900" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-            </svg>
-            <span>Fulfill & Print Label</span>
-          </button>
+        <div class="flex items-center gap-2 flex-wrap justify-end">
+          <template v-if="order.status === 'Needs Packing'">
+            <button
+              type="button"
+              :disabled="mutatingId === order.id"
+              @click="packOrder(order.id)"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-xs shadow-xs transition-all cursor-pointer disabled:opacity-50"
+              title="Mark items as packed and notify customer"
+            >
+              <span>Mark Packed</span>
+            </button>
 
-          <!-- 2. Ready for Pickup: Mark Picked Up -->
+            <button
+              v-if="order.fulfillmentType === 'pickup'"
+              type="button"
+              :disabled="mutatingId === order.id"
+              @click="markReadyForPickup(order.id)"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs sm:text-sm shadow-xs transition-all cursor-pointer disabled:opacity-50"
+            >
+              <span>Ready for Pickup</span>
+            </button>
+
+            <button
+              v-else
+              type="button"
+              @click="openFulfillModal(order)"
+              class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-[#FB923C] hover:bg-[#F97316] text-stone-900 font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-[0.98] cursor-pointer"
+              title="Generate shipping label and fulfill package"
+            >
+              <svg class="w-4 h-4 text-stone-900" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              <span>Fulfill &amp; Ship</span>
+            </button>
+          </template>
+
+          <template v-else-if="order.status === 'Packed'">
+            <button
+              v-if="order.fulfillmentType === 'pickup'"
+              type="button"
+              :disabled="mutatingId === order.id"
+              @click="markReadyForPickup(order.id)"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs sm:text-sm shadow-xs transition-all cursor-pointer disabled:opacity-50"
+            >
+              <span>Mark Ready for Pickup</span>
+            </button>
+            <button
+              v-else
+              type="button"
+              @click="openFulfillModal(order)"
+              class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-[#FB923C] hover:bg-[#F97316] text-stone-900 font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-[0.98] cursor-pointer"
+            >
+              <span>Dispatch &amp; Print Label</span>
+            </button>
+          </template>
+
           <button
             v-else-if="order.status === 'Ready for Pickup'"
             @click="openPickupModal(order)"
-            class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE] font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-[0.98]"
+            class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE] font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-[0.98] cursor-pointer"
             title="Confirm handoff to pet owner"
           >
             <svg class="w-4 h-4 text-[#1D4ED8]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -200,7 +240,6 @@
             <span>Mark Picked Up</span>
           </button>
 
-          <!-- 3. Confirmed Booking: View Booking Details -->
           <button
             v-else-if="order.status === 'Confirmed Booking'"
             @click="openBookingModal(order)"
@@ -213,31 +252,37 @@
             <span>View Booking Details</span>
           </button>
 
-          <!-- 4. Shipped: View Tracking -->
-          <button
-            v-else-if="order.status === 'Shipped'"
-            @click="openTrackingModal(order)"
- class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white hover:bg-stone-50 text-stone-700 font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-[0.98]"
-            title="Live GPS & Carrier Scan Status"
-          >
-            <svg class="w-4 h-4 text-stone-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-            </svg>
-            <span>View Tracking</span>
-          </button>
+          <template v-else-if="order.status === 'Shipped'">
+            <button
+              type="button"
+              :disabled="mutatingId === order.id"
+              @click="markDelivered(order.id)"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-xs transition-all cursor-pointer disabled:opacity-50"
+              title="Confirm delivery to customer"
+            >
+              <span>Mark Delivered</span>
+            </button>
+            <button
+              @click="openTrackingModal(order)"
+              class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl border border-warm-200 bg-white hover:bg-stone-50 text-stone-700 font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-[0.98] cursor-pointer"
+              title="Live GPS & Carrier Scan Status"
+            >
+              <svg class="w-4 h-4 text-stone-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+              </svg>
+              <span>Tracking</span>
+            </button>
+          </template>
 
-          <!-- 5. Default/Completed/Cancelled: Order Details -->
           <button
             v-else
             @click="openOrderDetails(order)"
- class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white hover:bg-stone-50 text-stone-700 font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-[0.98]"
+            class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white hover:bg-stone-50 text-stone-700 font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-[0.98] cursor-pointer"
           >
             <span>View Details</span>
           </button>
 
-          <!-- SECONDARY BUTTON: Per Card Type -->
-          <!-- For Needs Packing: 3 dots dropdown menu -->
-          <div v-if="order.status === 'Needs Packing'" class="relative">
+          <div v-if="order.status === 'Needs Packing' || order.status === 'Packed'" class="relative">
             <button
               @click="toggleMenu"
               class="p-2 sm:p-2.5 rounded-xl border border-warm-200/90 bg-white hover:bg-stone-50 text-stone-500 hover:text-stone-800 transition-colors shadow-xs"
@@ -454,6 +499,10 @@ const props = defineProps<{
 }>()
 
 const {
+  mutatingId,
+  packOrder,
+  markReadyForPickup,
+  markDelivered,
   openFulfillModal,
   openPickupModal,
   openBookingModal,
@@ -496,6 +545,8 @@ const statusBadgeStyle = computed(() => {
   switch (props.order.status) {
     case 'Needs Packing':
       return 'bg-[#FEF3C7] text-[#B45309] border-[#FDE68A]'
+    case 'Packed':
+      return 'bg-amber-100 text-amber-900 border-amber-300'
     case 'Ready for Pickup':
       return 'bg-[#DBEAFE] text-[#1D4ED8] border-[#BFDBFE]'
     case 'Confirmed Booking':
@@ -514,6 +565,7 @@ const statusBadgeStyle = computed(() => {
 const statusDotStyle = computed(() => {
   switch (props.order.status) {
     case 'Needs Packing':
+    case 'Packed':
       return 'bg-[#D97706]'
     case 'Ready for Pickup':
       return 'bg-[#2563EB]'

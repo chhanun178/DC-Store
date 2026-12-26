@@ -510,6 +510,61 @@ export interface OrderPickupDetails {
   pickupWindow?: string;
 }
 
+export interface VendorOrderNoteSnapshot {
+  id: string;
+  author: string;
+  timestamp: string;
+  text: string;
+}
+
+export type PayoutCadence = 'daily' | 'weekly' | 'monthly';
+export type PayoutSpeed = 'standard' | 'express';
+export type PayoutStatus = 'Settled' | 'Processing' | 'Scheduled';
+export type OrderNotificationEventType =
+  | 'order_placed'
+  | 'order_packed'
+  | 'order_ready_for_pickup'
+  | 'order_shipped'
+  | 'order_delivered'
+  | 'order_cancelled';
+
+export const vendorPayoutAccounts = pgTable('vendor_payout_accounts', {
+  vendorId: uuid('vendor_id')
+    .primaryKey()
+    .references(() => vendorProfiles.userId, { onDelete: 'cascade' }),
+  bankName: text('bank_name').notNull().default('Silicon Valley Bank'),
+  accountHolder: text('account_holder').notNull(),
+  accountLast4: text('account_last4').notNull().default('6192'),
+  routingLast4: text('routing_last4').notNull().default('0210'),
+  schedule: text('schedule').$type<PayoutCadence>().notNull().default('weekly'),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const vendorPayouts = pgTable(
+  'vendor_payouts',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    vendorId: uuid('vendor_id')
+      .notNull()
+      .references(() => vendorProfiles.userId, { onDelete: 'cascade' }),
+    reference: text('reference').notNull().unique(),
+    destination: text('destination').notNull(),
+    speed: text('speed').$type<PayoutSpeed>().notNull().default('standard'),
+    status: text('status').$type<PayoutStatus>().notNull().default('Settled'),
+    grossSalesCents: integer('gross_sales_cents').notNull(),
+    platformFeesCents: integer('platform_fees_cents').notNull(),
+    transferAmountCents: integer('transfer_amount_cents').notNull(),
+    processingFeeCents: integer('processing_fee_cents').notNull().default(0),
+    netTransferCents: integer('net_transfer_cents').notNull(),
+    orderCount: integer('order_count').notNull().default(0),
+    orderNumbers: jsonb('order_numbers').$type<string[]>().notNull().default([]),
+    initiatedAt: timestamp('initiated_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index('idx_vendor_payouts_vendor_recent').on(table.vendorId, table.initiatedAt),
+  ],
+);
+
 export const orders = pgTable(
   'orders',
   {
@@ -541,6 +596,11 @@ export const orders = pgTable(
     pickupDetails: jsonb('pickup_details').$type<OrderPickupDetails | null>(),
     cancelReason: text('cancel_reason'),
     stockRestoredAt: timestamp('stock_restored_at', { withTimezone: true }),
+    payoutId: uuid('payout_id').references(() => vendorPayouts.id, { onDelete: 'set null' }),
+    shippingCarrier: text('shipping_carrier'),
+    trackingNumber: text('tracking_number'),
+    pickupCubby: text('pickup_cubby'),
+    merchantNotes: jsonb('merchant_notes').$type<VendorOrderNoteSnapshot[]>().notNull().default([]),
     placedAt: timestamp('placed_at', { withTimezone: true }).defaultNow().notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
   },
@@ -617,6 +677,31 @@ export const orderStatusEventsRelations = relations(orderStatusEvents, ({ one })
   }),
 }));
 
+export const orderNotifications = pgTable(
+  'order_notifications',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    recipientId: uuid('recipient_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    recipientRole: text('recipient_role').$type<'CUSTOMER' | 'VENDOR'>().notNull(),
+    eventType: text('event_type').$type<OrderNotificationEventType>().notNull(),
+    orderId: uuid('order_id')
+      .notNull()
+      .references(() => orders.id, { onDelete: 'cascade' }),
+    orderNumber: text('order_number').notNull(),
+    orderStatus: text('order_status').notNull(),
+    actorName: text('actor_name').notNull(),
+    title: text('title').notNull(),
+    preview: text('preview').notNull(),
+    readAt: timestamp('read_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index('idx_order_notifications_recipient_recent').on(table.recipientId, table.createdAt),
+  ],
+);
+
 export const schema = {
   shoppingStates,
   users,
@@ -638,6 +723,9 @@ export const schema = {
   orders,
   orderItems,
   orderStatusEvents,
+  vendorPayoutAccounts,
+  vendorPayouts,
+  orderNotifications,
   usersRelations,
   customerProfilesRelations,
   vendorProfilesRelations,

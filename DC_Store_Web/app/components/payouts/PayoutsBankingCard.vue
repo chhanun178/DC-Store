@@ -4,6 +4,7 @@ export type PayoutCadence = 'daily' | 'weekly' | 'monthly'
 const props = defineProps<{
   selectedSchedule: PayoutCadence
   editingAccount: boolean
+  saving?: boolean
   bankName: string
   accountHolder: string
   accountLast4: string
@@ -14,7 +15,9 @@ const emit = defineEmits<{
   'update:selectedSchedule': [value: PayoutCadence]
   'update:editingAccount': [value: boolean]
   'update:bankName': [value: string]
+  'update:accountHolder': [value: string]
   'update:accountLast4': [value: string]
+  'update:routingLast4': [value: string]
   saveAccount: []
 }>()
 
@@ -28,7 +31,7 @@ const scheduleOptions: Array<{
     id: 'daily',
     title: 'Daily',
     cadence: 'Every business day',
-    description: 'Cleared funds auto-sweep at 5:00 PM PST.',
+    description: 'Cleared funds auto-sweep at 5:00 PM.',
   },
   {
     id: 'weekly',
@@ -48,7 +51,7 @@ const scheduleOptions: Array<{
 <template>
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
     <!-- Connected Payout Account & Transfer Schedule (8 cols) -->
- <div class="lg:col-span-8 bg-white rounded-2xl p-5 sm:p-6 shadow-card space-y-6">
+    <div class="lg:col-span-8 bg-white rounded-2xl p-5 sm:p-6 shadow-card space-y-6">
       <!-- Connected Payout Account -->
       <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-warm-200/80">
         <div class="flex items-start gap-4">
@@ -92,14 +95,14 @@ const scheduleOptions: Array<{
         </button>
       </div>
 
-      <!-- Inline Edit Account Form (Static Preview) -->
+      <!-- Inline Edit Account Form -->
       <div
         v-if="props.editingAccount"
         class="p-4 rounded-xl bg-warm-50/80 border border-warm-200 space-y-4"
       >
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-stone-600">Update Settlement Bank Details (Static Preview)</span>
-          <span class="text-[11px] font-medium text-stone-500">Demo masked fields</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-stone-600">Update Settlement Bank Details</span>
+          <span class="text-[11px] font-medium text-stone-500">Encrypted masked digits</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -108,18 +111,37 @@ const scheduleOptions: Array<{
             <input
               :value="props.bankName"
               type="text"
- class="w-full px-3 py-2 rounded-xl bg-white shadow-card text-sm text-stone-800 focus:outline-none focus:border-brand-500"
+              class="w-full px-3 py-2 rounded-xl bg-white shadow-card text-sm text-stone-800 focus:outline-none focus:border-brand-500"
               @input="emit('update:bankName', ($event.target as HTMLInputElement).value)"
             />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Account Ending Digits</label>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Account Holder</label>
+            <input
+              :value="props.accountHolder"
+              type="text"
+              class="w-full px-3 py-2 rounded-xl bg-white shadow-card text-sm text-stone-800 focus:outline-none focus:border-brand-500"
+              @input="emit('update:accountHolder', ($event.target as HTMLInputElement).value)"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Account Ending Digits (4 digits)</label>
             <input
               :value="props.accountLast4"
               type="text"
               maxlength="4"
- class="w-full px-3 py-2 rounded-xl bg-white shadow-card text-sm text-stone-800 focus:outline-none focus:border-brand-500"
+              class="w-full px-3 py-2 rounded-xl bg-white shadow-card text-sm text-stone-800 focus:outline-none focus:border-brand-500"
               @input="emit('update:accountLast4', ($event.target as HTMLInputElement).value)"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Routing Ending Digits (4 digits)</label>
+            <input
+              :value="props.routingLast4"
+              type="text"
+              maxlength="4"
+              class="w-full px-3 py-2 rounded-xl bg-white shadow-card text-sm text-stone-800 focus:outline-none focus:border-brand-500"
+              @input="emit('update:routingLast4', ($event.target as HTMLInputElement).value)"
             />
           </div>
         </div>
@@ -134,10 +156,11 @@ const scheduleOptions: Array<{
           </button>
           <button
             type="button"
-            class="px-3.5 py-1.5 rounded-xl bg-[#03045E] hover:bg-[#7C2D12] text-white text-xs font-bold cursor-pointer"
+            :disabled="props.saving"
+            class="px-3.5 py-1.5 rounded-xl bg-[#03045E] hover:bg-[#7C2D12] disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
             @click="emit('saveAccount')"
           >
-            Save Bank Details
+            {{ props.saving ? 'Saving...' : 'Save Bank Details' }}
           </button>
         </div>
       </div>
@@ -159,7 +182,8 @@ const scheduleOptions: Array<{
             v-for="option in scheduleOptions"
             :key="option.id"
             type="button"
-            class="text-left p-4 rounded-xl border transition-all cursor-pointer"
+            :disabled="props.saving"
+            class="text-left p-4 rounded-xl border transition-all cursor-pointer disabled:opacity-60"
             :class="
               props.selectedSchedule === option.id
                 ? 'bg-[#CAF0F8] border-[#0077B6] ring-1 ring-[#0077B6]/20 shadow-sm'
@@ -187,7 +211,7 @@ const scheduleOptions: Array<{
     </div>
 
     <!-- Payment Processing Fee Information (4 cols) -->
- <div class="lg:col-span-4 bg-white rounded-2xl p-5 sm:p-6 shadow-card flex flex-col justify-between space-y-5">
+    <div class="lg:col-span-4 bg-white rounded-2xl p-5 sm:p-6 shadow-card flex flex-col justify-between space-y-5">
       <div class="space-y-4">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
@@ -197,7 +221,7 @@ const scheduleOptions: Array<{
               </svg>
             </div>
             <div>
-              <h2 class="text-base font-bold text-stone-900">Processing Fees</h2>
+              <h2 class="text-base font-bold text-stone-900">Settlement Fees</h2>
               <p class="text-xs text-stone-500">Transparent merchant fee rates</p>
             </div>
           </div>
@@ -206,16 +230,8 @@ const scheduleOptions: Array<{
         <div class="space-y-2.5 text-xs">
           <div class="flex items-center justify-between p-3 rounded-xl bg-warm-50/70 border border-warm-200/70">
             <div>
-              <div class="font-bold text-stone-800">Card &amp; Apple Pay</div>
-              <div class="text-stone-500">Per successful checkout</div>
-            </div>
-            <span class="font-extrabold text-stone-900 text-sm">2.9% + $0.30</span>
-          </div>
-
-          <div class="flex items-center justify-between p-3 rounded-xl bg-warm-50/70 border border-warm-200/70">
-            <div>
               <div class="font-bold text-stone-800">DC Store Platform Fee</div>
-              <div class="text-stone-500">Artisan verified tier</div>
+              <div class="text-stone-500">Deducted per settled order</div>
             </div>
             <span class="font-extrabold text-stone-900 text-sm">5.0%</span>
           </div>
@@ -231,9 +247,17 @@ const scheduleOptions: Array<{
           <div class="flex items-center justify-between p-3 rounded-xl bg-warm-50/70 border border-warm-200/70">
             <div>
               <div class="font-bold text-stone-800">Instant Express Transfer</div>
-              <div class="text-stone-500">Arrives within 30 mins</div>
+              <div class="text-stone-500">Immediate settlement</div>
             </div>
             <span class="font-extrabold text-stone-900 text-sm">1.0%</span>
+          </div>
+
+          <div class="flex items-center justify-between p-3 rounded-xl bg-warm-50/70 border border-warm-200/70">
+            <div>
+              <div class="font-bold text-stone-800">Cancelled / Refunded Orders</div>
+              <div class="text-stone-500">Platform fee waived</div>
+            </div>
+            <span class="font-extrabold text-emerald-700 text-sm">$0.00</span>
           </div>
         </div>
       </div>
@@ -241,7 +265,7 @@ const scheduleOptions: Array<{
       <div class="rounded-xl bg-[#FFFDF9] border border-warm-200 p-3.5 text-xs text-stone-600 flex items-center justify-between gap-2">
         <div>
           <div class="font-bold text-stone-800">Tax Compliance (W-9)</div>
-          <div class="text-stone-500 mt-0.5">1099-K reporting ready for FY 2026</div>
+          <div class="text-stone-500 mt-0.5">1099-K reporting synced to ledger</div>
         </div>
         <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 font-bold shrink-0">
           Verified

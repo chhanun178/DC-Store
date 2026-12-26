@@ -555,6 +555,38 @@ export class ProductsService {
     return imagePath ? this.storage.publicUrl(imagePath) : null;
   }
 
+  /** Internal lookup of product costCents and type for vendor sales & margin analytics. */
+  async findProductFinancialMeta(
+    ids: string[],
+  ): Promise<Map<string, { id: string; type: 'product' | 'service'; costCents: number }>> {
+    const unique = [...new Set(ids.filter(Boolean))];
+    const found = new Map<string, { id: string; type: 'product' | 'service'; costCents: number }>();
+    if (!unique.length) return found;
+
+    if (this.isMemoryMode) {
+      for (const id of unique) {
+        const row = this.memoryProducts.get(id);
+        if (row) {
+          found.set(id, { id: row.id, type: row.type, costCents: row.costCents });
+        }
+      }
+      return found;
+    }
+
+    const rows = await this.db
+      .select({
+        id: products.id,
+        type: products.type,
+        costCents: products.costCents,
+      })
+      .from(products)
+      .where(inArray(products.id, unique));
+    for (const row of rows) {
+      found.set(row.id, row);
+    }
+    return found;
+  }
+
   /**
    * Internal server-only lookup used by checkout to group active cart lines
    * by vendorId without exposing vendorId on public ProductSummary DTOs.

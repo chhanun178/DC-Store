@@ -1,691 +1,243 @@
-import { ref, computed } from 'vue'
-import type { Order, OrderStatus, FulfillmentType, OrderTimelineEvent } from '~/types/orders'
+import { computed } from 'vue'
+import { useAuth } from '~/composables/auth/useAuth'
+import { useMessagesSocket } from '~/composables/chat/useMessagesSocket'
+import { useOrdersSocket } from '~/composables/orders/useOrdersSocket'
 import { useProducts } from '~/composables/useProducts'
+import type { Order, OrderStatus } from '~/types/orders'
+import type { CustomerOrderDetail } from '~/types/orders-api'
+import { apiErrorMessage } from '~/utils/shoppingApi'
 
-const initialOrders: Order[] = [
-  // 1. #PM-9482 (From Design Screenshot)
-  {
-    id: 'pm-9482',
-    displayId: '#PM-9482',
-    status: 'Needs Packing',
-    fulfillmentType: 'delivery',
-    placedAt: '2026-10-24T12:47:00Z',
-    placedAgo: 'Placed 38 mins ago',
-    isNew: true,
-    customer: {
-      name: 'Emily Chen',
-      email: 'emily.chen@pawsmail.com',
-      phone: '+1 (503) 555-0192',
-      petName: 'Milo',
-      petBreed: 'Golden Retriever',
-      petType: 'dog',
-      deliveryAddress: 'Shipping to: Portland, OR 97201',
-      notes: 'Please leave package near rear garden gate if no answer.',
-    },
-    items: [
-      {
-        id: 'item-1',
-        name: 'Chamomile & Oat Paw Balm (60ml)',
-        sku: 'AP-BALM-01',
-        shelfLocation: 'Bin A-3',
-        quantity: 2,
-        unitPrice: 16.00,
-        weightLbs: 0.4,
-        image: 'https://images.unsplash.com/photo-1608248597359-2ffb91a9f02c?w=120&auto=format&fit=crop&q=80',
-      },
-      {
-        id: 'item-2',
-        name: 'Lavender Calming Dropper (30ml)',
-        sku: 'AP-DROP-04',
-        shelfLocation: 'Cooler B-1',
-        quantity: 1,
-        unitPrice: 24.00,
-        weightLbs: 0.25,
-        image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=120&auto=format&fit=crop&q=80',
-      },
-    ],
-    pricing: {
-      payoutValue: 56.00,
-      totalPaid: 61.20,
-      subtotal: 56.00,
-      tax: 0.00,
-      shippingFee: 5.20,
-      platformFee: 2.80,
-      paymentMethod: 'Apple Pay',
-      paymentNote: 'Paid via Apple Pay',
-      paymentStatus: 'paid',
-    },
-    notes: [
-      {
-        id: 'n-1',
-        author: 'Inventory System',
-        timestamp: '35 mins ago',
-        text: 'Stock reserved in Bin A-3 and Cooler B-1. Ready for packing.',
-      },
-    ],
-    timeline: [
-      {
-        title: 'Order Placed',
-        timestamp: 'Today, 12:47 PM',
-        description: 'Customer completed checkout via Apple Pay ($61.20)',
-        completed: true,
-      },
-      {
-        title: 'Awaiting Packing & Label Generation',
-        timestamp: 'Today, 12:48 PM',
-        description: 'Assigned to packing station 2',
-        completed: true,
-      },
-      {
-        title: 'Carrier Handover',
-        timestamp: 'Pending',
-        description: 'USPS Priority or UPS scheduled pickup at 4:30 PM',
-        completed: false,
-      },
-    ],
-  },
+interface BackendVendorOrder extends CustomerOrderDetail {
+  customerContact?: {
+    name: string
+    email: string
+    phone: string
+  }
+  settlement?: {
+    grossSalesCents: number
+    platformFeeBps: number
+    platformFeeCents: number
+    netPayoutCents: number
+    payoutId: string | null
+  }
+  shippingCarrier?: string | null
+  trackingNumber?: string | null
+  pickupCubby?: string | null
+  merchantNotes?: Array<{ id: string, author: string, timestamp: string, text: string }>
+}
 
-  // 2. #PM-9481 (From Design Screenshot)
-  {
-    id: 'pm-9481',
-    displayId: '#PM-9481',
-    status: 'Ready for Pickup',
-    fulfillmentType: 'pickup',
-    placedAt: '2026-10-24T09:15:00Z',
-    placedAgo: 'Packed at 10:15 AM today',
-    customer: {
-      name: 'Marcus Vance',
-      email: 'm.vance@houndco.org',
-      phone: '+1 (503) 555-8314',
-      petName: 'Luna',
-      petBreed: 'Persian Cat',
-      petType: 'cat',
-      pickupCubby: 'Front Desk Pickup Cubby #04',
-      deliveryAddress: 'Store Counter Pickup #B-12',
-    },
-    items: [
-      {
-        id: 'item-3',
-        name: 'Gentle Herbal Ear Rinse (120ml)',
-        sku: 'AP-RINSE-02',
-        quantity: 1,
-        unitPrice: 18.00,
-        statusTag: 'Bagged & tagged',
-        image: 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=120&auto=format&fit=crop&q=80',
-      },
-    ],
-    pricing: {
-      payoutValue: 18.00,
-      totalPaid: 18.00,
-      subtotal: 18.00,
-      tax: 0.00,
-      shippingFee: 0.00,
-      platformFee: 0.90,
-      paymentMethod: 'Visa •••• 4210',
-      paymentNote: 'Customer notified via SMS',
-      paymentStatus: 'paid',
-    },
-    notes: [
-      {
-        id: 'n-2',
-        author: 'Staff Desk',
-        timestamp: '10:15 AM',
-        text: 'Bagged with kraft paper & labeled cubby #04. Automated pickup SMS dispatched.',
-      },
-    ],
-    timeline: [
-      {
-        title: 'Order Placed',
-        timestamp: 'Today, 9:15 AM',
-        description: 'Placed online for in-store collection',
-        completed: true,
-      },
-      {
-        title: 'Packed & Shelved',
-        timestamp: 'Today, 10:15 AM',
-        description: 'Placed in Front Desk Pickup Cubby #04',
-        completed: true,
-      },
-      {
-        title: 'SMS Reminder Sent',
-        timestamp: 'Today, 10:16 AM',
-        description: 'SMS delivered to +1 (503) 555-8314 with pickup PIN #428',
-        completed: true,
-      },
-      {
-        title: 'Customer Pickup',
-        timestamp: 'Awaiting',
-        description: 'Store open until 7:00 PM',
-        completed: false,
-      },
-    ],
-  },
+interface VendorOrdersCounts {
+  all: number
+  placed?: number
+  packing?: number
+  needsPacking: number
+  readyPickup: number
+  shipped: number
+  completed: number
+  cancelled: number
+  scheduledBookings?: number
+}
 
-  // 3. #PM-9479 (From Design Screenshot)
-  {
-    id: 'pm-9479',
-    displayId: '#PM-9479',
-    status: 'Confirmed Booking',
-    fulfillmentType: 'service',
-    placedAt: '2026-10-24T08:00:00Z',
-    placedAgo: 'Today, 2:30 PM (45 mins)',
-    badgeText: 'Today, 2:30 PM (45 mins)',
-    customer: {
-      name: 'Sarah Jenkins',
-      email: 's.jenkins@studiobark.com',
-      phone: '+1 (503) 555-4491',
-      petName: 'Buster',
-      petBreed: 'French Bulldog',
-      petType: 'dog',
-      deliveryAddress: 'In-Atelier Wellness Suite A',
-    },
-    service: {
-      title: 'Holistic Canine Acupressure Consultation (45 min)',
-      durationMinutes: 45,
-      scheduledTime: 'Today, 2:30 PM - 3:15 PM',
-      practitioner: 'Dr. Aris Vance, VMW',
-      room: 'Room 2',
-      intakeStatus: 'Complete',
-      specialAlert: 'Special: Mild Hip Stiffness',
-      petAge: '3 years old',
-      allergies: 'No known allergies. Sensitive to loud sudden sounds.',
-      temperament: 'Gentle, friendly, calms with lavender aromatherapy.',
-    },
-    items: [
-      {
-        id: 'serv-1',
-        name: 'Holistic Canine Acupressure Consultation (45 min)',
-        sku: 'SRV-ACU-45',
-        quantity: 1,
-        unitPrice: 65.00,
-      },
-    ],
-    pricing: {
-      payoutValue: 65.00,
-      serviceFee: 65.00,
-      totalPaid: 65.00,
-      subtotal: 65.00,
-      tax: 0.00,
-      shippingFee: 0.00,
-      platformFee: 3.25,
-      paymentMethod: 'Mastercard •••• 9931',
-      paymentNote: 'Pre-authorized & Secured',
-      paymentStatus: 'pre-authorized',
-    },
-    notes: [
-      {
-        id: 'n-3',
-        author: 'Dr. Aris Vance',
-        timestamp: '11:00 AM',
-        text: 'Reviewed Buster intake medical history. Prepare acupressure cushion with warming lavender wrap.',
-      },
-    ],
-    timeline: [
-      {
-        title: 'Booking Reserved',
-        timestamp: 'Yesterday, 4:20 PM',
-        description: 'Customer scheduled 45-minute wellness session',
-        completed: true,
-      },
-      {
-        title: 'Digital Intake Form Submitted',
-        timestamp: 'Yesterday, 6:15 PM',
-        description: 'Owner reported mild hip stiffness after dog-park run',
-        completed: true,
-      },
-      {
-        title: 'Room & Practitioner Prepared',
-        timestamp: 'Today, 11:30 AM',
-        description: 'Suite A / Room 2 assigned to Dr. Vance',
-        completed: true,
-      },
-      {
-        title: 'Pet Arrival & Check-In',
-        timestamp: 'Scheduled for 2:30 PM',
-        description: 'Awaiting customer arrival at front desk',
-        completed: false,
-      },
-    ],
-  },
+interface VendorOrdersMetrics {
+  awaitingDispatch: { count: number, delta: string }
+  scheduledBookings: { count: number, label: string }
+  storePickupsReady: { count: number, label: string }
+  fulfillmentVelocity: { value: string, unit: string }
+}
 
-  // 4. #PM-9475 (From Design Screenshot)
-  {
-    id: 'pm-9475',
-    displayId: '#PM-9475',
-    status: 'Shipped',
-    fulfillmentType: 'delivery',
-    placedAt: '2026-10-23T14:10:00Z',
-    placedAgo: 'Dispatched yesterday at 4:40 PM',
-    shippingCarrier: 'UPS Express',
-    trackingNumber: '#92837492',
-    trackingUrl: 'https://www.ups.com/track?loc=en_US&tracknum=92837492',
-    carrierScanStatus: 'Carrier Scanned: Portland Hub',
-    eta: 'ETA Oct 25',
-    customer: {
-      name: 'David Ross',
-      email: 'david.ross@austinpaws.org',
-      phone: '+1 (512) 555-7729',
-      petName: 'Cooper',
-      petBreed: 'Australian Shepherd',
-      petType: 'dog',
-      deliveryAddress: 'Austin, TX • UPS Express: #92837492',
-    },
-    items: [
-      {
-        id: 'item-4',
-        name: 'Probiotic Skin & Gut Chews (60 count)',
-        sku: 'AP-PROB-08',
-        quantity: 1,
-        unitPrice: 32.50,
-        weightLbs: 0.85,
-        image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=120&auto=format&fit=crop&q=80',
-      },
-    ],
-    pricing: {
-      payoutValue: 32.50,
-      totalPaid: 32.50,
-      subtotal: 32.50,
-      tax: 0.00,
-      shippingFee: 0.00,
-      platformFee: 1.62,
-      paymentMethod: 'Apple Pay',
-      paymentNote: 'In Transit (ETA Oct 25)',
-      paymentStatus: 'paid',
-    },
-    notes: [
-      {
-        id: 'n-4',
-        author: 'Dispatch Center',
-        timestamp: 'Yesterday, 4:40 PM',
-        text: 'Handed to UPS courier driver. Package scanned at Portland Distribution Hub.',
-      },
-    ],
-    timeline: [
-      {
-        title: 'Order Received',
-        timestamp: 'Oct 23, 2:10 PM',
-        description: 'Paid in full via Apple Pay',
-        completed: true,
-      },
-      {
-        title: 'Packed & Barcoded',
-        timestamp: 'Oct 23, 3:30 PM',
-        description: 'Weight: 0.85 lbs. UPS label generated.',
-        completed: true,
-      },
-      {
-        title: 'Departed Facility',
-        timestamp: 'Oct 23, 4:40 PM',
-        description: 'Scanned at Portland Sorting Facility',
-        completed: true,
-      },
-      {
-        title: 'In Transit to Austin, TX',
-        timestamp: 'Oct 24, 6:00 AM',
-        description: 'Aircraft scan: On schedule for delivery Oct 25',
-        completed: true,
-      },
-      {
-        title: 'Out for Delivery',
-        timestamp: 'Pending (Oct 25)',
-        description: 'Will arrive between 10:00 AM - 2:00 PM',
-        completed: false,
-      },
-    ],
-  },
+interface VendorOrdersApiResponse {
+  orders: BackendVendorOrder[]
+  counts: VendorOrdersCounts
+  metrics: VendorOrdersMetrics
+}
 
-  // 5. Additional Realistic Orders for rich filtering & pagination
-  {
-    id: 'pm-9474',
-    displayId: '#PM-9474',
-    status: 'Needs Packing',
-    fulfillmentType: 'delivery',
-    placedAt: '2026-10-24T11:20:00Z',
-    placedAgo: 'Placed 2 hours ago',
-    customer: {
-      name: 'Eleanor Hughes',
-      email: 'e.hughes@studiobark.com',
-      phone: '+1 (503) 555-9012',
-      petName: 'Kira',
-      petBreed: 'Siberian Husky',
-      petType: 'dog',
-      deliveryAddress: 'Shipping to: Seattle, WA 98101',
-    },
-    items: [
-      {
-        id: 'item-5',
-        name: 'Botanical Paw Protection Balm',
-        sku: 'AP-BALM-02',
-        shelfLocation: 'Bin A-2',
-        quantity: 1,
-        unitPrice: 22.00,
-        weightLbs: 0.3,
-        image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=120&auto=format&fit=crop&q=80',
-      },
-      {
-        id: 'item-6',
-        name: 'Braided Sage Hemp Leash',
-        sku: 'AP-LSH-01',
-        shelfLocation: 'Bin D-5',
-        quantity: 1,
-        unitPrice: 48.00,
-        weightLbs: 0.6,
-        image: 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=120&auto=format&fit=crop&q=80',
-      },
-    ],
-    pricing: {
-      payoutValue: 70.00,
-      totalPaid: 76.50,
-      subtotal: 70.00,
-      tax: 0.00,
-      shippingFee: 6.50,
-      platformFee: 3.50,
-      paymentMethod: 'Klarna (Pay in 4)',
-      paymentNote: 'Paid via Klarna',
-      paymentStatus: 'paid',
-    },
-    notes: [],
-    timeline: [
-      {
-        title: 'Order Placed',
-        timestamp: 'Today, 11:20 AM',
-        description: 'Payment authorized via Klarna',
-        completed: true,
-      },
-      {
-        title: 'Ready for Packing',
-        timestamp: 'Today, 11:25 AM',
-        description: 'Bin A-2 and D-5 reserved',
-        completed: true,
-      },
-    ],
-  },
+const mapBackendStatus = (status: BackendVendorOrder['status']): OrderStatus => {
+  switch (status) {
+    case 'PLACED':
+      return 'Needs Packing'
+    case 'PACKING':
+      return 'Packed'
+    case 'READY_FOR_PICKUP':
+      return 'Ready for Pickup'
+    case 'SHIPPED':
+      return 'Shipped'
+    case 'COMPLETED':
+      return 'Completed'
+    case 'CANCELLED':
+      return 'Cancelled'
+  }
+}
 
-  {
-    id: 'pm-9472',
-    displayId: '#PM-9472',
-    status: 'Ready for Pickup',
-    fulfillmentType: 'pickup',
-    placedAt: '2026-10-24T10:00:00Z',
-    placedAgo: 'Packed at 11:00 AM today',
-    customer: {
-      name: 'Julian Thorne',
-      email: 'julian@thornevet.org',
-      phone: '+1 (503) 555-3344',
-      petName: 'Pip',
-      petBreed: 'Jack Russell Terrier',
-      petType: 'dog',
-      pickupCubby: 'Front Desk Pickup Cubby #02',
-      deliveryAddress: 'Store Counter Pickup #B-08',
-    },
-    items: [
-      {
-        id: 'item-7',
-        name: 'Organic Lavender Calming Dropper (30ml)',
-        sku: 'AP-DROP-04',
-        quantity: 2,
-        unitPrice: 24.00,
-        statusTag: 'Bagged & tagged',
-        image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=120&auto=format&fit=crop&q=80',
-      },
-    ],
-    pricing: {
-      payoutValue: 48.00,
-      totalPaid: 48.00,
-      subtotal: 48.00,
-      tax: 0.00,
-      shippingFee: 0.00,
-      platformFee: 2.40,
-      paymentMethod: 'Mastercard •••• 7712',
-      paymentNote: 'Customer notified via Email',
-      paymentStatus: 'paid',
-    },
-    notes: [],
-    timeline: [
-      {
-        title: 'Packed & Ready',
-        timestamp: 'Today, 11:00 AM',
-        description: 'Cubby #02 reserved for customer pickup',
-        completed: true,
-      },
-    ],
-  },
+const formatPaymentMethod = (method: BackendVendorOrder['paymentMethod']) => {
+  if (method === 'cash_on_delivery') return 'Cash on Delivery'
+  if (method === 'pay_on_pickup') return 'Pay on Pickup'
+  return 'Card'
+}
 
-  {
-    id: 'pm-9470',
-    displayId: '#PM-9470',
-    status: 'Confirmed Booking',
-    fulfillmentType: 'service',
-    placedAt: '2026-10-23T16:00:00Z',
-    placedAgo: 'Tomorrow, 10:30 AM (60 mins)',
-    badgeText: 'Tomorrow, 10:30 AM (60 mins)',
-    customer: {
-      name: 'Maya Lin-Sterling',
-      email: 'maya@linsterling.design',
-      phone: '+1 (503) 555-6677',
-      petName: 'Cleo',
-      petBreed: 'British Shorthair',
-      petType: 'cat',
-      deliveryAddress: 'In-Atelier Spa Room 1',
-    },
-    service: {
-      title: 'Aromatherapy Coat Hydration & Gentle Brush',
-      durationMinutes: 60,
-      scheduledTime: 'Tomorrow, 10:30 AM - 11:30 AM',
-      practitioner: 'Elena Rostova, Lead Aesthetician',
-      room: 'Spa Room 1',
-      intakeStatus: 'Complete',
-      specialAlert: 'Special: Senior Cat (12 yrs)',
-      petAge: '12 years old',
-      allergies: 'Hypoallergenic lavender only.',
-      temperament: 'Calm, purrs when massaged around ears.',
-    },
-    items: [
-      {
-        id: 'serv-2',
-        name: 'Aromatherapy Coat Hydration & Gentle Brush',
-        sku: 'SRV-CAT-60',
-        quantity: 1,
-        unitPrice: 85.00,
-      },
-    ],
-    pricing: {
-      payoutValue: 85.00,
-      serviceFee: 85.00,
-      totalPaid: 85.00,
-      subtotal: 85.00,
-      tax: 0.00,
-      shippingFee: 0.00,
-      platformFee: 4.25,
-      paymentMethod: 'Apple Pay',
-      paymentNote: 'Pre-authorized & Secured',
-      paymentStatus: 'pre-authorized',
-    },
-    notes: [],
-    timeline: [
-      {
-        title: 'Booking Confirmed',
-        timestamp: 'Oct 23, 4:00 PM',
-        description: 'Pre-authorization placed on card',
-        completed: true,
-      },
-    ],
-  },
+const formatRelativeAgo = (iso: string): string => {
+  const diffMs = Math.max(0, Date.now() - new Date(iso).getTime())
+  const mins = Math.floor(diffMs / 60_000)
+  if (mins < 1) return 'Placed just now'
+  if (mins < 60) return `Placed ${mins} min${mins === 1 ? '' : 's'} ago`
+  const hrs = Math.floor(mins / 60)
+  if (hrs < 24) return `Placed ${hrs} hr${hrs === 1 ? '' : 's'} ago`
+  const days = Math.floor(hrs / 24)
+  return `Placed ${days} day${days === 1 ? '' : 's'} ago`
+}
 
-  {
-    id: 'pm-9468',
-    displayId: '#PM-9468',
-    status: 'Shipped',
-    fulfillmentType: 'delivery',
-    placedAt: '2026-10-23T08:30:00Z',
-    placedAgo: 'Dispatched 2 days ago',
-    shippingCarrier: 'FedEx Home Delivery',
-    trackingNumber: '#7812994012',
-    trackingUrl: 'https://www.fedex.com/fedextrack/?trknbr=7812994012',
-    carrierScanStatus: 'Carrier Scanned: San Jose Sorting Facility',
-    eta: 'ETA Oct 26',
-    customer: {
-      name: 'Jessica Alba-Perez',
-      email: 'jess.perez@calpets.com',
-      phone: '+1 (408) 555-1289',
-      petName: 'Winston',
-      petBreed: 'Welsh Corgi',
-      petType: 'dog',
-      deliveryAddress: 'San Jose, CA • FedEx: #7812994012',
-    },
-    items: [
-      {
-        id: 'item-8',
-        name: 'Herbal Ear Rinse & Botanical Dropper',
-        sku: 'AP-RINSE-02',
-        quantity: 2,
-        unitPrice: 18.00,
-        weightLbs: 0.7,
-        image: 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=120&auto=format&fit=crop&q=80',
-      },
-    ],
-    pricing: {
-      payoutValue: 36.00,
-      totalPaid: 39.80,
-      subtotal: 36.00,
-      tax: 0.00,
-      shippingFee: 3.80,
-      platformFee: 1.80,
-      paymentMethod: 'Visa •••• 9011',
-      paymentNote: 'In Transit (ETA Oct 26)',
-      paymentStatus: 'paid',
-    },
-    notes: [],
-    timeline: [
-      {
-        title: 'Dispatched from Hub',
-        timestamp: 'Oct 23, 9:00 AM',
-        description: 'Scanned into FedEx truck',
-        completed: true,
-      },
-    ],
-  },
+const formatEventTime = (iso: string): string =>
+  new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(new Date(iso))
 
-  {
-    id: 'pm-9465',
-    displayId: '#PM-9465',
-    status: 'Completed',
-    fulfillmentType: 'delivery',
-    placedAt: '2026-10-22T14:00:00Z',
-    placedAgo: 'Delivered Oct 23',
-    shippingCarrier: 'USPS Priority',
-    trackingNumber: '#9400111899223',
-    customer: {
-      name: 'Hannah Abbot',
-      email: 'hannah.a@meowme.io',
-      phone: '+1 (503) 555-7833',
-      petName: 'Barnaby',
-      petBreed: 'Beagle',
-      petType: 'dog',
-      deliveryAddress: 'Portland, OR 97209',
-    },
-    items: [
-      {
-        id: 'item-9',
-        name: 'Chamomile & Oat Soothing Paw Balm (60ml)',
-        sku: 'AP-BALM-01',
-        quantity: 1,
-        unitPrice: 16.00,
-        image: 'https://images.unsplash.com/photo-1608248597359-2ffb91a9f02c?w=120&auto=format&fit=crop&q=80',
-      },
-    ],
-    pricing: {
-      payoutValue: 16.00,
-      totalPaid: 16.00,
-      subtotal: 16.00,
-      tax: 0.00,
-      shippingFee: 0.00,
-      platformFee: 0.80,
-      paymentMethod: 'Apple Pay',
-      paymentNote: 'Delivered to Doorstep',
-      paymentStatus: 'paid',
-    },
-    notes: [],
-    timeline: [
-      {
-        title: 'Delivered Successfully',
-        timestamp: 'Oct 23, 1:15 PM',
-        description: 'Left at front porch per instructions',
-        completed: true,
-      },
-    ],
-  },
+function toUiOrder(raw: BackendVendorOrder): Order {
+  const uiStatus = mapBackendStatus(raw.status)
+  const cancelled = raw.status === 'CANCELLED'
+  const grossCents = raw.settlement?.grossSalesCents ?? Math.max(0, raw.subtotalCents - raw.discountCents)
+  const feeCents = cancelled ? 0 : (raw.settlement?.platformFeeCents ?? Math.round(grossCents * 0.05))
+  const netCents = cancelled ? 0 : (raw.settlement?.netPayoutCents ?? Math.max(0, grossCents - feeCents))
 
-  {
-    id: 'pm-9459',
-    displayId: '#PM-9459',
-    status: 'Cancelled',
-    fulfillmentType: 'delivery',
-    placedAt: '2026-10-21T16:30:00Z',
-    placedAgo: 'Cancelled Oct 22',
+  const addressText = raw.deliveryAddress
+    ? [
+        raw.deliveryAddress.line1,
+        raw.deliveryAddress.line2,
+        raw.deliveryAddress.city,
+        raw.deliveryAddress.region,
+        raw.deliveryAddress.postalCode,
+      ]
+        .filter(Boolean)
+        .join(', ')
+    : raw.fulfillment === 'pickup'
+      ? `Store Counter Pickup${raw.pickupDetails?.pickupWindow ? ` (${raw.pickupDetails.pickupWindow})` : ''}`
+      : 'Standard Courier Delivery'
+
+  const pmLabel = formatPaymentMethod(raw.paymentMethod)
+  let paymentNote = raw.paymentStatus === 'PAID' ? `Paid via ${pmLabel}` : `Pending (${pmLabel})`
+  if (cancelled) paymentNote = raw.cancelReason ? `Cancelled: ${raw.cancelReason}` : 'Cancelled'
+  else if (raw.status === 'SHIPPED') paymentNote = `In Transit${raw.shippingCarrier ? ` (${raw.shippingCarrier})` : ''}`
+  else if (raw.status === 'READY_FOR_PICKUP') paymentNote = 'Ready for Customer Pickup'
+  else if (raw.status === 'COMPLETED') paymentNote = 'Completed & Settled'
+
+  const carrier = raw.shippingCarrier ?? undefined
+  const tracking = raw.trackingNumber ?? undefined
+  let trackingUrl: string | undefined
+  if (carrier && tracking) {
+    const clean = encodeURIComponent(tracking.replace(/^#/, ''))
+    if (carrier.toLowerCase().includes('ups')) trackingUrl = `https://www.ups.com/track?loc=en_US&tracknum=${clean}`
+    else if (carrier.toLowerCase().includes('fedex')) trackingUrl = `https://www.fedex.com/fedextrack/?trknbr=${clean}`
+    else if (carrier.toLowerCase().includes('usps')) trackingUrl = `https://tools.usps.com/go/TrackConfirmAction?tLabels=${clean}`
+  }
+
+  return {
+    id: raw.id,
+    displayId: `#${raw.orderNumber}`,
+    status: uiStatus,
+    fulfillmentType: raw.fulfillment === 'pickup' ? 'pickup' : 'delivery',
+    placedAt: raw.placedAt,
+    placedAgo: formatRelativeAgo(raw.placedAt),
+    isNew: raw.status === 'PLACED' && Date.now() - new Date(raw.placedAt).getTime() < 3_600_000,
     customer: {
-      name: 'Oliver Thorne',
-      email: 'oliver.t@mailhaven.net',
-      phone: '+1 (503) 555-9122',
-      petName: 'Rusty',
-      petBreed: 'Golden Retriever',
-      petType: 'dog',
-      deliveryAddress: 'Beaverton, OR 97005',
+      name:
+        raw.customerContact?.name ||
+        raw.deliveryAddress?.fullName ||
+        raw.pickupDetails?.contactName ||
+        'Customer',
+      email: raw.customerContact?.email || '',
+      phone:
+        raw.customerContact?.phone ||
+        raw.deliveryAddress?.phone ||
+        raw.pickupDetails?.contactPhone ||
+        'Not provided',
+      petName: 'Customer Order',
+      petBreed: raw.fulfillment === 'pickup' ? 'Store Pickup' : 'Courier Delivery',
+      petType: 'other',
+      deliveryAddress: addressText,
+      pickupCubby: raw.pickupCubby || (raw.fulfillment === 'pickup' ? 'Front Desk Pickup Counter' : undefined),
+      notes: raw.notes || undefined,
     },
-    items: [
-      {
-        id: 'item-10',
-        name: 'Organic Calendula Ear Cleanser (100ml)',
-        sku: 'AP-CLN-01',
-        quantity: 2,
-        unitPrice: 22.50,
-        image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=120&auto=format&fit=crop&q=80',
-      },
-    ],
+    items: raw.items.map((item) => ({
+      id: item.id,
+      name: item.productName,
+      sku: (item.productId ?? item.id).slice(0, 8).toUpperCase(),
+      quantity: item.quantity,
+      unitPrice: Number((item.unitPriceCents / 100).toFixed(2)),
+      image: item.imageUrl ?? undefined,
+      statusTag:
+        raw.status === 'PACKING' || raw.status === 'READY_FOR_PICKUP'
+          ? 'Packed & verified'
+          : undefined,
+    })),
     pricing: {
-      payoutValue: 0.00,
-      totalPaid: 45.00,
-      subtotal: 45.00,
-      tax: 0.00,
-      shippingFee: 0.00,
-      platformFee: 0.00,
-      paymentMethod: 'Apple Pay',
-      paymentNote: 'Refunded $45.00 to Apple Pay',
-      paymentStatus: 'refunded',
+      payoutValue: Number((netCents / 100).toFixed(2)),
+      totalPaid: Number((raw.totalCents / 100).toFixed(2)),
+      subtotal: Number((raw.subtotalCents / 100).toFixed(2)),
+      tax: Number((raw.taxCents / 100).toFixed(2)),
+      shippingFee: Number(((raw.shippingCents + raw.packagingCents) / 100).toFixed(2)),
+      platformFee: Number((feeCents / 100).toFixed(2)),
+      paymentMethod: pmLabel,
+      paymentNote,
+      paymentStatus: cancelled ? 'refunded' : raw.paymentStatus === 'PAID' ? 'paid' : 'pre-authorized',
     },
-    notes: [
-      {
-        id: 'n-5',
-        author: 'Merchant Support',
-        timestamp: 'Oct 22, 9:00 AM',
-        text: 'Customer requested cancellation due to accidental duplicate order. Full refund issued.',
-      },
-    ],
-    timeline: [
-      {
-        title: 'Order Cancelled & Refunded',
-        timestamp: 'Oct 22, 9:02 AM',
-        description: '$45.00 refunded back to customer original payment method',
-        completed: true,
-      },
-    ],
-  },
-]
+    shippingCarrier: carrier,
+    trackingNumber: tracking,
+    trackingUrl,
+    carrierScanStatus: carrier ? `Dispatched via ${carrier}` : undefined,
+    eta: raw.status === 'SHIPPED' ? 'In Transit' : undefined,
+    notes: raw.merchantNotes ?? [],
+    timeline: raw.events.map((ev) => ({
+      title: ev.status.replace(/_/g, ' '),
+      timestamp: formatEventTime(ev.createdAt),
+      description: ev.note,
+      completed: true,
+    })),
+  }
+}
+
+const emptyCounts = (): VendorOrdersCounts => ({
+  all: 0,
+  needsPacking: 0,
+  readyPickup: 0,
+  shipped: 0,
+  completed: 0,
+  cancelled: 0,
+  scheduledBookings: 0,
+})
+
+const emptyMetrics = (): VendorOrdersMetrics => ({
+  awaitingDispatch: { count: 0, delta: '0 new' },
+  scheduledBookings: { count: 0, label: 'Active' },
+  storePickupsReady: { count: 0, label: 'Ready' },
+  fulfillmentVelocity: { value: '0.0', unit: 'hrs avg' },
+})
+
+let subscribers = 0
+let inflightLoad: Promise<void> | null = null
 
 export const useOrders = () => {
   const { showToast } = useProducts()
+  const { user, isVendor, authorizedFetch } = useAuth()
+  const msgSocket = useMessagesSocket()
+  const ordSocket = useOrdersSocket()
 
-  // Reactive state stored in useState so it's globally synced across components
-  const orders = useState<Order[]>('petmall_orders_state', () => [...initialOrders])
+  const orders = useState<Order[]>('petmall_orders_state', () => [])
+  const serverCounts = useState<VendorOrdersCounts>('petmall_orders_counts', emptyCounts)
+  const serverMetrics = useState<VendorOrdersMetrics>('petmall_orders_metrics', emptyMetrics)
+  const loading = useState<boolean>('petmall_orders_loading', () => false)
+  const error = useState<string>('petmall_orders_error', () => '')
+  const loadedOwner = useState<string | null>('petmall_orders_owner', () => null)
+  const mutatingId = useState<string>('petmall_orders_mutating_id', () => '')
+
   const activeTab = useState<string>('petmall_orders_active_tab', () => 'All')
   const searchQuery = useState<string>('petmall_orders_search_query', () => '')
-  const selectedDateRange = useState<string>('petmall_orders_date_range', () => '7days')
+  const selectedDateRange = useState<string>('petmall_orders_date_range', () => 'all')
   const selectedFulfillment = useState<string>('petmall_orders_fulfillment', () => 'all')
   const selectedSort = useState<string>('petmall_orders_sort', () => 'newest')
   const currentPage = useState<number>('petmall_orders_page', () => 1)
-  const itemsPerPage = useState<number>('petmall_orders_per_page', () => 4)
+  const itemsPerPage = useState<number>('petmall_orders_per_page', () => 6)
 
-  // Modals state
   const selectedOrder = useState<Order | null>('petmall_orders_selected_order', () => null)
   const isFulfillModalOpen = useState<boolean>('petmall_orders_fulfill_modal', () => false)
   const isPickupModalOpen = useState<boolean>('petmall_orders_pickup_modal', () => false)
@@ -695,119 +247,179 @@ export const useOrders = () => {
   const isDetailsDrawerOpen = useState<boolean>('petmall_orders_details_drawer', () => false)
   const isContactModalOpen = useState<boolean>('petmall_orders_contact_modal', () => false)
 
-  // Real Counts matching screenshot UI targets (with dynamic counts based on changes)
-  const counts = computed(() => {
-    // Dynamic counts calculated from current orders, with base realistic offsets to match screenshot
-    const currentNeedsPacking = orders.value.filter(o => o.status === 'Needs Packing').length
-    const currentReadyPickup = orders.value.filter(o => o.status === 'Ready for Pickup').length
-    const currentConfirmed = orders.value.filter(o => o.status === 'Confirmed Booking').length
-    const currentShipped = orders.value.filter(o => o.status === 'Shipped').length
-    const currentCompleted = orders.value.filter(o => o.status === 'Completed').length
-    const currentCancelled = orders.value.filter(o => o.status === 'Cancelled').length
-
-    return {
-      all: 54 + (orders.value.length - initialOrders.length),
-      needsPacking: 12 + (currentNeedsPacking - 2),
-      readyPickup: 6 + (currentReadyPickup - 2),
-      shipped: 32 + (currentShipped - 2),
-      completed: 180 + (currentCompleted - 1),
-      cancelled: 4 + (currentCancelled - 1),
-      scheduledBookings: 8 + (currentConfirmed - 2),
+  async function loadOrders(force = false): Promise<void> {
+    if (!isVendor.value || !user.value?.id) {
+      orders.value = []
+      serverCounts.value = emptyCounts()
+      serverMetrics.value = emptyMetrics()
+      loadedOwner.value = null
+      return
     }
-  })
+    if (!force && inflightLoad) return inflightLoad
 
-  // Metric cards at top
-  const metrics = computed(() => {
-    return {
-      awaitingDispatch: {
-        count: counts.value.needsPacking,
-        delta: '+3 new',
-      },
-      scheduledBookings: {
-        count: counts.value.scheduledBookings,
-        label: 'Today',
-      },
-      storePickupsReady: {
-        count: counts.value.readyPickup,
-        label: 'Ready',
-      },
-      fulfillmentVelocity: {
-        value: '3.2',
-        unit: 'hrs avg',
-      },
-    }
-  })
+    const ownerId = user.value.id
+    const task = (async () => {
+      loading.value = true
+      error.value = ''
+      try {
+        const res = await authorizedFetch<VendorOrdersApiResponse>('/api/v1/vendor/orders')
+        if (user.value?.id !== ownerId) return
+        const mapped = res.orders.map(toUiOrder)
+        orders.value = mapped
+        serverCounts.value = res.counts
+        serverMetrics.value = res.metrics
+        loadedOwner.value = ownerId
 
-  // Filtered orders list
-  const filteredOrders = computed(() => {
-    return orders.value.filter((order) => {
-      // 1. Status Tab filter
-      if (activeTab.value === 'Needs Packing' && order.status !== 'Needs Packing') return false
-      if (activeTab.value === 'Ready for Delivery / Pickup') {
-        if (order.status !== 'Ready for Pickup' && order.fulfillmentType !== 'pickup') return false
-      }
-      if (activeTab.value === 'Shipped' && order.status !== 'Shipped') return false
-      if (activeTab.value === 'Completed' && order.status !== 'Completed') return false
-      if (activeTab.value === 'Cancelled / Refunded' && order.status !== 'Cancelled') return false
-
-      // 2. Fulfillment Type dropdown
-      if (selectedFulfillment.value !== 'all') {
-        if (order.fulfillmentType !== selectedFulfillment.value) return false
-      }
-
-      // 3. Search Query
-      const q = searchQuery.value.trim().toLowerCase()
-      if (q) {
-        const inId = order.displayId.toLowerCase().includes(q)
-        const inCustomer = order.customer.name.toLowerCase().includes(q)
-        const inEmail = order.customer.email.toLowerCase().includes(q)
-        const inPet = order.customer.petName.toLowerCase().includes(q)
-        const inBreed = order.customer.petBreed.toLowerCase().includes(q)
-        const inItems = order.items.some(i => i.name.toLowerCase().includes(q) || i.sku.toLowerCase().includes(q))
-        const inTracking = order.trackingNumber ? order.trackingNumber.toLowerCase().includes(q) : false
-        if (!inId && !inCustomer && !inEmail && !inPet && !inBreed && !inItems && !inTracking) {
-          return false
+        if (selectedOrder.value) {
+          const refreshed = mapped.find((o) => o.id === selectedOrder.value?.id)
+          if (refreshed) selectedOrder.value = refreshed
         }
+      } catch (err) {
+        if (user.value?.id === ownerId) {
+          error.value = apiErrorMessage(err, 'Could not load store orders.')
+        }
+      } finally {
+        if (user.value?.id === ownerId) loading.value = false
       }
+    })()
 
-      return true
-    }).sort((a, b) => {
-      // Sort logic
-      if (selectedSort.value === 'newest') {
+    inflightLoad = task
+    try {
+      await task
+    } finally {
+      if (inflightLoad === task) inflightLoad = null
+    }
+  }
+
+  function applyUpdatedRawOrder(raw: BackendVendorOrder) {
+    const updated = toUiOrder(raw)
+    const idx = orders.value.findIndex((o) => o.id === updated.id)
+    if (idx !== -1) {
+      const copy = [...orders.value]
+      copy[idx] = updated
+      orders.value = copy
+    } else {
+      orders.value = [updated, ...orders.value]
+    }
+    if (selectedOrder.value?.id === updated.id) {
+      selectedOrder.value = updated
+    }
+    void loadOrders(true)
+  }
+
+  const counts = computed(() => {
+    const list = orders.value
+    const needsPacking = list.filter((o) => o.status === 'Needs Packing' || o.status === 'Packed').length
+    const readyPickup = list.filter((o) => o.status === 'Ready for Pickup').length
+    const shipped = list.filter((o) => o.status === 'Shipped').length
+    const completed = list.filter((o) => o.status === 'Completed').length
+    const cancelled = list.filter((o) => o.status === 'Cancelled').length
+    return {
+      all: list.length,
+      needsPacking,
+      readyPickup,
+      shipped,
+      completed,
+      cancelled,
+      scheduledBookings: 0,
+    }
+  })
+
+  const metrics = computed(() => ({
+    awaitingDispatch: {
+      count: counts.value.needsPacking,
+      delta: serverMetrics.value.awaitingDispatch.delta,
+    },
+    scheduledBookings: {
+      count: counts.value.scheduledBookings,
+      label: 'Active',
+    },
+    storePickupsReady: {
+      count: counts.value.readyPickup,
+      label: 'Ready',
+    },
+    fulfillmentVelocity: serverMetrics.value.fulfillmentVelocity,
+  }))
+
+  const filteredOrders = computed(() => {
+    const now = Date.now()
+    return orders.value
+      .filter((order) => {
+        if (activeTab.value === 'Needs Packing') {
+          if (order.status !== 'Needs Packing' && order.status !== 'Packed') return false
+        }
+        if (activeTab.value === 'Ready for Delivery / Pickup') {
+          if (order.status !== 'Ready for Pickup' && order.status !== 'Packed') return false
+        }
+        if (activeTab.value === 'Shipped' && order.status !== 'Shipped') return false
+        if (activeTab.value === 'Completed' && order.status !== 'Completed') return false
+        if (activeTab.value === 'Cancelled / Refunded' && order.status !== 'Cancelled') return false
+
+        if (selectedDateRange.value !== 'all') {
+          const placedMs = new Date(order.placedAt).getTime()
+          const windowMs =
+            selectedDateRange.value === 'today'
+              ? 86_400_000
+              : selectedDateRange.value === '7days'
+                ? 7 * 86_400_000
+                : 30 * 86_400_000
+          if (now - placedMs > windowMs) return false
+        }
+
+        if (selectedFulfillment.value !== 'all') {
+          if (order.fulfillmentType !== selectedFulfillment.value) return false
+        }
+
+        const q = searchQuery.value.trim().toLowerCase().replace(/^#/, '')
+        if (q) {
+          const inId = order.displayId.toLowerCase().includes(q)
+          const inCustomer = order.customer.name.toLowerCase().includes(q)
+          const inEmail = order.customer.email.toLowerCase().includes(q)
+          const inItems = order.items.some(
+            (i) => i.name.toLowerCase().includes(q) || i.sku.toLowerCase().includes(q),
+          )
+          const inTracking = order.trackingNumber
+            ? order.trackingNumber.toLowerCase().includes(q)
+            : false
+          if (!inId && !inCustomer && !inEmail && !inItems && !inTracking) {
+            return false
+          }
+        }
+        return true
+      })
+      .sort((a, b) => {
+        if (selectedSort.value === 'oldest') {
+          return new Date(a.placedAt).getTime() - new Date(b.placedAt).getTime()
+        }
+        if (selectedSort.value === 'highest_value') {
+          return b.pricing.payoutValue - a.pricing.payoutValue
+        }
+        if (selectedSort.value === 'lowest_value') {
+          return a.pricing.payoutValue - b.pricing.payoutValue
+        }
         return new Date(b.placedAt).getTime() - new Date(a.placedAt).getTime()
-      }
-      if (selectedSort.value === 'oldest') {
-        return new Date(a.placedAt).getTime() - new Date(b.placedAt).getTime()
-      }
-      if (selectedSort.value === 'highest_value') {
-        return b.pricing.payoutValue - a.pricing.payoutValue
-      }
-      if (selectedSort.value === 'lowest_value') {
-        return a.pricing.payoutValue - b.pricing.payoutValue
-      }
-      return 0
-    })
+      })
   })
 
-  // Paginated subset
-  const totalPages = computed(() => {
-    return Math.max(1, Math.ceil(filteredOrders.value.length / itemsPerPage.value))
-  })
+  const totalPages = computed(() =>
+    Math.max(1, Math.ceil(filteredOrders.value.length / itemsPerPage.value)),
+  )
 
   const paginatedOrders = computed(() => {
-    const start = (currentPage.value - 1) * itemsPerPage.value
+    const safePage = Math.min(currentPage.value, totalPages.value)
+    const start = (safePage - 1) * itemsPerPage.value
     return filteredOrders.value.slice(start, start + itemsPerPage.value)
   })
 
   const paginationInfo = computed(() => {
     const total = filteredOrders.value.length
     if (total === 0) return { start: 0, end: 0, total: 0 }
-    const start = (currentPage.value - 1) * itemsPerPage.value + 1
+    const safePage = Math.min(currentPage.value, totalPages.value)
+    const start = (safePage - 1) * itemsPerPage.value + 1
     const end = Math.min(start + itemsPerPage.value - 1, total)
     return { start, end, total }
   })
 
-  // Actions
   const setActiveTab = (tab: string) => {
     activeTab.value = tab
     currentPage.value = 1
@@ -816,193 +428,174 @@ export const useOrders = () => {
   const resetFilters = () => {
     activeTab.value = 'All'
     searchQuery.value = ''
-    selectedDateRange.value = '7days'
+    selectedDateRange.value = 'all'
     selectedFulfillment.value = 'all'
     selectedSort.value = 'newest'
     currentPage.value = 1
     showToast('Filters have been reset.')
   }
 
-  // Open Modals
   const openFulfillModal = (order: Order) => {
     selectedOrder.value = order
     isFulfillModalOpen.value = true
   }
-
   const openPickupModal = (order: Order) => {
     selectedOrder.value = order
     isPickupModalOpen.value = true
   }
-
   const openBookingModal = (order: Order) => {
     selectedOrder.value = order
     isBookingModalOpen.value = true
   }
-
   const openTrackingModal = (order: Order) => {
     selectedOrder.value = order
     isTrackingModalOpen.value = true
   }
-
   const openPackingSlipModal = (order?: Order) => {
-    if (order) {
-      selectedOrder.value = order
-    } else if (!selectedOrder.value && paginatedOrders.value.length > 0) {
-      selectedOrder.value = paginatedOrders.value[0]
+    if (order) selectedOrder.value = order
+    else if (!selectedOrder.value && paginatedOrders.value.length > 0) {
+      selectedOrder.value = paginatedOrders.value[0] ?? null
     }
     isPackingSlipModalOpen.value = true
   }
-
   const openOrderDetails = (order: Order) => {
     selectedOrder.value = order
     isDetailsDrawerOpen.value = true
   }
-
   const openContactModal = (order: Order) => {
     selectedOrder.value = order
     isContactModalOpen.value = true
   }
 
-  // Real business logic mutations
-  const fulfillOrder = (orderId: string, carrier: string, trackingNumber: string, weightLbs: number) => {
-    const index = orders.value.findIndex(o => o.id === orderId)
-    if (index !== -1) {
-      const order = orders.value[index]
-      const updatedTimeline: OrderTimelineEvent[] = [
-        ...order.timeline,
-        {
-          title: `Shipped via ${carrier}`,
-          timestamp: 'Just now',
-          description: `Tracking ${trackingNumber} generated. Scanned at dispatch.`,
-          completed: true,
-        },
-      ]
-
-      orders.value[index] = {
-        ...order,
-        status: 'Shipped',
-        shippingCarrier: carrier,
-        trackingNumber,
-        carrierScanStatus: `Carrier Scanned: Portland Hub (${carrier})`,
-        eta: 'ETA in 2 days',
-        pricing: {
-          ...order.pricing,
-          paymentNote: `In Transit (ETA 2 days)`,
-        },
-        timeline: updatedTimeline,
-      }
-
-      isFulfillModalOpen.value = false
-      showToast(`Order ${order.displayId} fulfilled & label created! Dispatched via ${carrier}.`)
+  async function mutateStatus(
+    orderId: string,
+    body: {
+      status: 'PACKING' | 'READY_FOR_PICKUP' | 'SHIPPED' | 'COMPLETED' | 'CANCELLED'
+      note?: string
+      shippingCarrier?: string
+      trackingNumber?: string
+      pickupCubby?: string
+    },
+    successMessage: string,
+  ) {
+    mutatingId.value = orderId
+    try {
+      const res = await authorizedFetch<{ order: BackendVendorOrder }>(
+        `/api/v1/vendor/orders/${encodeURIComponent(orderId)}/status`,
+        { method: 'PATCH', body },
+      )
+      applyUpdatedRawOrder(res.order)
+      showToast(successMessage)
+      return res.order
+    } catch (err) {
+      showToast(apiErrorMessage(err, 'Could not update order status.'))
+      return null
+    } finally {
+      mutatingId.value = ''
     }
   }
 
-  const markPickedUp = (orderId: string) => {
-    const index = orders.value.findIndex(o => o.id === orderId)
-    if (index !== -1) {
-      const order = orders.value[index]
-      orders.value[index] = {
-        ...order,
-        status: 'Completed',
-        pricing: {
-          ...order.pricing,
-          paymentNote: 'Collected in Person',
-        },
-        timeline: [
-          ...order.timeline,
-          {
-            title: 'Picked Up by Customer',
-            timestamp: 'Just now',
-            description: `Verified and handed over to ${order.customer.name}`,
-            completed: true,
-          },
-        ],
-      }
-      isPickupModalOpen.value = false
-      showToast(`Order ${order.displayId} confirmed as picked up by ${order.customer.name}!`)
-    }
+  const packOrder = async (orderId: string) => {
+    const order = orders.value.find((o) => o.id === orderId)
+    await mutateStatus(
+      orderId,
+      { status: 'PACKING', note: 'Items packed and verified by seller.' },
+      `Order ${order?.displayId ?? ''} marked Packed! Customer notified.`,
+    )
+  }
+
+  const markReadyForPickup = async (orderId: string, pickupCubby?: string) => {
+    const order = orders.value.find((o) => o.id === orderId)
+    const cubby = pickupCubby || 'Front Desk Pickup Cubby #01'
+    await mutateStatus(
+      orderId,
+      { status: 'READY_FOR_PICKUP', pickupCubby: cubby },
+      `Order ${order?.displayId ?? ''} is Ready for Pickup! Customer notified.`,
+    )
+  }
+
+  const fulfillOrder = async (
+    orderId: string,
+    carrier: string,
+    trackingNumber: string,
+    _weightLbs: number,
+  ) => {
+    const order = orders.value.find((o) => o.id === orderId)
+    const updated = await mutateStatus(
+      orderId,
+      {
+        status: 'SHIPPED',
+        shippingCarrier: carrier,
+        trackingNumber,
+        note: `Shipped via ${carrier} (Tracking: ${trackingNumber}).`,
+      },
+      `Order ${order?.displayId ?? ''} shipped via ${carrier}! Customer notified.`,
+    )
+    if (updated) isFulfillModalOpen.value = false
+  }
+
+  const markPickedUp = async (orderId: string) => {
+    const order = orders.value.find((o) => o.id === orderId)
+    const updated = await mutateStatus(
+      orderId,
+      { status: 'COMPLETED', note: 'Picked up in person at store counter.' },
+      `Order ${order?.displayId ?? ''} confirmed picked up!`,
+    )
+    if (updated) isPickupModalOpen.value = false
+  }
+
+  const markDelivered = async (orderId: string) => {
+    const order = orders.value.find((o) => o.id === orderId)
+    await mutateStatus(
+      orderId,
+      { status: 'COMPLETED', note: 'Delivered and completed.' },
+      `Order ${order?.displayId ?? ''} marked Delivered! Funds cleared for payout.`,
+    )
   }
 
   const checkInBooking = (orderId: string) => {
-    const index = orders.value.findIndex(o => o.id === orderId)
-    if (index !== -1) {
-      const order = orders.value[index]
-      if (order.service) {
-        order.service.intakeStatus = 'Complete'
-      }
-      showToast(`${order.customer.petName} checked in for ${order.service?.title || 'Appointment'}! Room notified.`)
+    void markDelivered(orderId)
+  }
+
+  const rescheduleBooking = (_orderId: string, newTime: string) => {
+    isBookingModalOpen.value = false
+    showToast(`Session updated to ${newTime}.`)
+  }
+
+  const cancelOrder = async (orderId: string, reason: string) => {
+    const order = orders.value.find((o) => o.id === orderId)
+    const updated = await mutateStatus(
+      orderId,
+      { status: 'CANCELLED', note: reason || 'Cancelled by seller' },
+      `Order ${order?.displayId ?? ''} cancelled and stock restored.`,
+    )
+    if (updated) isDetailsDrawerOpen.value = false
+  }
+
+  const addOrderNote = async (orderId: string, text: string) => {
+    if (!text.trim()) return
+    try {
+      const res = await authorizedFetch<{ order: BackendVendorOrder }>(
+        `/api/v1/vendor/orders/${encodeURIComponent(orderId)}/notes`,
+        { method: 'POST', body: { text: text.trim() } },
+      )
+      applyUpdatedRawOrder(res.order)
+      showToast('Note saved to order.')
+    } catch (err) {
+      showToast(apiErrorMessage(err, 'Could not save order note.'))
     }
   }
 
-  const rescheduleBooking = (orderId: string, newTime: string) => {
-    const index = orders.value.findIndex(o => o.id === orderId)
-    if (index !== -1) {
-      const order = orders.value[index]
-      if (order.service) {
-        order.service.scheduledTime = newTime
-        order.badgeText = newTime
-      }
-      isBookingModalOpen.value = false
-      showToast(`Booking ${order.displayId} rescheduled to ${newTime}. Customer notified via SMS.`)
-    }
-  }
-
-  const cancelOrder = (orderId: string, reason: string) => {
-    const index = orders.value.findIndex(o => o.id === orderId)
-    if (index !== -1) {
-      const order = orders.value[index]
-      orders.value[index] = {
-        ...order,
-        status: 'Cancelled',
-        pricing: {
-          ...order.pricing,
-          paymentNote: `Refunded $${order.pricing.totalPaid.toFixed(2)} to ${order.pricing.paymentMethod}`,
-          paymentStatus: 'refunded',
-        },
-        notes: [
-          ...order.notes,
-          {
-            id: `n-${Date.now()}`,
-            author: 'Merchant',
-            timestamp: 'Just now',
-            text: `Order cancelled. Reason: ${reason}`,
-          },
-        ],
-      }
-      isDetailsDrawerOpen.value = false
-      showToast(`Order ${order.displayId} cancelled and refund initiated.`)
-    }
-  }
-
-  const addOrderNote = (orderId: string, text: string) => {
-    const index = orders.value.findIndex(o => o.id === orderId)
-    if (index !== -1 && text.trim()) {
-      const order = orders.value[index]
-      orders.value[index] = {
-        ...order,
-        notes: [
-          ...order.notes,
-          {
-            id: `note-${Date.now()}`,
-            author: 'You',
-            timestamp: 'Just now',
-            text: text.trim(),
-          },
-        ],
-      }
-      showToast('Note added to order.')
-    }
-  }
-
-  const sendCustomerMessage = (orderId: string, message: string, channel: 'SMS' | 'Email') => {
-    const order = orders.value.find(o => o.id === orderId)
+  const sendCustomerMessage = (orderId: string, _message: string, channel: 'SMS' | 'Email') => {
+    const order = orders.value.find((o) => o.id === orderId)
     if (order) {
       isContactModalOpen.value = false
-      showToast(`${channel} sent to ${order.customer.name} (${channel === 'SMS' ? order.customer.phone : order.customer.email})!`)
+      showToast(
+        `${channel} update logged for ${order.customer.name} (${channel === 'SMS' ? order.customer.phone : order.customer.email}).`,
+      )
     }
   }
 
-  // Real Export CSV function
   const exportOrdersCsv = () => {
     const headers = [
       'Order ID',
@@ -1012,18 +605,17 @@ export const useOrders = () => {
       'Customer Name',
       'Customer Email',
       'Customer Phone',
-      'Pet Name',
-      'Pet Breed',
       'Items Count',
       'Items Summary',
-      'Payout Value ($)',
+      'Net Payout ($)',
+      'Platform Fee ($)',
       'Total Paid ($)',
       'Payment Method',
       'Tracking Number',
       'Carrier',
     ]
 
-    const rows = filteredOrders.value.map(order => [
+    const rows = filteredOrders.value.map((order) => [
       order.displayId,
       order.status,
       order.fulfillmentType,
@@ -1031,33 +623,71 @@ export const useOrders = () => {
       `"${order.customer.name.replace(/"/g, '""')}"`,
       order.customer.email,
       order.customer.phone,
-      order.customer.petName,
-      order.customer.petBreed,
       order.items.reduce((sum, item) => sum + item.quantity, 0),
-      `"${order.items.map(i => `${i.quantity}x ${i.name}`).join('; ')}"`,
+      `"${order.items.map((i) => `${i.quantity}x ${i.name.replace(/"/g, '""')}`).join('; ')}"`,
       order.pricing.payoutValue.toFixed(2),
+      order.pricing.platformFee.toFixed(2),
       order.pricing.totalPaid.toFixed(2),
       order.pricing.paymentMethod,
       order.trackingNumber || 'N/A',
       order.shippingCarrier || 'N/A',
     ])
 
-    const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n')
+    const csvContent =
+      '\uFEFF' + [headers.join(','), ...rows.map((r) => r.join(','))].join('\n')
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.setAttribute('href', url)
-    link.setAttribute('download', `Pet_Mall_Orders_Report_${new Date().toISOString().slice(0, 10)}.csv`)
+    link.setAttribute(
+      'download',
+      `DC_Store_Orders_${new Date().toISOString().slice(0, 10)}.csv`,
+    )
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
     URL.revokeObjectURL(url)
 
-    showToast(`Exported ${filteredOrders.value.length} orders to CSV successfully!`)
+    showToast(`Exported ${filteredOrders.value.length} orders to CSV.`)
+  }
+
+  if (import.meta.client) {
+    let offs: Array<() => void> = []
+    onMounted(() => {
+      subscribers += 1
+      if (loadedOwner.value !== (user.value?.id ?? null)) {
+        void loadOrders(true)
+      }
+      if (subscribers === 1) {
+        offs = [
+          msgSocket.on('order:updated', () => void loadOrders(true)),
+          msgSocket.on('order:notification', () => void loadOrders(true)),
+          ordSocket.onUpdate(() => void loadOrders(true)),
+        ]
+      }
+    })
+    onBeforeUnmount(() => {
+      subscribers = Math.max(0, subscribers - 1)
+      if (subscribers === 0) {
+        offs.forEach((off) => off())
+        offs = []
+      }
+    })
+    watch(
+      () => user.value?.id,
+      (id) => {
+        if (loadedOwner.value !== (id ?? null)) {
+          void loadOrders(true)
+        }
+      },
+    )
   }
 
   return {
     orders,
+    loading,
+    error,
+    mutatingId,
     activeTab,
     searchQuery,
     selectedDateRange,
@@ -1079,6 +709,7 @@ export const useOrders = () => {
     isPackingSlipModalOpen,
     isDetailsDrawerOpen,
     isContactModalOpen,
+    loadOrders,
     setActiveTab,
     resetFilters,
     openFulfillModal,
@@ -1088,8 +719,11 @@ export const useOrders = () => {
     openPackingSlipModal,
     openOrderDetails,
     openContactModal,
+    packOrder,
+    markReadyForPickup,
     fulfillOrder,
     markPickedUp,
+    markDelivered,
     checkInBooking,
     rescheduleBooking,
     cancelOrder,

@@ -27,6 +27,7 @@ import {
   vendorProfiles,
   type OrderDeliveryAddress,
   type OrderPickupDetails,
+  type VendorOrderNoteSnapshot,
 } from '../database/schema.js';
 import { ProductsService } from '../products/products.service.js';
 import { errorBody } from '../shopping/shopping-product.js';
@@ -82,10 +83,26 @@ interface StoredOrder {
   pickupDetails: OrderPickupDetails | null;
   cancelReason: string | null;
   stockRestoredAt: Date | null;
+  payoutId?: string | null;
+  shippingCarrier?: string | null;
+  trackingNumber?: string | null;
+  pickupCubby?: string | null;
+  merchantNotes?: VendorOrderNoteSnapshot[];
   placedAt: Date;
   updatedAt: Date;
   items: OrderItemView[];
   events: OrderStatusEventView[];
+}
+
+export interface VendorStoredOrderView {
+  detail: CustomerOrderDetailView;
+  customerId: string;
+  vendorId: string;
+  payoutId: string | null;
+  shippingCarrier: string | null;
+  trackingNumber: string | null;
+  pickupCubby: string | null;
+  merchantNotes: VendorOrderNoteSnapshot[];
 }
 
 function generateOrderNumber(): string {
@@ -1206,6 +1223,177 @@ export class OrdersRepository {
       .orderBy(asc(orderStatusEvents.createdAt));
 
     return this.buildDetailViewFromRows(row, itemRows, eventRows);
+  }
+
+  /** Extended vendor-side order query preserving customerId, payoutId, carrier/tracking, and notes. */
+  async listVendorOrderRecords(
+    vendorId: string,
+    status?: OrderStatus,
+  ): Promise<VendorStoredOrderView[]> {
+    const db = this.db;
+    if (!db) {
+      return [...this.memoryOrders.values()]
+        .filter((o) => o.vendorId === vendorId && (!status || o.status === status))
+        .sort((a, b) => b.placedAt.getTime() - a.placedAt.getTime())
+        .map((o) => ({
+          detail: toDetailView(o),
+          customerId: o.customerId,
+          vendorId: o.vendorId,
+          payoutId: o.payoutId ?? null,
+          shippingCarrier: o.shippingCarrier ?? null,
+          trackingNumber: o.trackingNumber ?? null,
+          pickupCubby: o.pickupCubby ?? null,
+          merchantNotes: o.merchantNotes ?? [],
+        }));
+    }
+
+    const where = status
+      ? and(eq(orders.vendorId, vendorId), eq(orders.status, status))
+      : eq(orders.vendorId, vendorId);
+
+    const rows = await db
+      .select()
+      .from(orders)
+      .where(where)
+      .orderBy(desc(orders.placedAt));
+    if (!rows.length) return [];
+
+    const orderIds = rows.map((r) => r.id);
+    const [itemsRows, eventRows] = await Promise.all([
+      db.select().from(orderItems).where(inArray(orderItems.orderId, orderIds)).orderBy(asc(orderItems.createdAt)),
+      db.select().from(orderStatusEvents).where(inArray(orderStatusEvents.orderId, orderIds)).orderBy(asc(orderStatusEvents.createdAt)),
+    ]);
+
+    const itemsByOrder = new Map<string, OrderItemView[]>();
+    for (const item of itemsRows) {
+      const list = itemsByOrder.get(item.orderId) ?? [];
+      list.push({
+        id: item.id,
+        productId: item.productId,
+        productName: item.productName,
+        productSubtitle: item.productSubtitle,
+        imageUrl: item.imageUrl,
+        category: item.category,
+        unitPriceCents: item.unitPriceCents,
+        quantity: item.quantity,
+        lineTotalCents: item.lineTotalCents,
+      });
+      itemsByOrder.set(item.orderId, list);
+    }
+
+    const eventsByOrder = new Map<string, OrderStatusEventView[]>();
+    for (const ev of eventRows) {
+      const list = eventsByOrder.get(ev.orderId) ?? [];
+      list.push({
+        id: ev.id,
+        status: ev.status as OrderStatus,
+        note: ev.note,
+        actorRole: ev.actorRole as 'CUSTOMER' | 'VENDOR' | 'SYSTEM',
+        createdAt: ev.createdAt.toISOString(),
+      });
+      eventsByOrder.set(ev.orderId, list);
+    }
+
+    return rows.map((row) => ({
+      detail: toDetailView({
+        ...(row as unknown as StoredOrder),
+        items: itemsByOrder.get(row.id) ?? [],
+        events: eventsByOrder.get(row.id) ?? [],
+      }),
+      customerId: row.customerId,
+      vendorId: row.vendorId,
+      payoutId: row.payoutId ?? null,
+      shippingCarrier: row.shippingCarrier ?? null,
+      trackingNumber: row.trackingNumber ?? null,
+      pickupCubby: row.pickupCubby ?? null,
+      merchantNotes: row.merchantNotes ?? [],
+    }));
+  }
+
+  async setVendorFulfillmentMeta(
+    vendorId: string,
+    orderId: string,
+    patch: {
+      shippingCarrier?: string;
+      trackingNumber?: string;
+      pickupCubby?: string;
+    },
+  ): Promise<void> {
+    const hasChanges =
+      patch.shippingCarrier !== undefined ||
+      patch.trackingNumber !== undefined ||
+      patch.pickupCubby !== undefined;
+    if (!hasChanges) return;
+
+    const db = this.db;
+    if (!db) {
+      const order = this.memoryOrders.get(orderId);
+      if (!order || order.vendorId !== vendorId) return;
+      if (patch.shippingCarrier !== undefined) order.shippingCarrier = patch.shippingCarrier;
+      if (patch.trackingNumber !== undefined) order.trackingNumber = patch.trackingNumber;
+      if (patch.pickupCubby !== undefined) order.pickupCubby = patch.pickupCubby;
+      return;
+    }
+
+    await db
+      .update(orders)
+      .set({
+        ...(patch.shippingCarrier !== undefined ? { shippingCarrier: patch.shippingCarrier } : {}),
+        ...(patch.trackingNumber !== undefined ? { trackingNumber: patch.trackingNumber } : {}),
+        ...(patch.pickupCubby !== undefined ? { pickupCubby: patch.pickupCubby } : {}),
+      })
+      .where(and(eq(orders.id, orderId), eq(orders.vendorId, vendorId)));
+  }
+
+  async appendVendorMerchantNote(
+    vendorId: string,
+    orderId: string,
+    note: VendorOrderNoteSnapshot,
+  ): Promise<VendorStoredOrderView | null> {
+    const db = this.db;
+    if (!db) {
+      const order = this.memoryOrders.get(orderId);
+      if (!order || order.vendorId !== vendorId) return null;
+      order.merchantNotes = [...(order.merchantNotes ?? []), note];
+      order.updatedAt = new Date();
+      return {
+        detail: toDetailView(order),
+        customerId: order.customerId,
+        vendorId: order.vendorId,
+        payoutId: order.payoutId ?? null,
+        shippingCarrier: order.shippingCarrier ?? null,
+        trackingNumber: order.trackingNumber ?? null,
+        pickupCubby: order.pickupCubby ?? null,
+        merchantNotes: order.merchantNotes,
+      };
+    }
+
+    const [row] = await db
+      .select()
+      .from(orders)
+      .where(and(eq(orders.id, orderId), eq(orders.vendorId, vendorId)));
+    if (!row) return null;
+
+    const nextNotes = [...(row.merchantNotes ?? []), note];
+    await db
+      .update(orders)
+      .set({ merchantNotes: nextNotes, updatedAt: new Date() })
+      .where(eq(orders.id, row.id));
+
+    const all = await this.listVendorOrderRecords(vendorId);
+    return all.find((o) => o.detail.id === orderId) ?? null;
+  }
+
+  /** Marks completed unpaid vendor orders with `payoutId` in memory mode. */
+  markMemoryOrdersDisbursed(orderIds: string[], payoutId: string): void {
+    const now = new Date();
+    for (const id of orderIds) {
+      const order = this.memoryOrders.get(id);
+      if (order) {
+        order.payoutId = payoutId;
+        order.updatedAt = now;
+      }
+    }
   }
 
   private buildDetailViewFromRows(

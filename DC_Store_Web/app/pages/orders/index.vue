@@ -43,7 +43,21 @@
     </div>
 
     <!-- 6. Orders List Cards -->
-    <div v-if="paginatedOrders.length > 0" v-reveal.group class="space-y-4">
+    <div v-if="loading && !orders.length" class="bg-white rounded-3xl p-12 text-center shadow-card">
+      <p class="text-sm font-semibold text-stone-500">Loading your live orders…</p>
+    </div>
+
+    <div v-else-if="error && !orders.length" class="bg-white rounded-3xl p-10 text-center shadow-card space-y-3" role="alert">
+      <p class="text-sm font-semibold text-red-700">{{ error }}</p>
+      <button
+        @click="loadOrders(true)"
+        class="px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-bold"
+      >
+        Try again
+      </button>
+    </div>
+
+    <div v-else-if="paginatedOrders.length > 0" v-reveal.group class="space-y-4">
       <OrderCard
         v-for="order in paginatedOrders"
         :key="order.id"
@@ -62,12 +76,18 @@
         </svg>
       </div>
       <div>
-        <h3 class="text-lg font-bold text-stone-900">No Orders or Appointments Found</h3>
+        <h3 class="text-lg font-bold text-stone-900">
+          {{ orders.length === 0 ? 'No Customer Orders Yet' : 'No Orders Match Filters' }}
+        </h3>
         <p class="text-xs sm:text-sm text-stone-500 max-w-sm mx-auto mt-1">
-          No records match the current filter criteria or search keyword. Try clearing filters to view all orders.
+          {{
+            orders.length === 0
+              ? 'Incoming customer orders will appear here in real time.'
+              : 'No records match the current filter criteria or search keyword. Try clearing filters to view all orders.'
+          }}
         </p>
       </div>
-      <div>
+      <div v-if="hasActiveFilters">
         <button
           @click="resetFilters"
           class="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold transition-all shadow-xs"
@@ -110,14 +130,26 @@ import OrderPackingSlipModal from '~/components/orders/OrderPackingSlipModal.vue
 import OrderDetailsDrawer from '~/components/orders/OrderDetailsDrawer.vue'
 import OrderContactModal from '~/components/orders/OrderContactModal.vue'
 
+const route = useRoute()
 const {
+  orders,
+  loading,
+  error,
   activeTab,
   searchQuery,
   selectedFulfillment,
   paginatedOrders,
+  loadOrders,
   setActiveTab,
   resetFilters,
 } = useOrders()
+
+onMounted(() => {
+  if (typeof route.query.q === 'string' && route.query.q.trim()) {
+    searchQuery.value = route.query.q.trim()
+  }
+  void loadOrders(true)
+})
 
 const hasActiveFilters = computed(() => {
   return activeTab.value !== 'All' || searchQuery.value.trim() !== '' || selectedFulfillment.value !== 'all'

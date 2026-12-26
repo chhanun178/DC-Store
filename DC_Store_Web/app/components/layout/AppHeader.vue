@@ -2,6 +2,7 @@
 import { useAuth } from '~/composables/auth/useAuth'
 import { useUnreadMessages } from '~/composables/chat/useMessages'
 import { useCustomerAvatar } from '~/composables/useCustomerAvatar'
+import { useNotifications } from '~/composables/useNotifications'
 
 withDefaults(defineProps<{
   catalog?: boolean
@@ -22,6 +23,7 @@ const {
   initials,
 } = useAuth()
 const { unread } = useUnreadMessages()
+const { totalUnread } = useNotifications()
 const { avatarUrl } = useCustomerAvatar()
 </script>
 
@@ -50,11 +52,15 @@ const { avatarUrl } = useCustomerAvatar()
       <div class="flex shrink-0 items-center gap-2.5 sm:gap-3">
         <NuxtLink v-if="mounted && (isCustomer || isVendor)" to="/notifications"
           class="relative rounded-full p-1.5 text-stone-600 hover:bg-stone-100"
-          :aria-label="unread ? `Notifications, ${unread} unread messages` : 'Notifications'" title="Notifications">
+          :aria-label="totalUnread ? `Notifications, ${totalUnread} unread` : 'Notifications'" title="Notifications">
           <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path stroke-linejoin="round" stroke-linecap="round" d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8 12a2 2 0 0 0 4 0" />
           </svg>
-          <span v-if="unread" class="absolute right-1 top-1 size-2 rounded-full bg-brand-600 ring-2 ring-white" />
+          <span
+            v-if="totalUnread > 0"
+            class="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-brand-600 text-white text-[10px] font-bold leading-4 text-center ring-2 ring-white"
+            aria-hidden="true"
+          >{{ totalUnread > 99 ? '99+' : totalUnread }}</span>
         </NuxtLink>
 
         <!-- Authenticated State -->

@@ -7,12 +7,44 @@ const offlineGraceMs = () => Number(process.env.PRESENCE_OFFLINE_GRACE_MS) || 5_
 
 export const userRoom = (userId: string) => `user:${userId}`;
 
+export interface OrderNotificationRealtimePayload {
+  id: string;
+  kind: 'order';
+  notificationId: string;
+  orderId: string;
+  customerOrderId: string;
+  orderNumber: string;
+  orderStatus: string;
+  eventType:
+    | 'order_placed'
+    | 'order_packed'
+    | 'order_ready_for_pickup'
+    | 'order_shipped'
+    | 'order_delivered'
+    | 'order_cancelled';
+  sender: string;
+  title: string;
+  preview: string;
+  createdAt: string;
+  unread: boolean;
+}
+
+export interface OrderUpdatedRealtimePayload {
+  orderId: string;
+  orderNumber: string;
+  status: string;
+  updatedAt: string;
+}
+
 /** Server → client events. */
 export interface ServerToClientEvents {
   'message:new': (payload: { conversationId: string; message: MessageView }) => void;
   'conversation:read': (payload: { conversationId: string; readAt: string; byMe: boolean }) => void;
   typing: (payload: { conversationId: string }) => void;
   presence: (payload: { conversationId: string } & PresenceView) => void;
+  'order:notification': (payload: OrderNotificationRealtimePayload) => void;
+  'order:updated': (payload: OrderUpdatedRealtimePayload) => void;
+  'notification:read': (payload: { notificationId: string | null; all?: boolean; readAt: string }) => void;
 }
 
 /** Client → server events. */
@@ -106,6 +138,23 @@ export class MessagesRealtime {
 
   typing(conversationId: string, recipientId: string): void {
     this.emit(recipientId, 'typing', { conversationId });
+  }
+
+  orderNotificationCreated(recipientId: string, payload: OrderNotificationRealtimePayload): void {
+    this.emit(recipientId, 'order:notification', payload);
+  }
+
+  orderUpdated(recipientIds: string[], payload: OrderUpdatedRealtimePayload): void {
+    for (const userId of new Set(recipientIds)) {
+      this.emit(userId, 'order:updated', payload);
+    }
+  }
+
+  notificationRead(
+    userId: string,
+    payload: { notificationId: string | null; all?: boolean; readAt: string },
+  ): void {
+    this.emit(userId, 'notification:read', payload);
   }
 
   private emit<E extends keyof ServerToClientEvents>(

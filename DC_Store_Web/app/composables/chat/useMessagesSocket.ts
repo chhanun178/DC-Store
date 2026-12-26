@@ -2,11 +2,43 @@ import { io, type Socket } from 'socket.io-client'
 import { useAuth } from '~/composables/auth/useAuth'
 import type { ChatMessage } from '~/types/messages'
 
+export interface OrderNotificationPayload {
+  id: string
+  kind: 'order'
+  notificationId: string
+  orderId: string
+  customerOrderId: string
+  orderNumber: string
+  orderStatus: string
+  eventType:
+    | 'order_placed'
+    | 'order_packed'
+    | 'order_ready_for_pickup'
+    | 'order_shipped'
+    | 'order_delivered'
+    | 'order_cancelled'
+  sender: string
+  title: string
+  preview: string
+  createdAt: string
+  unread: boolean
+}
+
+export interface OrderUpdatedPayload {
+  orderId: string
+  orderNumber: string
+  status: string
+  updatedAt: string
+}
+
 export interface SocketEvents {
   'message:new': { conversationId: string, message: ChatMessage }
   'conversation:read': { conversationId: string, readAt: string, byMe: boolean }
   typing: { conversationId: string }
   presence: { conversationId: string, online: boolean, lastSeenAt: string | null }
+  'order:notification': OrderNotificationPayload
+  'order:updated': OrderUpdatedPayload
+  'notification:read': { notificationId: string | null, all?: boolean, readAt: string }
 }
 
 type Handler<E extends keyof SocketEvents> = (payload: SocketEvents[E]) => void

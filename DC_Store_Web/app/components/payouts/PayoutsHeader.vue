@@ -1,8 +1,23 @@
 <script setup lang="ts">
+import { useAuth } from '~/composables/auth/useAuth'
+
+const props = withDefaults(
+  defineProps<{
+    disbursing?: boolean
+    canTransfer?: boolean
+  }>(),
+  {
+    disbursing: false,
+    canTransfer: true,
+  },
+)
+
 const emit = defineEmits<{
   exportCsv: []
   transferFunds: []
 }>()
+
+const { initials, displayName } = useAuth()
 </script>
 
 <template>
@@ -10,11 +25,12 @@ const emit = defineEmits<{
     <!-- Left: Merchant Profile & Title -->
     <div class="flex items-center gap-4">
       <div class="relative w-14 h-14 shrink-0">
-        <img
-          src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=160&auto=format&fit=crop&q=80"
-          alt="Velvet Paws Atelier & Apothecary"
-          class="w-full h-full rounded-2xl object-cover ring-1 ring-warm-200/90 shadow-sm"
-        />
+        <div
+          class="w-full h-full rounded-2xl bg-[#03045E] text-white font-extrabold text-lg flex items-center justify-center ring-1 ring-warm-200/90 shadow-sm"
+          :title="displayName"
+        >
+          {{ initials }}
+        </div>
         <span
           class="absolute -bottom-1 -right-1 w-5 h-5 bg-[#10B981] rounded-full flex items-center justify-center ring-2 ring-white text-white shadow-sm"
           title="Verified Banking Account"
@@ -34,7 +50,7 @@ const emit = defineEmits<{
           </span>
         </div>
         <p class="text-xs sm:text-sm text-stone-600 mt-0.5 font-medium">
-          Manage your connected settlement account, transfer cadence, processing fees, and disbursement ledger.
+          Manage your connected settlement account, transfer cadence, 5.0% platform fees, and live disbursement ledger.
         </p>
       </div>
     </div>
@@ -54,13 +70,14 @@ const emit = defineEmits<{
 
       <button
         type="button"
-        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#03045E] hover:bg-[#7C2D12] text-white text-sm font-bold transition-all shadow-sm active:scale-95 cursor-pointer"
+        :disabled="props.disbursing || !props.canTransfer"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#03045E] hover:bg-[#7C2D12] disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-bold transition-all shadow-sm active:scale-95 cursor-pointer"
         @click="emit('transferFunds')"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
-        <span>Transfer Funds</span>
+        <span>{{ props.disbursing ? 'Transferring...' : 'Transfer Funds' }}</span>
       </button>
     </div>
   </div>

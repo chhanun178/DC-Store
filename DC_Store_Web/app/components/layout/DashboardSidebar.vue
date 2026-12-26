@@ -1,12 +1,20 @@
 <script setup lang="ts">
 import { useAuth } from '~/composables/auth/useAuth'
 import { useUnreadMessages } from '~/composables/chat/useMessages'
+import { useNotifications } from '~/composables/useNotifications'
 
-defineProps<{ storefrontLink?: string }>()
+const props = defineProps<{ storefrontLink?: string }>()
 
 const route = useRoute()
 const { unread } = useUnreadMessages()
-const { isCustomer } = useAuth()
+const { unreadOrders } = useNotifications()
+const { isCustomer, user } = useAuth()
+
+const resolvedStorefrontLink = computed(() => {
+  if (props.storefrontLink) return props.storefrontLink
+  const slug = user.value?.vendorProfile?.storeSlug
+  return slug ? `/vendors/${slug}` : '/marketplace'
+})
 
 // Customers have their own inbox; /chat is the vendor workspace.
 const messagesPath = computed(() => (isCustomer.value ? '/messages' : '/chat'))
@@ -33,7 +41,12 @@ const items = computed<NavItem[]>(() => [
     icon: ['M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z'],
     badge: unread.value,
   },
-  { label: 'Orders', to: '/orders', icon: ['M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z'] },
+  {
+    label: 'Orders',
+    to: '/orders',
+    icon: ['M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z'],
+    badge: unreadOrders.value,
+  },
   {
     label: 'Analytics',
     to: '/analytics',
@@ -97,7 +110,7 @@ const isActive = (to: string) => route.path === to || route.path.startsWith(to +
     <!-- Bottom: Storefront Profile Link -->
     <div class="mt-auto pt-6">
       <NuxtLink
-        :to="storefrontLink || '/vendors/velvet-paws'"
+        :to="resolvedStorefrontLink"
         class="group flex items-center gap-3 rounded-2xl border border-[#90E0EF] bg-[#CAF0F8] px-3 py-3 text-[#0077B6] transition-colors hover:bg-[#90E0EF]"
       >
         <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white ring-1 ring-[#90E0EF]">

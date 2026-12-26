@@ -1,122 +1,113 @@
 <script setup lang="ts">
 definePageMeta({ middleware: ['vendor-only'] })
-import { ref } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { useAuth } from '~/composables/auth/useAuth'
+import { usePayouts } from '~/composables/usePayouts'
+import { useProducts } from '~/composables/useProducts'
 import PayoutsHeader from '~/components/payouts/PayoutsHeader.vue'
 import PayoutsStatCards from '~/components/payouts/PayoutsStatCards.vue'
 import PayoutsBankingCard, { type PayoutCadence } from '~/components/payouts/PayoutsBankingCard.vue'
 import PayoutsLedgerTable, { type DisbursementRow } from '~/components/payouts/PayoutsLedgerTable.vue'
-import { useProducts } from '~/composables/useProducts'
+
+const { displayName } = useAuth()
+const { showToast } = useProducts()
+const {
+  error,
+  savingSettings,
+  disbursing,
+  balances,
+  account,
+  disbursements,
+  loadPayouts,
+  updatePayoutSettings,
+  requestDisbursement,
+  exportLedgerCsv,
+  downloadStatementCsv,
+} = usePayouts()
+
+const pageTitle = computed(
+  () => `Payouts & Banking • ${displayName.value || 'Merchant Portal'} | DC Store`,
+)
 
 useHead({
-  title: 'Payouts & Banking • Velvet Paws Atelier | DC Store',
-  meta: [{ name: 'description', content: 'Track merchant balances, connected bank accounts, transfer schedules, and settlement statements.' }],
+  title: pageTitle,
+  meta: [
+    {
+      name: 'description',
+      content: 'Track merchant balances, connected bank accounts, transfer schedules, and settlement statements.',
+    },
+  ],
 })
 
-const { showToast } = useProducts()
-
-const selectedSchedule = ref<PayoutCadence>('weekly')
 const editingAccount = ref(false)
-const bankName = ref('Silicon Valley Bank')
-const accountHolder = ref('Velvet Paws Atelier LLC')
-const accountLast4 = ref('6192')
-const routingLast4 = ref('0210')
+const draftBankName = ref(account.value.bankName)
+const draftAccountHolder = ref(account.value.accountHolder)
+const draftAccountLast4 = ref(account.value.accountLast4)
+const draftRoutingLast4 = ref(account.value.routingLast4)
 
-const disbursements = ref<DisbursementRow[]>([
-  {
-    reference: 'PAY-2026-1120',
-    initiatedDate: 'Nov 20, 2026 • 08:00 AM',
-    destination: 'Silicon Valley Bank •••• 6192',
-    transferAmount: '$3,420.50',
-    processingFee: '$0.00',
-    feeNote: 'Standard ACH',
-    status: 'Scheduled',
-    statementName: 'Preview.pdf',
+watch(
+  account,
+  (next) => {
+    if (!editingAccount.value) {
+      draftBankName.value = next.bankName
+      draftAccountHolder.value = next.accountHolder
+      draftAccountLast4.value = next.accountLast4
+      draftRoutingLast4.value = next.routingLast4
+    }
   },
-  {
-    reference: 'PAY-2026-1113',
-    initiatedDate: 'Nov 13, 2026 • 08:00 AM',
-    destination: 'Silicon Valley Bank •••• 6192',
-    transferAmount: '$2,840.00',
-    processingFee: '$0.00',
-    feeNote: 'Standard ACH',
-    status: 'Processing',
-    statementName: 'PAY-1113.pdf',
-  },
-  {
-    reference: 'PAY-2026-1106',
-    initiatedDate: 'Nov 06, 2026 • 08:00 AM',
-    destination: 'Silicon Valley Bank •••• 6192',
-    transferAmount: '$3,195.80',
-    processingFee: '$0.00',
-    feeNote: 'Standard ACH',
-    status: 'Settled',
-    statementName: 'PAY-1106.pdf',
-  },
-  {
-    reference: 'PAY-2026-1030',
-    initiatedDate: 'Oct 30, 2026 • 08:00 AM',
-    destination: 'Silicon Valley Bank •••• 6192',
-    transferAmount: '$2,612.40',
-    processingFee: '$26.12',
-    feeNote: 'Express 1.0%',
-    status: 'Settled',
-    statementName: 'PAY-1030.pdf',
-  },
-  {
-    reference: 'PAY-2026-1023',
-    initiatedDate: 'Oct 23, 2026 • 08:00 AM',
-    destination: 'Silicon Valley Bank •••• 6192',
-    transferAmount: '$2,980.15',
-    processingFee: '$0.00',
-    feeNote: 'Standard ACH',
-    status: 'Settled',
-    statementName: 'PAY-1023.pdf',
-  },
-  {
-    reference: 'PAY-2026-1016',
-    initiatedDate: 'Oct 16, 2026 • 08:00 AM',
-    destination: 'Silicon Valley Bank •••• 6192',
-    transferAmount: '$2,455.90',
-    processingFee: '$0.00',
-    feeNote: 'Standard ACH',
-    status: 'Settled',
-    statementName: 'PAY-1016.pdf',
-  },
-  {
-    reference: 'PAY-2026-1009',
-    initiatedDate: 'Oct 09, 2026 • 08:00 AM',
-    destination: 'Silicon Valley Bank •••• 6192',
-    transferAmount: '$3,018.00',
-    processingFee: '$0.00',
-    feeNote: 'Standard ACH',
-    status: 'Settled',
-    statementName: 'PAY-1009.pdf',
-  },
-])
+  { immediate: true, deep: true },
+)
 
-const handleExportCsv = () => {
-  showToast('Disbursement ledger CSV exported (static UI preview).')
+const handleToggleEditing = (open: boolean) => {
+  if (open) {
+    draftBankName.value = account.value.bankName
+    draftAccountHolder.value = account.value.accountHolder
+    draftAccountLast4.value = account.value.accountLast4
+    draftRoutingLast4.value = account.value.routingLast4
+  }
+  editingAccount.value = open
 }
 
-const handleTransferFunds = () => {
-  showToast(`Transfer of $3,420.50 queued to ${bankName.value} (•••• ${accountLast4.value}).`)
+const handleScheduleChange = async (schedule: PayoutCadence) => {
+  if (schedule === account.value.schedule) return
+  await updatePayoutSettings({ schedule })
 }
 
-const handleSaveAccount = () => {
-  if (!bankName.value.trim()) {
+const handleSaveAccount = async () => {
+  if (!draftBankName.value.trim()) {
     showToast('Please enter a bank institution name.')
     return
   }
-  if (!/^\d{4}$/.test(accountLast4.value.trim())) {
+  if (!draftAccountHolder.value.trim()) {
+    showToast('Please enter the account holder name.')
+    return
+  }
+  if (!/^\d{4}$/.test(draftAccountLast4.value.trim())) {
     showToast('Please enter the 4 ending digits of your account.')
     return
   }
-  editingAccount.value = false
-  showToast(`Updated payout destination to ${bankName.value} (•••• ${accountLast4.value}).`)
+  if (!/^\d{4}$/.test(draftRoutingLast4.value.trim())) {
+    showToast('Please enter the 4 ending digits of your routing number.')
+    return
+  }
+
+  const ok = await updatePayoutSettings({
+    bankName: draftBankName.value.trim(),
+    accountHolder: draftAccountHolder.value.trim(),
+    accountLast4: draftAccountLast4.value.trim(),
+    routingLast4: draftRoutingLast4.value.trim(),
+  })
+  if (ok) {
+    editingAccount.value = false
+  }
+}
+
+const handleTransferFunds = () => {
+  void requestDisbursement('standard')
 }
 
 const handleDownloadStatement = (row: DisbursementRow) => {
-  showToast(`Downloading settlement document ${row.statementName}...`)
+  downloadStatementCsv(row)
 }
 </script>
 
@@ -125,26 +116,49 @@ const handleDownloadStatement = (row: DisbursementRow) => {
     <!-- Top Header -->
     <PayoutsHeader
       v-reveal
-      @export-csv="handleExportCsv"
+      :disbursing="disbursing"
+      :can-transfer="balances.availableBalanceCents > 0"
+      @export-csv="exportLedgerCsv"
       @transfer-funds="handleTransferFunds"
     />
 
+    <div
+      v-if="error"
+      class="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 flex items-center justify-between gap-3"
+    >
+      <span>{{ error }}</span>
+      <button
+        type="button"
+        class="px-3 py-1 rounded-lg bg-white border border-rose-200 text-xs font-bold text-rose-700 hover:bg-rose-100 cursor-pointer"
+        @click="loadPayouts(true)"
+      >
+        Retry
+      </button>
+    </div>
+
     <!-- 4 Key Balance & Payout Cards -->
-    <PayoutsStatCards v-reveal.group :account-last4="accountLast4" />
+    <PayoutsStatCards
+      v-reveal.group
+      :balances="balances"
+      :account-last4="account.accountLast4"
+    />
 
     <!-- Connected Bank Account, Schedule & Processing Fee Card -->
     <PayoutsBankingCard
       v-reveal.group
-      :selected-schedule="selectedSchedule"
+      :selected-schedule="account.schedule"
       :editing-account="editingAccount"
-      :bank-name="bankName"
-      :account-holder="accountHolder"
-      :account-last4="accountLast4"
-      :routing-last4="routingLast4"
-      @update:selected-schedule="selectedSchedule = $event"
-      @update:editing-account="editingAccount = $event"
-      @update:bank-name="bankName = $event"
-      @update:account-last4="accountLast4 = $event"
+      :saving="savingSettings"
+      :bank-name="editingAccount ? draftBankName : account.bankName"
+      :account-holder="editingAccount ? draftAccountHolder : account.accountHolder"
+      :account-last4="editingAccount ? draftAccountLast4 : account.accountLast4"
+      :routing-last4="editingAccount ? draftRoutingLast4 : account.routingLast4"
+      @update:selected-schedule="handleScheduleChange"
+      @update:editing-account="handleToggleEditing"
+      @update:bank-name="draftBankName = $event"
+      @update:account-holder="draftAccountHolder = $event"
+      @update:account-last4="draftAccountLast4 = $event"
+      @update:routing-last4="draftRoutingLast4 = $event"
       @save-account="handleSaveAccount"
     />
 

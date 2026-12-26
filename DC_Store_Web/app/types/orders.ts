@@ -1,5 +1,6 @@
 export type OrderStatus =
   | 'Needs Packing'
+  | 'Packed'
   | 'Ready for Pickup'
   | 'Confirmed Booking'
   | 'Shipped'
