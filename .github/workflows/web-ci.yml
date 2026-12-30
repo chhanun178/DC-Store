@@ -1,0 +1,47 @@
+name: Web CI
+
+# Installs dependencies and runs the Nuxt production build for DC_Store_Web.
+# The web package has no lint or test script yet, so the build is the check.
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "DC_Store_Web/**"
+      - ".github/workflows/web-ci.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "DC_Store_Web/**"
+      - ".github/workflows/web-ci.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: DC_Store_Web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: DC_Store_Web/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
