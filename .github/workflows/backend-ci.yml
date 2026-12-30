@@ -1,7 +1,11 @@
 name: Backend CI
 
-# Runs lint, unit tests, in-memory e2e tests and the Nest build for DC_Store_Backend.
-# PostgreSQL-backed e2e suites are skipped here unless their *_TEST_DATABASE_URL is set.
+# Lint, unit tests, e2e tests (in-memory and PostgreSQL-backed) and the Nest build
+# for DC_Store_Backend.
+#
+# The PostgreSQL e2e suites each get their own database, built from the real
+# supabase/migrations so the tests run against the same schema as production.
+# Each suite seeds demo accounts on boot, so they can't share one database.
 on:
   pull_request:
     branches:
@@ -20,21 +24,36 @@ permissions:
   contents: read
 
 concurrency:
-  group: backend-ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Cancel superseded PR runs; never cancel a run that is building main.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
     name: Lint, test and build
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
     defaults:
       run:
         working-directory: DC_Store_Backend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
           cache: npm
@@ -43,6 +62,55 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client
+
+      - name: Create test databases from migrations
+        env:
+          PGPASSWORD: ci
+        run: |
+          set -euo pipefail
+          admin() { psql -h localhost -U ci -d ci -v ON_ERROR_STOP=1 -q "$@"; }
+
+          # Roles that Supabase provides and the migrations reference by name.
+          admin <<'SQL'
+          do $$
+          begin
+            if not exists (select 1 from pg_roles where rolname = 'anon') then
+              create role anon nologin;
+            end if;
+            if not exists (select 1 from pg_roles where rolname = 'authenticated') then
+              create role authenticated nologin;
+            end if;
+            if not exists (select 1 from pg_roles where rolname = 'service_role') then
+              create role service_role nologin bypassrls;
+            end if;
+          end $$;
+          SQL
+
+          for db in dc_products dc_profile dc_cart; do
+            admin -c "create database ${db}"
+
+            # Minimal stand-in for Supabase Storage: only storage.buckets is written
+            # by the migrations. Object storage itself is faked by the tests.
+            psql -h localhost -U ci -d "${db}" -v ON_ERROR_STOP=1 -q <<'SQL'
+          create schema if not exists storage;
+          create table if not exists storage.buckets (
+            id text primary key,
+            name text not null,
+            public boolean not null default false,
+            file_size_limit bigint,
+            allowed_mime_types text[]
+          );
+          SQL
+
+            for file in supabase/migrations/*.sql; do
+              psql -h localhost -U ci -d "${db}" -v ON_ERROR_STOP=1 -q -f "${file}"
+            done
+          done
+
       - name: Lint
         run: npm run lint
 
@@ -50,7 +118,16 @@ jobs:
         run: npm test
 
       - name: End-to-end tests
+        env:
+          PRODUCTS_TEST_DATABASE_URL: postgres://ci:ci@localhost:5432/dc_products
+          PROFILE_TEST_DATABASE_URL: postgres://ci:ci@localhost:5432/dc_profile
+          CART_TEST_DATABASE_URL: postgres://ci:ci@localhost:5432/dc_cart
         run: npm run test:e2e
+
+      - name: Audit production dependencies
+        # Advisory for now: report high-severity advisories without failing the build.
+        continue-on-error: true
+        run: npm audit --omit=dev --audit-level=high
 
       - name: Build
         run: npm run build
