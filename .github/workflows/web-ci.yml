@@ -1,0 +1,54 @@
+name: Web CI
+
+# Installs dependencies, audits production dependencies and runs the Nuxt
+# production build for DC_Store_Web. The package has no lint or test script yet,
+# so the build is the check.
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "DC_Store_Web/**"
+      - ".github/workflows/web-ci.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "DC_Store_Web/**"
+      - ".github/workflows/web-ci.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Cancel superseded PR runs; never cancel a run that is building main.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: DC_Store_Web
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: DC_Store_Web/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Audit production dependencies
+        # Advisory for now: report high-severity advisories without failing the build.
+        continue-on-error: true
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Build
+        run: npm run build

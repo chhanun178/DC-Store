@@ -1,21 +1,30 @@
 name: Telegram notify on main
 
-# Sends a Telegram message to the team group when code lands on main
-# (direct pushes and merged pull requests). Other branches never notify.
+# Sends a Telegram message to the team group after the CI workflows finish for a
+# push to main, with the real outcome of that run. It never runs on pull requests
+# or other branches, and a failed CI run still notifies so the team sees it.
 #
 # Requires repository secrets (Settings > Secrets and variables > Actions):
 #   TELEGRAM_BOT_TOKEN  - bot token from @BotFather
 #   TELEGRAM_CHAT_ID    - target group/chat id (negative number for groups)
 on:
-  push:
-    branches:
-      - main
+  workflow_run:
+    workflows: ["Backend CI", "Web CI", "Lambda CI"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
 
+concurrency:
+  group: telegram-main-notify
+  # Every completed run gets its message, so never cancel an earlier notification.
+  cancel-in-progress: false
+
 jobs:
   notify:
+    # workflow_run also fires for pull requests; only report pushes to main.
+    if: github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -28,10 +37,12 @@ jobs:
           REPO_NAME: ${{ github.event.repository.name }}
           REPO_FULL: ${{ github.repository }}
           SERVER_URL: ${{ github.server_url }}
-          PUSHER: ${{ github.event.pusher.name || github.actor }}
-          COMMIT_SHA: ${{ github.sha }}
-          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
-          COMMIT_URL: ${{ github.event.head_commit.url }}
+          WORKFLOW_NAME: ${{ github.event.workflow_run.name }}
+          RUN_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          PUSHER: ${{ github.event.workflow_run.triggering_actor.login }}
+          COMMIT_SHA: ${{ github.event.workflow_run.head_sha }}
+          COMMIT_MESSAGE: ${{ github.event.workflow_run.head_commit.message }}
         run: |
           set -euo pipefail
 
@@ -51,8 +62,15 @@ jobs:
           if [ "${#message}" -gt 3000 ]; then
             message="${message:0:3000}…"
           fi
-          url="${COMMIT_URL:-${SERVER_URL}/${REPO_FULL}/commit/${COMMIT_SHA}}"
+          commit_url="${SERVER_URL}/${REPO_FULL}/commit/${COMMIT_SHA}"
           short_sha="${COMMIT_SHA:0:7}"
+
+          case "${RUN_CONCLUSION}" in
+            success) status_icon="✅" ;;
+            failure) status_icon="❌" ;;
+            cancelled) status_icon="⚪" ;;
+            *) status_icon="⚠️" ;;
+          esac
 
           # Built with printf so no indentation from this YAML block leaks into the message.
           text="$(printf '%s\n' \
@@ -62,11 +80,13 @@ jobs:
             '<b>Branch:</b> main' \
             "<b>Pushed by:</b> $(escape_html "$PUSHER")" \
             "<b>Commit:</b> <code>${short_sha}</code>" \
+            "<b>CI:</b> $(escape_html "$WORKFLOW_NAME") ${status_icon} $(escape_html "$RUN_CONCLUSION")" \
             '' \
             '<b>Message:</b>' \
             "$(escape_html "$message")" \
             '' \
-            "<b>Commit URL:</b> <a href=\"$(escape_html "$url")\">$(escape_html "$url")</a>")"
+            "<b>Commit URL:</b> <a href=\"$(escape_html "$commit_url")\">$(escape_html "$commit_url")</a>" \
+            "<b>CI run:</b> <a href=\"$(escape_html "$RUN_URL")\">$(escape_html "$RUN_URL")</a>")"
 
           # The token stays inside the URL argument and is never echoed; GitHub also masks it.
           response="$(curl --silent --show-error --max-time 20 \
@@ -83,4 +103,4 @@ jobs:
             echo "::error::Telegram rejected the message: $(printf '%s' "$response" | jq -r '.description // "unknown error"')"
             exit 1
           fi
-          echo "Telegram notification sent for ${short_sha}."
+          echo "Telegram notification sent for ${short_sha} (${WORKFLOW_NAME}: ${RUN_CONCLUSION})."
